@@ -7,11 +7,11 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 | Campo | Valor |
 |---|---|
 | Producto | Candil |
-| Fase | 3 · Spec y arquitectura (completa) |
+| Fase | 4 · Harness y primera historia con TDD (completa) |
 | Tarea en curso | — |
-| Última tarea cerrada | `docs/spec-arquitectura` |
+| Última tarea cerrada | `feat/hu-001-configurar-habito` |
 | Fecha | 2026-12-21 |
-| Siguiente paso | Fusionar el PR y empezar la fase 4 (harness y HU-001 con TDD) con `docs/guias/04-harness-tdd.md`; antes, resolver el texto del aviso previo frente al Should |
+| Siguiente paso | Fusionar el PR y empezar la fase 5 (construcción y calidad) con `docs/guias/05-construccion-calidad.md`: conectar `src/app` y `src/infraestructura` a HU-001 |
 
 ---
 
@@ -22,7 +22,7 @@ Guías en [`docs/guias/`](docs/guias/README.md). Marca cada fase al cerrarla.
 - [x] 1 · Idea → `docs/ficha-idea.md`
 - [x] 2 · PRD → `docs/prd.md` + `docs/historias/`
 - [x] 3 · Spec y arquitectura → `specs/` + `docs/dominio.md` + `docs/arquitectura.md` + `docs/adr/` + esqueleto
-- [ ] 4 · Harness y primera historia con TDD
+- [x] 4 · Harness y primera historia con TDD
 - [ ] 5 · Construcción y calidad (historias en paralelo, revisión de PR, E2E)
 - [ ] 6 · Despliegue (CI, contenedor o plataforma, seguridad, observabilidad)
 
@@ -36,11 +36,13 @@ Lo que apareció pero no es de la tarea actual.
 
 - Hacer un spike en dispositivos reales (Android e iOS) de los recordatorios locales antes de construir HU-004: entrega puntual, límite de notificaciones pendientes y compilación de desarrollo de Expo (ver ADR-0001).
 - Decidir el destino del registro anónimo (RT-01): servicio de eventos, ya que el MVP no tiene backend propio.
-- Decidir la tecnología de almacenamiento local en el esqueleto.
+- En la fase 5, al conectar `src/app` y `src/infraestructura`, evaluar si el dominio de HU-001 debe validar en ejecución la lista cerrada de anclas, la disciplina y la hora (hoy solo los protegen los tipos y la interfaz), y definir el mensaje de error para una hora inválida. Evaluar también un límite de 60 caracteres defensivo en el dominio.
+- Definir qué hace `configurarHabito` si `repositorio.guardar` falla (hoy la excepción se propaga). Resolverlo al implementar el almacenamiento real en `src/infraestructura`.
+- Vigilar que `"types": ["jest"]` en `tsconfig.json` no excluya otros tipos globales al añadir módulos de Expo.
 - Revisar los 35 avisos de `npm audit` (16 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). No usar `npm audit fix --force`.
 - Definir `ios.bundleIdentifier` y `android.package` en `app.json` antes de la primera compilación para la beta.
 - Decidir la navegación al implementar HU-001 (Expo Router, según `AGENTS.md`, u otra opción).
-- **Antes de implementar HU-001:** el aviso previo al permiso promete "cambiarlo o desactivarlo cuando quieras", pero ajustar o desactivar el recordatorio es un Should. Decidir si se ajusta el texto (p. ej. "desde los ajustes de tu teléfono") o se sube esa opción al MVP. Definir también qué ve el usuario en HU-004 si eligió "Ahora no".
+- Definir qué ve el usuario en HU-004 si eligió "Ahora no" en el aviso previo al permiso y si se le vuelve a ofrecer el recordatorio.
 - Definir con precisión la métrica de recuperación (48 h): propuesta de fallo = día sin cumplir y retoma = día cumplido en los 2 días siguientes.
 - Definir el método de registro de las métricas y los eventos de RT-01 (sin datos sensibles ni creencias).
 - Definir la jurisdicción y el consentimiento para el registro anónimo de uso, y si el evento de la disciplina elegida debe enviarse.
@@ -53,6 +55,20 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/hu-001-configurar-habito · Dominio de HU-001 con TDD · 2026-12-21
+- Entregable: `src/dominio/configurar-habito.ts` y 8 tests en `src/dominio/configurar-habito.test.ts` (5 escenarios Gherkin, la regla R4 y 2 de borde), todos en verde. Harness comprobado: los hooks de git pasan sus pruebas y bloquearon en vivo el push a `main` y el borrado de ramas. `npm test`, `typecheck`, `build` y `lint` terminan en 0.
+- Decisiones:
+  - Caso de uso puro `configurarHabito(entrada, { repositorio, hoy })` con repositorio como interfaz y fecha inyectada: se prueba sin React ni Expo.
+  - El dominio devuelve el progreso objetivo (0 cumplidos de 66, 0 %); la interfaz decide si lo presenta como "Día 1" o "0 de 66 días".
+  - Texto del aviso previo ajustado a "Puedes desactivarlo cuando quieras desde los ajustes de tu teléfono", para no ampliar el alcance del MVP (cambiar o desactivar dentro de la app es un Should).
+  - La validación en ejecución de lista cerrada, disciplina y hora queda para la fase 5; el fallo al guardar, para el almacenamiento real.
+  - Se añadió `"types": ["jest"]` en `tsconfig.json` porque TypeScript 6 no carga `@types/jest` automáticamente.
+- Aprendí:
+  - La prueba de fuego funciona: quitar el `trim()` hizo fallar justo el test de la regla R4.
+  - Un rojo por módulo inexistente no ejecuta ningún test; el rojo por aserción solo aparece cuando el módulo existe.
+  - La revisión frente a la spec detectó huecos que los tests no cubrían: los tipos de TypeScript no sustituyen la validación en ejecución.
+- Pendiente: validación en ejecución en el dominio, mensaje para hora inválida, fallo al guardar y navegación y almacenamiento (ver Pendientes).
 
 ### docs/spec-arquitectura · Stack, spec de HU-001, dominio, arquitectura y esqueleto · 2026-12-21
 - Entregable: `docs/adr/0001-stack.md`, `docs/dominio.md`, `docs/arquitectura.md` (C4 niveles 1 y 2), `specs/HU-001/spec.md` y el esqueleto de Expo con TypeScript que compila y arranca. `CLAUDE.md` con los comandos reales y la sección "Código".

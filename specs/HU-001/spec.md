@@ -51,7 +51,7 @@ Escenario: "Otro..." con el texto vacío
 - **R3.** La hora del ancla es una hora local. El selector empieza en 07:00 y respeta el formato 12 h o 24 h del sistema del dispositivo. Internamente se guarda como HH:MM.
 - **R4.** Sin disciplina o sin ancla no se puede avanzar. Un "Otro..." vacío, o con solo espacios, cuenta como sin ancla.
 - **R5.** El texto libre del ancla admite como máximo 60 caracteres. El campo corta la escritura al llegar a 60 (no hay mensaje de error) y muestra un contador discreto, por ejemplo "42/60".
-- **R6.** Al confirmar la hora, la app muestra un aviso previo con el texto "Te recordaremos tu momento en la hora que elegiste. Puedes cambiarlo o desactivarlo cuando quieras." y dos botones, "Activar recordatorio" y "Ahora no". Solo con "Activar recordatorio" se lanza el aviso nativo de permiso. Si el usuario elige "Ahora no" o rechaza el permiso, el onboarding se completa igual y la app no se bloquea (HU-004 gestiona el estado sin permiso).
+- **R6.** Al confirmar la hora, la app muestra un aviso previo con el texto "Te recordaremos tu momento a la hora que elegiste. Puedes desactivarlo cuando quieras desde los ajustes de tu teléfono." y dos botones, "Activar recordatorio" y "Ahora no". Solo con "Activar recordatorio" se lanza el aviso nativo de permiso. Si el usuario elige "Ahora no" o rechaza el permiso, el onboarding se completa igual y la app no se bloquea (HU-004 gestiona el estado sin permiso).
 - **R7.** Al confirmar se guarda la configuración solo en el dispositivo y se marca el onboarding como completado. No hay cuenta ni login.
 - **R8.** El onboarding tiene 3 pasos (disciplina, ancla, hora). No se guarda el progreso parcial: si se cierra la app a mitad, al reabrir empieza desde el paso 1.
 - **R9.** La fecha de inicio del ciclo es la fecha local del día en que se confirma el onboarding.
@@ -83,5 +83,4 @@ Escenario: "Otro..." con el texto vacío
 - Más de una disciplina activa.
 
 ## 6. Preguntas abiertas
-- **El aviso previo promete "cambiarlo o desactivarlo cuando quieras":** pero ajustar la hora o desactivar el recordatorio es una funcionalidad Should (fuera del MVP mínimo). Hay que decidir si se sube esa funcionalidad al MVP o se cambia el texto del aviso antes de implementar.
 - **Aviso previo ("Ahora no"):** falta definir qué ve el usuario en HU-004 si eligió "Ahora no" en lugar de rechazar el permiso nativo, y si se le vuelve a ofrecer el recordatorio.
