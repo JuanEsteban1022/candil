@@ -20,10 +20,14 @@ En el MVP, al registrarse el usuario elige **una** disciplina, con la misma estr
 - Oración guiada.
 - Lectura de un Salmo o versículo.
 
+Cada sesión termina con un micro-cierre emocional: un solo toque entre En paz, Agradecido o Fortalecido, que cierra el bucle de recompensa inmediata.
+
+El MVP no tiene cuenta ni login: los datos se guardan solo en el dispositivo, para que el onboarding no tenga fricción.
+
 Solo hay una disciplina activa a la vez. El progreso se muestra como un anillo o porcentaje de constancia sobre 66 días, sin rachas punitivas.
 
 ## 5. Métrica de éxito
-- **Principal:** el 45 % de los usuarios que completan el onboarding mantiene el hábito al menos 4 días por semana durante 66 días. Un día cuenta como cumplido con cualquiera de los 3 niveles, incluido el de 15 segundos. No se calcula sobre descargas totales.
+- **Principal:** el 45 % de los usuarios que completan el onboarding cumple al menos 4 días en cada una de las 9 semanas completas posteriores al onboarding. Un día cuenta como cumplido con cualquiera de los 3 niveles, incluido el de 15 segundos. No se calcula sobre descargas totales.
 - **Secundaria (recuperación):** el 70 % retoma en menos de 48 horas tras fallar un día, sin abandonar por culpa.
 
 ## 6. Qué NO es
