@@ -7,11 +7,11 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 | Campo | Valor |
 |---|---|
 | Producto | Candil |
-| Fase | 2 · PRD (completa) |
+| Fase | 3 · Spec y arquitectura (completa) |
 | Tarea en curso | — |
-| Última tarea cerrada | `docs/prd` |
+| Última tarea cerrada | `docs/spec-arquitectura` |
 | Fecha | 2026-12-21 |
-| Siguiente paso | Fusionar el PR y empezar la fase 3 (spec y arquitectura) con `docs/guias/03-spec-arquitectura.md`; decidir el stack en `docs/adr/0001-stack.md` |
+| Siguiente paso | Fusionar el PR y empezar la fase 4 (harness y HU-001 con TDD) con `docs/guias/04-harness-tdd.md`; antes, resolver el texto del aviso previo frente al Should |
 
 ---
 
@@ -21,32 +21,54 @@ Guías en [`docs/guias/`](docs/guias/README.md). Marca cada fase al cerrarla.
 
 - [x] 1 · Idea → `docs/ficha-idea.md`
 - [x] 2 · PRD → `docs/prd.md` + `docs/historias/`
-- [ ] 3 · Spec y arquitectura → `specs/` + `docs/dominio.md` + `docs/arquitectura.md` + `docs/adr/` + esqueleto
+- [x] 3 · Spec y arquitectura → `specs/` + `docs/dominio.md` + `docs/arquitectura.md` + `docs/adr/` + esqueleto
 - [ ] 4 · Harness y primera historia con TDD
 - [ ] 5 · Construcción y calidad (historias en paralelo, revisión de PR, E2E)
 - [ ] 6 · Despliegue (CI, contenedor o plataforma, seguridad, observabilidad)
 
 ## Stack
 
-_(Resumen de una línea. El detalle y el porqué van en `docs/adr/0001-stack.md`.)_
+React Native con Expo y TypeScript (Android e iOS), notificaciones y datos locales, sin backend en el MVP. Detalle y porqué en `docs/adr/0001-stack.md`.
 
 ## Pendientes
 
 Lo que apareció pero no es de la tarea actual.
 
-- Decidir el stack y la plataforma en la fase 3 (nativa, multiplataforma o PWA): `docs/adr/0001-stack.md`. `public/` ya trae iconos y `manifest.json` PWA.
-- Insumo clave del ADR-0001: la fiabilidad de los recordatorios locales (HU-004) en una PWA, sobre todo en iOS.
+- Hacer un spike en dispositivos reales (Android e iOS) de los recordatorios locales antes de construir HU-004: entrega puntual, límite de notificaciones pendientes y compilación de desarrollo de Expo (ver ADR-0001).
+- Decidir el destino del registro anónimo (RT-01): servicio de eventos, ya que el MVP no tiene backend propio.
+- Decidir la tecnología de almacenamiento local en el esqueleto.
+- Revisar los 35 avisos de `npm audit` (16 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). No usar `npm audit fix --force`.
+- Definir `ios.bundleIdentifier` y `android.package` en `app.json` antes de la primera compilación para la beta.
+- Decidir la navegación al implementar HU-001 (Expo Router, según `AGENTS.md`, u otra opción).
+- **Antes de implementar HU-001:** el aviso previo al permiso promete "cambiarlo o desactivarlo cuando quieras", pero ajustar o desactivar el recordatorio es un Should. Decidir si se ajusta el texto (p. ej. "desde los ajustes de tu teléfono") o se sube esa opción al MVP. Definir también qué ve el usuario en HU-004 si eligió "Ahora no".
 - Definir con precisión la métrica de recuperación (48 h): propuesta de fallo = día sin cumplir y retoma = día cumplido en los 2 días siguientes.
 - Definir el método de registro de las métricas y los eventos de RT-01 (sin datos sensibles ni creencias).
 - Definir la jurisdicción y el consentimiento para el registro anónimo de uso, y si el evento de la disciplina elegida debe enviarse.
 - Definir autor y plazo del contenido de los 66 días: 396 piezas (66 días × 3 niveles × 2 disciplinas). Bloquea HU-002.
-- Decidir dónde se pide el permiso de notificaciones (HU-001 o HU-004) y cuántos recordatorios máximos hay por día.
+- Definir cuántos recordatorios máximos hay por día (HU-004).
+- Elegir las librerías concretas de almacenamiento local y navegación compatibles con Expo SDK 58.
 - Decidir si se parten HU-001 y HU-002 (INVEST: no son pequeñas) y si se estima HU-002 cuando el contenido esté definido.
 - Validar los supuestos de la ficha (una sola disciplina, ciclo de 66 días sin rachas punitivas, valor del nivel de 15 segundos).
 
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### docs/spec-arquitectura · Stack, spec de HU-001, dominio, arquitectura y esqueleto · 2026-12-21
+- Entregable: `docs/adr/0001-stack.md`, `docs/dominio.md`, `docs/arquitectura.md` (C4 niveles 1 y 2), `specs/HU-001/spec.md` y el esqueleto de Expo con TypeScript que compila y arranca. `CLAUDE.md` con los comandos reales y la sección "Código".
+- Decisiones:
+  - React Native con Expo y TypeScript (ADR-0001): una sola base de código para Android e iOS, mejor soporte potencial de notificaciones locales (HU-004) que una PWA, y ruta clara hacia beta cerrada y tiendas.
+  - Sin backend en el MVP: datos solo en local, sin login ni cuenta.
+  - HU-001 como primera historia a construir: estrena TDD en `src/dominio`.
+  - Ancla libre con corte en 60 caracteres y contador discreto; un texto solo con espacios cuenta como vacío.
+  - Hora sugerida 07:00 con el formato del sistema (12 h o 24 h). El onboarding no guarda progreso parcial y vuelve al paso 1.
+  - El permiso de notificaciones se pide al final de HU-001 con un aviso previo no bloqueante.
+  - Capas `src/dominio` (sin React ni Expo), `src/app` y `src/infraestructura`; se eliminaron los archivos PWA y `public/` pasó a `assets/`.
+- Aprendí:
+  - Las decisiones de arquitectura afectan el texto de la interfaz, y al revés: el aviso previo prometía una acción que aún no está en el alcance mínimo.
+  - Las restricciones de plataforma se validan temprano: el límite de 64 notificaciones pendientes en iOS y el SDK 58 de Expo piden un spike real antes de comprometer HU-004.
+  - Aislar `src/dominio` desde el principio prepara el terreno para TDD, aunque aún no haya pruebas.
+- Pendiente: spike de notificaciones, texto del aviso frente al Should, destino de RT-01, almacenamiento y navegación, bundle ID y package, `npm audit` y contenido de los 66 días (ver Pendientes).
 
 ### docs/prd · PRD, MVP e historias de Candil · 2026-12-21
 - Entregable: `docs/prd.md` (7 secciones), 5 historias `HU-001` a `HU-005` en `docs/historias/` con escenarios Gherkin y revisión INVEST. La ficha se alineó con el micro-cierre, la ausencia de cuenta y la métrica.

@@ -9,15 +9,23 @@
   Si alguna aún no existe, sáltala.
 
 ## Stack y comandos
-- Stack: _(p. ej., Next.js + TypeScript; Python + FastAPI; Flutter…)_ · decidido en `docs/adr/0001-stack.md`
-- Instalar: `_(comando)_`
-- Pruebas: `_(comando)_`
-- Lint: `_(comando)_`
-- Compilar: `_(comando)_`
-- Levantar en local: `_(comando)_`
+- Stack: React Native con Expo y TypeScript (Android e iOS) · decidido en `docs/adr/0001-stack.md`
+- Instalar: `npm install`. Para añadir paquetes, usa `npx expo install <paquete>` (resuelve versiones compatibles con el SDK)
+- Pruebas: `npm test` (Jest con `jest-expo`)
+- Lint: `npm run lint`
+- Compilar: `npm run build` (typecheck con `tsc --noEmit` y bundle de Android con `expo export`)
+- Levantar en local: `npm start` (o `npm run android` / `npm run ios`)
+- Typecheck solo: `npm run typecheck`
 
 ## Código
-- _(dónde va cada cosa; p. ej., el dominio en `src/dominio` sin depender del framework, la UI en `src/app`)_
+- `src/dominio`: reglas del hábito (día cumplido, ciclo de 66 días, progreso). TypeScript puro: **no importa React, React Native ni Expo**, para probarlo con TDD.
+- `src/app`: interfaz y pantallas (React Native).
+- `src/infraestructura`: almacenamiento local y notificaciones locales. Implementa lo que necesita el dominio.
+- `assets/`: iconos y splash (los referencia `app.json`).
+- Las reglas de negocio salen de `specs/` y los términos de `docs/dominio.md` (lenguaje ubicuo).
+- El generador de Expo trajo un `AGENTS.md` con guías para agentes: léelo antes de tocar APIs de Expo o React Native. Su regla de "Expo Router" no se aplica todavía: la navegación se decide al implementar HU-001.
+- Las carpetas `ios/` y `android/` se generan solas (no se editan a mano). Para comportamiento nativo, usa `app.json` y plugins de configuración.
+- En una versión nueva del SDK, consulta la documentación de la versión instalada: tus recuerdos de la API pueden estar desactualizados.
 
 ## Cómo trabajamos
 - Explica antes de cambiar código: qué harás y por qué.
