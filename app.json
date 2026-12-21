@@ -1,7 +1,13 @@
 {
   "expo": {
+    "name": "Candil",
+    "slug": "candil",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
     "icon": "./assets/icon.png",
     "ios": {
+      "supportsTablet": false,
       "icon": {
         "light": "./assets/icon.png",
         "dark": "./assets/ios/icon-dark.png",
@@ -13,7 +19,8 @@
         "foregroundImage": "./assets/adaptive-icon/foreground.png",
         "backgroundImage": "./assets/adaptive-icon/background.png",
         "monochromeImage": "./assets/adaptive-icon/monochrome.png"
-      }
+      },
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"

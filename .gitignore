@@ -14,3 +14,31 @@ Thumbs.db
 .idea/
 
 # Agrega aquí lo de tu stack (node_modules, __pycache__, build/, …)
+
+# Node y Expo
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+/ios
+/android
+
+# Nativo y firmas
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Metro y depuración
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# TypeScript
+*.tsbuildinfo
