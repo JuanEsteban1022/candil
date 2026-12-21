@@ -7,11 +7,11 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 | Campo | Valor |
 |---|---|
 | Producto | Candil |
-| Fase | 4 · Harness y primera historia con TDD (completa) |
+| Fase | 5 · Construcción y calidad |
 | Tarea en curso | — |
-| Última tarea cerrada | `feat/hu-001-configurar-habito` |
+| Última tarea cerrada | `feat/ui-hu-001-onboarding` (HU-001 completa: dominio, infraestructura e interfaz) |
 | Fecha | 2026-12-21 |
-| Siguiente paso | Fusionar el PR y empezar la fase 5 (construcción y calidad) con `docs/guias/05-construccion-calidad.md`: conectar `src/app` y `src/infraestructura` a HU-001 |
+| Siguiente paso | Fusionar el PR; probar HU-001 en un dispositivo real con Expo Go; hacer el spike de recordatorios (HU-004); elegir las siguientes historias en paralelo (`docs/guias/05-construccion-calidad.md`) |
 
 ---
 
@@ -36,25 +36,40 @@ Lo que apareció pero no es de la tarea actual.
 
 - Hacer un spike en dispositivos reales (Android e iOS) de los recordatorios locales antes de construir HU-004: entrega puntual, límite de notificaciones pendientes y compilación de desarrollo de Expo (ver ADR-0001).
 - Decidir el destino del registro anónimo (RT-01): servicio de eventos, ya que el MVP no tiene backend propio.
-- En la fase 5, al conectar `src/app` y `src/infraestructura`, evaluar si el dominio de HU-001 debe validar en ejecución la lista cerrada de anclas, la disciplina y la hora (hoy solo los protegen los tipos y la interfaz), y definir el mensaje de error para una hora inválida. Evaluar también un límite de 60 caracteres defensivo en el dominio.
-- Definir qué hace `configurarHabito` si `repositorio.guardar` falla (hoy la excepción se propaga). Resolverlo al implementar el almacenamiento real en `src/infraestructura`.
+- **Probar HU-001 en un dispositivo real** con `npm start` y Expo Go (onboarding completo, selector de hora y permiso de notificaciones). Las pruebas actuales simulan el selector y el permiso; no se ha visto la app en pantalla.
+- **Formato 12 h / 24 h en Android:** el botón que abre el diálogo de hora muestra la hora según la configuración regional, que puede no coincidir con el ajuste de 12/24 h del sistema. Verificarlo en un dispositivo y, si falla, leer ese ajuste del sistema.
+- **Anillo de constancia provisional:** hoy es un círculo con "0 %" y "Día 1 de 66". El anillo real llega con HU-005.
+- Decidir si el dominio de HU-001 añade un límite defensivo de 60 caracteres para el ancla libre (hoy lo aplica solo la interfaz). La disciplina y la lista cerrada siguen protegidas por tipos e interfaz.
 - Vigilar que `"types": ["jest"]` en `tsconfig.json` no excluya otros tipos globales al añadir módulos de Expo.
 - Revisar los 35 avisos de `npm audit` (16 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). No usar `npm audit fix --force`.
 - Definir `ios.bundleIdentifier` y `android.package` en `app.json` antes de la primera compilación para la beta.
-- Decidir la navegación al implementar HU-001 (Expo Router, según `AGENTS.md`, u otra opción).
 - Definir qué ve el usuario en HU-004 si eligió "Ahora no" en el aviso previo al permiso y si se le vuelve a ofrecer el recordatorio.
 - Definir con precisión la métrica de recuperación (48 h): propuesta de fallo = día sin cumplir y retoma = día cumplido en los 2 días siguientes.
 - Definir el método de registro de las métricas y los eventos de RT-01 (sin datos sensibles ni creencias).
 - Definir la jurisdicción y el consentimiento para el registro anónimo de uso, y si el evento de la disciplina elegida debe enviarse.
 - Definir autor y plazo del contenido de los 66 días: 396 piezas (66 días × 3 niveles × 2 disciplinas). Bloquea HU-002.
 - Definir cuántos recordatorios máximos hay por día (HU-004).
-- Elegir las librerías concretas de almacenamiento local y navegación compatibles con Expo SDK 58.
 - Decidir si se parten HU-001 y HU-002 (INVEST: no son pequeñas) y si se estima HU-002 cuando el contenido esté definido.
 - Validar los supuestos de la ficha (una sola disciplina, ciclo de 66 días sin rachas punitivas, valor del nivel de 15 segundos).
 
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/ui-hu-001-onboarding · Interfaz e infraestructura de HU-001 · 2026-12-21
+- Entregable: HU-001 completa. Dominio con validación de hora y fallo al guardar; infraestructura con AsyncStorage, permiso de notificaciones y ayudantes de fecha; interfaz con Expo Router (onboarding de 3 pasos, aviso previo al permiso y pantalla inicial). 47 tests en verde; `typecheck`, `lint`, bundles de Android e iOS y `expo-doctor` (20 de 20) sin errores.
+- Decisiones:
+  - AsyncStorage detrás de la interfaz `RepositorioHabito`: lo más simple para este volumen, incluido en el SDK 58 y fácil de cambiar por SQLite si se necesita historial.
+  - Expo Router con rutas solo en `src/app` y componentes en `src/componentes`; el onboarding es una pantalla con los 3 pasos como estado interno.
+  - Validación en ejecución solo de la hora (`HORA_INVALIDA`: "Elige una hora válida"); si el repositorio falla, `NO_SE_PUDO_GUARDAR`: "No pudimos guardar tu configuración. Inténtalo de nuevo".
+  - Orden del permiso: confirmar hora → guardar el hábito → aviso previo → permiso → pantalla inicial. Rechazar el permiso o tocar "Ahora no" no bloquea el onboarding.
+  - Un solo PR con 5 commits separados (spec, dominio, infraestructura, interfaz y `CONTEXT.md`).
+- Aprendí:
+  - La versión 14 de `@testing-library/react-native` es asíncrona (`await render`, `userEvent`) y exige el paquete `test-renderer`.
+  - El SDK fija `react-dom@19.3.0`: `npx expo install react-dom` resolvió el conflicto de pares sin forzar nada.
+  - En Expo Router cada archivo de `src/app` es una ruta, así que los componentes van fuera de esa carpeta.
+  - El selector nativo decide el formato 12 h / 24 h; en Android conviene verificar el botón que abre el diálogo.
+- Pendiente: prueba real en dispositivo con Expo Go, formato 12 h / 24 h en Android, spike de recordatorios (HU-004), anillo real (HU-005) y límite defensivo de 60 caracteres en el dominio (ver Pendientes).
 
 ### feat/hu-001-configurar-habito · Dominio de HU-001 con TDD · 2026-12-21
 - Entregable: `src/dominio/configurar-habito.ts` y 8 tests en `src/dominio/configurar-habito.test.ts` (5 escenarios Gherkin, la regla R4 y 2 de borde), todos en verde. Harness comprobado: los hooks de git pasan sus pruebas y bloquearon en vivo el push a `main` y el borrado de ramas. `npm test`, `typecheck`, `build` y `lint` terminan en 0.
