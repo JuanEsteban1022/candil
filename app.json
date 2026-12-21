@@ -34,7 +34,10 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
-      ]
-    ]
+      ],
+      "expo-router",
+      "@react-native-community/datetimepicker"
+    ],
+    "scheme": "candil"
   }
 }

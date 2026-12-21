@@ -19,11 +19,13 @@
 
 ## Código
 - `src/dominio`: reglas del hábito (día cumplido, ciclo de 66 días, progreso). TypeScript puro: **no importa React, React Native ni Expo**, para probarlo con TDD.
-- `src/app`: interfaz y pantallas (React Native).
-- `src/infraestructura`: almacenamiento local y notificaciones locales. Implementa lo que necesita el dominio.
+- `src/app`: **solo rutas** de Expo Router (cada archivo es una pantalla; `_layout.tsx` define la navegación). Sin lógica ni componentes reutilizables.
+- `src/componentes`: componentes de interfaz (React Native), agrupados por pantalla o flujo. Muestran los mensajes que decide el dominio; no duplican reglas.
+- `src/infraestructura`: almacenamiento local (AsyncStorage), permiso y notificaciones locales, y ayudantes de fecha. Implementa lo que necesita el dominio.
+- Pruebas: el dominio y la infraestructura con Jest; los componentes con `@testing-library/react-native` (v14: `render` y `userEvent` son asíncronos). Los componentes reciben el repositorio y el permiso por propiedades, para probarlos sin dispositivo.
 - `assets/`: iconos y splash (los referencia `app.json`).
 - Las reglas de negocio salen de `specs/` y los términos de `docs/dominio.md` (lenguaje ubicuo).
-- El generador de Expo trajo un `AGENTS.md` con guías para agentes: léelo antes de tocar APIs de Expo o React Native. Su regla de "Expo Router" no se aplica todavía: la navegación se decide al implementar HU-001.
+- El generador de Expo trajo un `AGENTS.md` con guías para agentes: léelo antes de tocar APIs de Expo o React Native. La navegación usa Expo Router, como pide ese archivo.
 - Las carpetas `ios/` y `android/` se generan solas (no se editan a mano). Para comportamiento nativo, usa `app.json` y plugins de configuración.
 - En una versión nueva del SDK, consulta la documentación de la versión instalada: tus recuerdos de la API pueden estar desactualizados.
 
