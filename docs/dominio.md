@@ -1,0 +1,54 @@
+# Dominio · Candil
+
+Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
+
+## Glosario (lenguaje ubicuo)
+| Término | Definición | Ejemplo |
+|---|---|---|
+| Disciplina | Práctica espiritual que el usuario sostiene. En el MVP hay dos y solo una activa a la vez | "Oración guiada", "Lectura de un Salmo" |
+| Ancla | Rutina existente a la que se vincula el hábito, escrita como frase completa | "Después de preparar el café" |
+| Hora del ancla | Hora local a la que el usuario hace su rutina y recibe el recordatorio | 06:50 |
+| Nivel | Esfuerzo de la sesión del día | 15 segundos, 1 minuto o 5 minutos |
+| Sesión | Momento diario en que el usuario lee el texto del nivel elegido. Termina al tocar "Terminé" | Sesión de 1 minuto del 2027-01-07 |
+| Día cumplido | Día en que el usuario terminó una sesión, con cualquiera de los 3 niveles | 2027-01-06, nivel de 15 segundos |
+| Día | Va de 00:00 a 00:00 hora local y pertenece a la fecha en que se toca "Terminé" | 2027-01-11 |
+| Ciclo | Recorrido de 66 días cumplidos. No vence por calendario | 33 de 66 días |
+| Anillo de constancia | Progreso visual del ciclo: días cumplidos sobre 66, en porcentaje entero | 50 % |
+| Micro-cierre emocional | Toque opcional al terminar la sesión para marcar cómo se siente el usuario | "Agradecido" |
+| Emoción | Una de tres opciones del micro-cierre | En paz, Agradecido, Fortalecido |
+| Recordatorio | Notificación local a la hora del ancla, que no se envía si el día ya está cumplido | "Antes de dormir, abre Candil" |
+| Mensaje de gracia | Texto de retorno tras días sin cumplir, sin culpa ni contadores | "Cada día cuenta. Empieza hoy con 15 segundos." |
+| Onboarding | Configuración inicial: disciplina, ancla y hora | Daniela, 2027-01-04 |
+| Registro anónimo de uso (RT-01) | Eventos básicos de uso y retención con un ID anónimo, sin datos sensibles | `DiaCumplido` |
+| ID anónimo | Identificador generado en el dispositivo que no identifica a la persona | — |
+| Hábito *(nuevo)* | Configuración y progreso de una persona: disciplina, ancla, hora y días cumplidos. Es la raíz del dominio | El hábito de Daniela |
+| Día sin cumplir *(nuevo)* | Día transcurrido sin sesión terminada. Se deduce al abrir la app; no resta progreso | 2027-01-06 |
+
+## Entidades y objetos de valor
+| Nombre | Tipo (entidad / valor) | Atributos |
+|---|---|---|
+| Hábito | entidad | disciplina, ancla, hora del ancla, fecha de onboarding, días cumplidos |
+| Día cumplido | entidad | fecha, nivel, emoción (opcional) |
+| Disciplina | valor | "Oración guiada" o "Lectura de un Salmo" |
+| Ancla | valor | frase completa (de la lista o texto libre) |
+| Hora del ancla | valor | hora y minutos, hora local |
+| Nivel | valor | 15 segundos, 1 minuto o 5 minutos |
+| Emoción | valor | En paz, Agradecido o Fortalecido |
+| Progreso del ciclo | valor | días cumplidos, total 66, porcentaje entero |
+
+## Agregados
+| Raíz | Contiene | Regla que protege |
+|---|---|---|
+| Hábito | Días cumplidos, disciplina, ancla, hora del ancla | Hay una sola disciplina activa. Un día solo se cuenta una vez. El progreso es días cumplidos sobre 66 y nunca baja. No hay racha ni días atrasados |
+
+## Eventos de dominio
+En pasado: `AlgoOcurrido`.
+- `OnboardingCompletado`
+- `DiaCumplido` (incluye el nivel, nunca la emoción)
+- `EmocionRegistrada` (solo en local; no se envía en RT-01)
+- `DiaSinCumplirDetectado` *(nuevo)* (deducido al abrir la app)
+- `HabitoRetomado` *(nuevo)* (primer día cumplido tras uno o más días sin cumplir)
+- `CicloCompletado` (al llegar a 66 días cumplidos)
+
+## Contextos delimitados
+Uno solo en el MVP. El registro anónimo de uso (RT-01) es un servicio periférico que solo recibe `OnboardingCompletado`, `DiaCumplido`, `DiaSinCumplirDetectado` y `HabitoRetomado`.
