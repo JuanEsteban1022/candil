@@ -43,12 +43,27 @@ Escenario: "Otro..." con el texto vacío
   Cuando toca "Continuar"
   Entonces Candil no avanza
   Y muestra el mensaje "Escribe tu rutina o elige una de la lista"
+
+Escenario: Una hora inválida no se guarda
+  Dado que la configuración llega con la disciplina "Oración guiada", el ancla "Antes de dormir" y la hora "25:99"
+  Cuando Candil intenta confirmar
+  Entonces Candil no guarda nada
+  Y muestra el mensaje "Elige una hora válida"
+
+Escenario: El dispositivo no puede guardar la configuración
+  Dado que Daniela completó la disciplina "Oración guiada", el ancla "Después de preparar el café" y la hora 06:50
+  Y el almacenamiento del dispositivo falla al guardar
+  Cuando confirma
+  Entonces Candil no marca el onboarding como completado
+  Y muestra el mensaje "No pudimos guardar tu configuración. Inténtalo de nuevo"
 ```
 
 ## 3. Reglas de negocio
 - **R1.** Hay dos disciplinas: "Oración guiada" y "Lectura de un Salmo". Se elige una sola y queda activa una a la vez.
 - **R2.** El ancla es una frase completa. Se elige de la lista cerrada ("Después de preparar el café", "Después de lavarme los dientes", "Antes de salir de casa", "Antes de dormir") o se escribe con "Otro...".
-- **R3.** La hora del ancla es una hora local. El selector empieza en 07:00 y respeta el formato 12 h o 24 h del sistema del dispositivo. Internamente se guarda como HH:MM.
+- **R3.** La hora del ancla es una hora local. El selector empieza en 07:00 y respeta el formato 12 h o 24 h del sistema del dispositivo. Internamente se guarda como HH:MM. El dominio valida en ejecución que sea una hora real entre 00:00 y 23:59; la disciplina y el ancla de la lista las protegen los tipos y la interfaz.
+- **R3b.** El orden de validación es disciplina, ancla y hora. Se muestra solo el primer error.
+- **R3c.** Si el almacenamiento del dispositivo falla al guardar, no se marca el onboarding como completado y se muestra un error; la app no se cierra.
 - **R4.** Sin disciplina o sin ancla no se puede avanzar. Un "Otro..." vacío, o con solo espacios, cuenta como sin ancla.
 - **R5.** El texto libre del ancla admite como máximo 60 caracteres. El campo corta la escritura al llegar a 60 (no hay mensaje de error) y muestra un contador discreto, por ejemplo "42/60".
 - **R6.** Al confirmar la hora, la app muestra un aviso previo con el texto "Te recordaremos tu momento a la hora que elegiste. Puedes desactivarlo cuando quieras desde los ajustes de tu teléfono." y dos botones, "Activar recordatorio" y "Ahora no". Solo con "Activar recordatorio" se lanza el aviso nativo de permiso. Si el usuario elige "Ahora no" o rechaza el permiso, el onboarding se completa igual y la app no se bloquea (HU-004 gestiona el estado sin permiso).
@@ -75,6 +90,8 @@ Escenario: "Otro..." con el texto vacío
 | Disciplina no elegida | Toca "Continuar" sin disciplina | "Elige una disciplina para empezar" |
 | Ancla no elegida | Toca "Continuar" sin ancla de la lista | "Elige después de qué rutina vas a abrir Candil" |
 | "Otro..." vacío | Toca "Continuar" con "Otro..." y el texto en blanco | "Escribe tu rutina o elige una de la lista" |
+| Hora inválida | La hora no es HH:MM entre 00:00 y 23:59 | "Elige una hora válida" |
+| No se pudo guardar | El almacenamiento del dispositivo falla al guardar | "No pudimos guardar tu configuración. Inténtalo de nuevo" |
 
 ## 5. Fuera de alcance
 - Cambiar después la hora, el ancla o el nivel (Should, no es del MVP mínimo).

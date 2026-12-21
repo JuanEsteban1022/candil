@@ -51,6 +51,19 @@ Escenario: "Otro..." con el texto vacío
   Cuando toca "Continuar"
   Entonces Candil no avanza
   Y muestra el mensaje "Escribe tu rutina o elige una de la lista"
+
+Escenario: Una hora inválida no se guarda
+  Dado que la configuración llega con la disciplina "Oración guiada", el ancla "Antes de dormir" y la hora "25:99"
+  Cuando Candil intenta confirmar
+  Entonces Candil no guarda nada
+  Y muestra el mensaje "Elige una hora válida"
+
+Escenario: El dispositivo no puede guardar la configuración
+  Dado que Daniela completó la disciplina "Oración guiada", el ancla "Después de preparar el café" y la hora 06:50
+  Y el almacenamiento del dispositivo falla al guardar
+  Cuando confirma
+  Entonces Candil no marca el onboarding como completado
+  Y muestra el mensaje "No pudimos guardar tu configuración. Inténtalo de nuevo"
 ```
 
 ## Revisión INVEST
