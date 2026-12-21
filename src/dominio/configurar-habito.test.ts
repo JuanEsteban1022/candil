@@ -130,6 +130,92 @@ describe('HU-001 · Configurar mi hábito al empezar', () => {
     expect(repositorio.guardados).toHaveLength(0);
   });
 
+  test('Escenario: Una hora inválida no se guarda', async () => {
+    const resultado = await configurarHabito(
+      {
+        disciplina: 'Oración guiada',
+        ancla: { tipo: 'lista', valor: 'Antes de dormir' },
+        hora: '25:99',
+      },
+      { repositorio, hoy: HOY },
+    );
+
+    expect(resultado).toEqual({
+      ok: false,
+      error: 'HORA_INVALIDA',
+      mensaje: 'Elige una hora válida',
+    });
+    expect(repositorio.guardados).toHaveLength(0);
+  });
+
+  test.each(['', '7:5', '24:00', '12:60', '06:5', 'abc', '06-50'])(
+    'Regla R3: la hora "%s" no es una hora válida',
+    async (hora) => {
+      const resultado = await configurarHabito(
+        {
+          disciplina: 'Oración guiada',
+          ancla: { tipo: 'lista', valor: 'Antes de dormir' },
+          hora,
+        },
+        { repositorio, hoy: HOY },
+      );
+
+      expect(resultado).toMatchObject({ ok: false, error: 'HORA_INVALIDA' });
+      expect(repositorio.guardados).toHaveLength(0);
+    },
+  );
+
+  test.each(['00:00', '07:00', '23:59'])(
+    'Regla R3: la hora "%s" es válida',
+    async (hora) => {
+      const resultado = await configurarHabito(
+        {
+          disciplina: 'Oración guiada',
+          ancla: { tipo: 'lista', valor: 'Antes de dormir' },
+          hora,
+        },
+        { repositorio, hoy: HOY },
+      );
+
+      expect(resultado).toMatchObject({ ok: true, habito: { hora } });
+    },
+  );
+
+  test('Regla R3b: se muestra solo el primer error (disciplina, ancla, hora)', async () => {
+    const resultado = await configurarHabito(
+      { disciplina: null, ancla: null, hora: '25:99' },
+      { repositorio, hoy: HOY },
+    );
+
+    expect(resultado).toMatchObject({
+      ok: false,
+      error: 'DISCIPLINA_NO_ELEGIDA',
+    });
+  });
+
+  test('Escenario: El dispositivo no puede guardar la configuración', async () => {
+    const repositorioQueFalla: RepositorioHabito = {
+      guardar: async () => {
+        throw new Error('almacenamiento lleno');
+      },
+    };
+
+    const resultado = await configurarHabito(
+      {
+        disciplina: 'Oración guiada',
+        ancla: { tipo: 'lista', valor: 'Después de preparar el café' },
+        hora: '06:50',
+      },
+      { repositorio: repositorioQueFalla, hoy: HOY },
+    );
+
+    expect(resultado).toEqual({
+      ok: false,
+      error: 'NO_SE_PUDO_GUARDAR',
+      mensaje: 'No pudimos guardar tu configuración. Inténtalo de nuevo',
+    });
+  });
+
   test('Borde: "Otro..." con espacios alrededor se guarda recortado', async () => {
     const resultado = await configurarHabito(
       {

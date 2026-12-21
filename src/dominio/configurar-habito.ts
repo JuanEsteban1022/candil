@@ -30,7 +30,9 @@ export type ProgresoCiclo = {
 export type ErrorConfiguracion =
   | 'DISCIPLINA_NO_ELEGIDA'
   | 'ANCLA_NO_ELEGIDA'
-  | 'ANCLA_OTRO_VACIA';
+  | 'ANCLA_OTRO_VACIA'
+  | 'HORA_INVALIDA'
+  | 'NO_SE_PUDO_GUARDAR';
 
 export type ResultadoConfiguracion =
   | {
@@ -41,48 +43,93 @@ export type ResultadoConfiguracion =
     }
   | { ok: false; error: ErrorConfiguracion; mensaje: string };
 
+export type Validacion<T> =
+  | { ok: true; valor: T }
+  | { ok: false; error: ErrorConfiguracion; mensaje: string };
+
 export interface RepositorioHabito {
   guardar(habito: Habito): Promise<void>;
 }
 
-const MENSAJES: Record<ErrorConfiguracion, string> = {
+export const MENSAJES: Record<ErrorConfiguracion, string> = {
   DISCIPLINA_NO_ELEGIDA: 'Elige una disciplina para empezar',
   ANCLA_NO_ELEGIDA: 'Elige después de qué rutina vas a abrir Candil',
   ANCLA_OTRO_VACIA: 'Escribe tu rutina o elige una de la lista',
+  HORA_INVALIDA: 'Elige una hora válida',
+  NO_SE_PUDO_GUARDAR:
+    'No pudimos guardar tu configuración. Inténtalo de nuevo',
 };
 
 const TOTAL_DIAS_CICLO = 66;
+const FORMATO_HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
 
-function fallo(error: ErrorConfiguracion): ResultadoConfiguracion {
+function fallo(error: ErrorConfiguracion): {
+  ok: false;
+  error: ErrorConfiguracion;
+  mensaje: string;
+} {
   return { ok: false, error, mensaje: MENSAJES[error] };
+}
+
+// Validadores por paso: la interfaz los usa en cada "Continuar" y
+// configurarHabito los usa al confirmar.
+
+export function validarDisciplina(
+  disciplina: Disciplina | null,
+): Validacion<Disciplina> {
+  if (disciplina === null) {
+    return fallo('DISCIPLINA_NO_ELEGIDA');
+  }
+  return { ok: true, valor: disciplina };
+}
+
+export function validarAncla(ancla: AnclaElegida | null): Validacion<string> {
+  if (ancla === null) {
+    return fallo('ANCLA_NO_ELEGIDA');
+  }
+  const texto = ancla.tipo === 'lista' ? ancla.valor : ancla.texto.trim();
+  if (texto === '') {
+    return fallo('ANCLA_OTRO_VACIA');
+  }
+  return { ok: true, valor: texto };
+}
+
+export function validarHora(hora: string): Validacion<string> {
+  if (!FORMATO_HORA.test(hora)) {
+    return fallo('HORA_INVALIDA');
+  }
+  return { ok: true, valor: hora };
 }
 
 export async function configurarHabito(
   entrada: EntradaConfiguracion,
   contexto: { repositorio: RepositorioHabito; hoy: string },
 ): Promise<ResultadoConfiguracion> {
-  if (entrada.disciplina === null) {
-    return fallo('DISCIPLINA_NO_ELEGIDA');
+  const disciplina = validarDisciplina(entrada.disciplina);
+  if (!disciplina.ok) {
+    return disciplina;
   }
-  if (entrada.ancla === null) {
-    return fallo('ANCLA_NO_ELEGIDA');
+  const ancla = validarAncla(entrada.ancla);
+  if (!ancla.ok) {
+    return ancla;
   }
-
-  const ancla =
-    entrada.ancla.tipo === 'lista'
-      ? entrada.ancla.valor
-      : entrada.ancla.texto.trim();
-  if (ancla === '') {
-    return fallo('ANCLA_OTRO_VACIA');
+  const hora = validarHora(entrada.hora);
+  if (!hora.ok) {
+    return hora;
   }
 
   const habito: Habito = {
-    disciplina: entrada.disciplina,
-    ancla,
-    hora: entrada.hora,
+    disciplina: disciplina.valor,
+    ancla: ancla.valor,
+    hora: hora.valor,
     fechaOnboarding: contexto.hoy,
   };
-  await contexto.repositorio.guardar(habito);
+
+  try {
+    await contexto.repositorio.guardar(habito);
+  } catch {
+    return fallo('NO_SE_PUDO_GUARDAR');
+  }
 
   return {
     ok: true,
