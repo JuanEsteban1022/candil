@@ -37,6 +37,7 @@
       ],
       "expo-router",
       "@react-native-community/datetimepicker"
-    ]
+    ],
+    "scheme": "candil"
   }
 }
