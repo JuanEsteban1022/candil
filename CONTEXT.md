@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `feat/rediseno-pantallas` abierto, pendiente de revisión visual en iPhone y fusión) |
-| Última tarea cerrada | `feat/rediseno-pantallas` (rediseño R3 y R4: inicio, onboarding y sesión con el tema) |
+| Tarea en curso | (ninguna; PR de `feat/hu-006-cambiar-hora` abierto, pendiente de revisión y fusión) |
+| Última tarea cerrada | `feat/hu-006-cambiar-hora` (HU-006: cambiar la hora del recordatorio desde Ajustes) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Revisar el rediseño en el iPhone y fusionar su PR; probar HU-004 en el iPhone. Luego, lo que decidas del backlog (contenido real de 66 días, Android, RT-01). Android sigue sin verificar |
+| Siguiente paso | Probar en el iPhone el rediseño, HU-004 y HU-006, y fusionar el PR. Luego, según tus decisiones: contenido real de 66 días (autor, revisión y plazo), RT-01 (destino, consentimiento y métrica de 48 h) y un Android para probar. Android sigue sin verificar |
 
 ---
 
@@ -46,6 +46,8 @@ Lo que apareció pero no es de la tarea actual.
 - **Verificar las citas bíblicas antes de publicar:** los 14 Salmos del banco de muestra (23, 121, 46, 91, 27, 34, 139, 42, 62, 103, 100, 63, 16 y 90) están escritos de memoria en la Reina-Valera 1909 (dominio público, ortografía actual). Comprobarlos literalmente contra una edición, en especial 34, 139 y 103. Algunos pasajes se recortaron (90:12, 14 y 16; 139:1-5, 23-24; 42:1, 2 y 5).
 - **HU-004 sin verificar en dispositivo:** prueba física completa en iPhone (oferta, permiso, banner con la app abierta, cancelación al tocar "Terminé" y regreso desde Ajustes). Android y la prueba de una noche completa (I del spike) también siguen pendientes.
 - **Cableado de las rutas de HU-004 sin test automático:** `_layout.tsx`, `index.tsx` y `sesion.tsx` solo pasan typecheck y bundle; los componentes, el hook y el dominio sí tienen pruebas.
+- **HU-006 sin verificar en dispositivo:** cambiar la hora desde Ajustes y comprobar que el aviso llega a la hora nueva (con la app cerrada y bloqueada), y que el inicio muestra la hora nueva al volver. Las rutas `ajustes.tsx` e `index.tsx` (recarga del hábito al recuperar el foco) solo pasan typecheck y bundle; el hook `useHabitoVigente`, la pantalla y el dominio sí tienen pruebas.
+- **Más ajustes (Should del PRD):** cambiar el ancla y el nivel por defecto quedan para historias aparte; la pantalla de Ajustes está lista para sumarlos. Cambiar el ancla también cambia el texto del aviso y, desde HU-006, ya no altera el orden del contenido de muestra.
 - **Rediseño sin verificar a ojo:** las pantallas nuevas solo se probaron con tests; falta verlas en un iPhone (espaciados, fuentes, el tamaño del anillo) y en Android (íconos, tarjetas con textos largos y fuentes de sistema grandes). La tarjeta de lectura con el texto de 5 minutos hace scroll: confirmar que se lee bien.
 - **Android sin verificar:** HU-001 a HU-005 solo se han visto en un iPhone. Repetir la checklist en un Android real cuando haya uno. La ruta `src/app/sesion.tsx` no tiene test propio; se cubre con las pruebas de integración.
 - **Permiso de notificaciones en Android 13 o superior (sin verificar):** `solicitarPermisoNotificaciones` ahora crea el canal `recordatorios` (importancia por defecto) antes de pedir el permiso, con pruebas en rojo primero. Falta comprobar en un Android real que el aviso del sistema aparezca. La importancia de un canal ya creado no se puede subir desde la app; HU-004 programa sus avisos en ese mismo canal.
@@ -61,6 +63,19 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/hu-006-cambiar-hora · Cambiar la hora del recordatorio (HU-006) · 2026-12-22
+- Entregable: dominio `cambiarHoraDelRecordatorio`, pantalla Ajustes con el selector de hora y "Guardar", botón de ajustes en el inicio, hook `useHabitoVigente` (el inicio relee el hábito al recuperar el foco), botón de ícono reutilizable, spec `specs/HU-006/spec.md` y la historia con 11 escenarios. 533 tests en 43 suites, typecheck, lint, build de Android, bundle de iOS y `expo-doctor` en verde.
+- Decisiones:
+  - Alcance solo de la hora; el ancla y el nivel por defecto van en historias aparte. Tras guardar se queda en Ajustes, sin mensaje de éxito.
+  - La semilla del orden del contenido de muestra usa solo fecha de onboarding y disciplina (cambia HU-002 R16): editar la hora o el ancla no reordena los textos ni repite uno ya leído.
+  - La hora se guarda aunque falle la reprogramación o no se puedan leer los días; en ese caso los avisos se reprograman la próxima vez que se abre la app.
+  - El hábito se relee y la versión sube en el mismo renderizado, para recalcular los avisos una sola vez con la hora nueva (evita una pasada intermedia con la hora vieja que podía mezclar avisos).
+- Aprendí:
+  - Al cambiar un dato que alimenta una semilla hay que revisar quién más lo usa: la hora estaba en la semilla del contenido.
+  - Prettier no está configurado en el proyecto y su valor por defecto reescribe todo con comillas dobles: se reformateó con las opciones del estilo existente.
+  - Dos pulsaciones simultáneas sobre un botón que se desactiva rompen el sistema de toques de las pruebas; se prueba con una puerta que retiene el guardado.
+- Pendiente: probar en iPhone y Android (ver Pendientes).
 
 ### feat/rediseno-pantallas · Rediseño de las pantallas (R3 y R4) · 2026-12-22
 - Entregable: inicio (cabecera con la vela, anillo verde, conteo "N / 66 días" en monoespaciada), onboarding (disciplinas en tarjetas, anclas en chips con ícono, bienvenida sin culpa), sesión (niveles con subtítulo, lectura en tarjeta serif con flecha para volver, micro-cierre con tres botones con ícono, "Día cumplido" y "Ya cumpliste hoy") y `design/` movida a `docs/diseno/`. 489 tests en 38 suites, typecheck, lint, build de Android, bundle de iOS y `expo-doctor` en verde.

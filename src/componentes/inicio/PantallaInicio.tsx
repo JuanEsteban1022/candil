@@ -9,6 +9,7 @@ import { StyleSheet, View } from 'react-native';
 import type { Habito } from '../../dominio/configurar-habito';
 import { colores, espaciado, radios } from '../../tema';
 import { Boton } from '../ui/Boton';
+import { BotonDeIcono } from '../ui/BotonDeIcono';
 import { Icono } from '../ui/Icono';
 import { Texto } from '../ui/Texto';
 import { AnilloConstancia } from './AnilloConstancia';
@@ -18,6 +19,7 @@ type Props = {
   diasCumplidos: number;
   mensajeDeGracia: string | null;
   alEmpezarSesion: () => void;
+  alAbrirAjustes?: () => void; // HU-006: botón de ajustes en la cabecera, si se ofrece
   avisoRecordatorios?: ReactNode; // tarjeta de HU-004 (oferta o ajustes), si corresponde
 };
 
@@ -26,13 +28,19 @@ export function PantallaInicio({
   diasCumplidos,
   mensajeDeGracia,
   alEmpezarSesion,
+  alAbrirAjustes,
   avisoRecordatorios,
 }: Props) {
   return (
     <View style={estilos.contenedor}>
       <View style={estilos.cabecera}>
         <Icono nombre="vela" color="flame" tamano={28} testID="icono-vela" />
-        <Texto variante="tituloGrande">Hoy</Texto>
+        <Texto variante="tituloGrande" style={estilos.titulo}>
+          Hoy
+        </Texto>
+        {alAbrirAjustes && (
+          <BotonDeIcono icono="ajustes" etiqueta="Ajustes" alPresionar={alAbrirAjustes} />
+        )}
       </View>
 
       <View style={estilos.centro}>
@@ -62,6 +70,7 @@ export function PantallaInicio({
 const estilos = StyleSheet.create({
   contenedor: { flex: 1, padding: espaciado.margenPagina, gap: espaciado.md },
   cabecera: { flexDirection: 'row', alignItems: 'center', gap: espaciado.sm },
+  titulo: { flex: 1 },
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: espaciado.md },
   centrado: { textAlign: 'center' },
   pildora: {

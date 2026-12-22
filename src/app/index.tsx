@@ -3,14 +3,14 @@
 // archivo de src/app es una ruta.
 
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
 import { ActivityIndicator, Linking, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ContenedorInicio } from '../componentes/inicio/ContenedorInicio';
 import { useAlVolverAlPrimerPlano } from '../componentes/inicio/useAlVolverAlPrimerPlano';
+import { useHabitoVigente } from '../componentes/inicio/useHabitoVigente';
 import { Onboarding } from '../componentes/onboarding/Onboarding';
-import type { Habito } from '../dominio/configurar-habito';
 import { fechaLocal } from '../infraestructura/fecha';
 import { solicitarPermisoNotificaciones } from '../infraestructura/permiso-notificaciones';
 import { programadorDeAvisos } from '../infraestructura/programador-compartido';
@@ -23,37 +23,22 @@ const repositorioDias = new RepositorioDiasCumplidosAsyncStorage();
 
 export default function Inicio() {
   const router = useRouter();
-  const [cargando, setCargando] = useState(true);
-  const [habito, setHabito] = useState<Habito | null>(null);
-  // Cada vez que el inicio recupera el foco (p. ej. al volver de la sesión, o con la app abierta
-  // pasada la medianoche) sube la versión y el contenedor recalcula con la fecha de hoy (R10).
-  const [version, setVersion] = useState(0);
-
-  useEffect(() => {
-    let activo = true;
-    repositorio
-      .obtener()
-      .catch(() => null) // si no se puede leer, se vuelve a mostrar el onboarding
-      .then((guardado) => {
-        if (activo) {
-          setHabito(guardado);
-          setCargando(false);
-        }
-      });
-    return () => {
-      activo = false;
-    };
-  }, []);
+  // Cada vez que el inicio recupera el foco (p. ej. al volver de la sesión o de Ajustes, o con la
+  // app abierta pasada la medianoche) se vuelve a leer el hábito y sube la versión: el contenedor
+  // recalcula con la fecha de hoy y la hora vigente (HU-005 R10, HU-006 R9).
+  const { cargando, habito, version, recargar, setHabito } = useHabitoVigente(repositorio);
 
   useFocusEffect(
     useCallback(() => {
-      setVersion((v) => v + 1);
-    }, []),
+      void recargar();
+    }, [recargar]),
   );
 
   // Al volver a Candil desde los ajustes del teléfono (por ejemplo, tras conceder el permiso de
   // notificaciones) la pantalla no cambia, así que se resincroniza al volver al primer plano.
-  useAlVolverAlPrimerPlano(() => setVersion((v) => v + 1));
+  useAlVolverAlPrimerPlano(() => {
+    void recargar();
+  });
 
   if (cargando) {
     return (
@@ -72,6 +57,7 @@ export default function Inicio() {
           hoy={fechaLocal}
           version={version}
           alEmpezarSesion={() => router.push('/sesion')}
+          alAbrirAjustes={() => router.push('/ajustes')}
           programador={programadorDeAvisos}
           solicitarPermiso={solicitarPermisoNotificaciones}
           abrirAjustes={() => {
