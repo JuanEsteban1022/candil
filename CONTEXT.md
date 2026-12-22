@@ -9,9 +9,9 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
 | Tarea en curso | — |
-| Última tarea cerrada | `feat/rediseno-tema-y-componentes` (rediseño R1 y R2: tema, fuentes y componentes base, sin cambios visibles) |
+| Última tarea cerrada | `chore/spike-notificaciones` (spike de recordatorios locales: resultados en iPhone, ADR-0002 aceptado y planificador de la ventana) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Fusionar el PR de R1 y R2; anotar E y F del spike y fusionar el PR #6; construir HU-004 (spec ya escrita en `feat/hu-004-recordatorio`); después aplicar el rediseño a las pantallas (R3 y R4). Android sigue sin verificar |
+| Siguiente paso | Fusionar el PR #6; construir HU-004 (la spec está en `feat/hu-004-recordatorio`: rehacer esa rama sobre el nuevo `main`); después aplicar el rediseño a las pantallas (R3 y R4). Android sigue sin verificar |
 
 ---
 
@@ -36,7 +36,7 @@ Lo que apareció pero no es de la tarea actual.
 - **Rediseño, pasos R3 y R4 (aplicar a las pantallas):** inicio, onboarding, sesión, "Ya cumpliste hoy" y "Día cumplido" con el tema y los componentes de `src/componentes/ui`, y revisión visual en un iPhone. Va después de HU-004 para no chocar en `PantallaInicio` y `Sesion`. En lo funcional mandan el PRD y las specs aprobadas; de la maqueta se toma lo visual y estos textos: "Un paso pequeño cada día, sin culpa", "Sin cuentas ni rachas que castigan. Todo se guarda solo en tu teléfono." y los subtítulos de nivel "Un respiro breve" (15 s), "Pausa serena" (1 min) y "Tiempo profundo" (5 min).
 - **Mover `design/` a `docs/diseno/` y versionarla como referencia** al aplicar el rediseño (R3). Hoy no está en git, igual que `report/`.
 
-- Hacer un spike en dispositivos reales (Android e iOS) de los recordatorios locales antes de construir HU-004: entrega puntual, límite de notificaciones pendientes y compilación de desarrollo de Expo (ver ADR-0001).
+- **Spike de recordatorios (HU-004): terminado en iPhone** (iOS 18.2, Expo Go 58.0.0). Los avisos locales llegan con la app abierta, bloqueada y cerrada (C y D), iOS conserva 64 pendientes como máximo (E) y cancelar por identificador quita exactamente uno (F). ADR-0002 aceptado. **Sin verificar:** Android (entrega, retraso, permiso, reinicios y cierres forzados), la prueba de una noche completa (I) y la compilación propia fuera de Expo Go. Guía y resultados en `docs/spikes/notificaciones-locales.md`.
 - Decidir el destino del registro anónimo (RT-01): servicio de eventos, ya que el MVP no tiene backend propio.
 - **Verificado en un iPhone con Expo Go (2026-12-22):** HU-001, HU-002, HU-003 y HU-005 (onboarding, selector de hora, aviso y permiso, sesión, cambio de nivel, "Ya cumpliste hoy", micro-cierre, anillo y mensaje de gracia). Según el reporte, todo el flujo funcionó; hay capturas del inicio y de "Ya cumpliste hoy" en `report/`, que no está en git.
 - **Formato 12 h / 24 h en Android:** el botón que abre el diálogo de hora muestra la hora según la configuración regional, que puede no coincidir con el ajuste de 12/24 h del sistema. **Sin verificar: no hay un Android disponible.** Verificarlo en un dispositivo y, si falla, leer ese ajuste del sistema.
@@ -62,6 +62,21 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### chore/spike-notificaciones · Spike de recordatorios locales y ADR-0002 · 2026-12-22
+- Entregable: `src/dominio/ventana-recordatorios.ts` (planificador puro de la ventana de avisos, con 9 tests), la guía y los resultados en `docs/spikes/notificaciones-locales.md` y `docs/adr/0002-recordatorios-locales.md` (aceptado). La pantalla de pruebas se usó y se retiró, junto con su enlace en `index.tsx`. `typecheck`, `lint`, bundles y `expo-doctor` sin errores.
+- Decisiones:
+  - Avisos locales individuales, uno por día, en una ventana de 30 días con identificador `recordatorio-AAAA-MM-DD`, más un aviso de reactivación al final (31 en total, muy por debajo del límite de 64 de iOS). La ventana se recalcula al abrir la app y al cumplir un día; al tocar "Terminé" se cancela el aviso de hoy al instante.
+  - Un solo recordatorio por día; sin permiso de alarmas exactas en Android; sin servidor.
+  - Expo Go basta para desarrollar y probar en iOS; antes de la beta se confirma con una compilación propia.
+  - `sumarDias` vive solo en `fechas.ts`; el planificador la importa.
+  - La rama del spike se rebasó sobre `main` dos veces (el hook deniega `git merge`) y se subió con `--force-with-lease`. En los conflictos de `CONTEXT.md` de los commits intermedios se conservó la versión de `main` y el estado se reaplicó en un solo commit de cierre.
+- Aprendí:
+  - La pantalla del spike programaba las ventanas siempre a las 07:00: pasada esa hora, el aviso de hoy no se programaba y las pruebas E y F habrían dado números engañosos. Se corrigió programando a la hora actual más 3 minutos.
+  - Un spike con una tabla de resultados y una guía permite decidir con datos, y un ADR "propuesto" con supuestos explícitos se acepta cuando se confirman.
+  - No se anotó cuáles avisos descarta iOS al pasar de 64; no importa mientras la ventana use como máximo 31.
+  - Las ventanas de prueba dejan avisos reales programados: hay que cancelarlos todos al terminar.
+- Pendiente: verificar Android y la compilación propia, y la prueba de una noche completa (ver Pendientes).
 
 ### feat/rediseno-tema-y-componentes · Tema, fuentes y componentes base del rediseño (R1 y R2) · 2026-12-22
 - Entregable: `src/tema/` (colores, espaciado, radios, tipografía, carga de fuentes y cálculo de contraste) y `src/componentes/ui/` (`Texto`, `Icono`, `Boton`, `Tarjeta`, `Opcion` y `Chip`), trasladados de las maquetas de `design/`. 326 tests en 24 suites; `typecheck`, `lint`, bundles de Android e iOS y `expo-doctor` (20 de 20) sin errores. **Sin cambios visibles:** ninguna pantalla usa todavía los componentes.
