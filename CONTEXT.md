@@ -11,7 +11,7 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 | Tarea en curso | `feat/hu-002b-sesion-diaria`: pantalla de sesión con los 3 niveles y contenido de muestra (HU-002, parte b) |
 | Última tarea cerrada | `feat/hu-002a-dias-cumplidos` (HU-002 parte a: dominio y persistencia de días cumplidos) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Aprobar el plan de HU-002 (b) y empezar por la spec y la historia. El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
+| Siguiente paso | Cerrar HU-002 (b) con `/cerrar-tarea`; probar la sesión en un dispositivo con Expo Go. El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
 
 ---
 
@@ -43,7 +43,11 @@ Lo que apareció pero no es de la tarea actual.
 - Vigilar que `"types": ["jest"]` en `tsconfig.json` no excluya otros tipos globales al añadir módulos de Expo.
 - Revisar los 35 avisos de `npm audit` (16 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). No usar `npm audit fix --force`.
 - Definir `ios.bundleIdentifier` y `android.package` en `app.json` antes de la primera compilación para la beta.
-- **HU-002 (b):** la pantalla de sesión debe calcular `hoy` **al tocar "Terminé"**, no al abrir la sesión (R3 de la spec), y el día del ciclo que lee el contenido es días cumplidos + 1. Falta la interfaz `contenidoDelDia(disciplina, nivel, diaDelCiclo)` con textos de muestra, y decidir qué muestra la pantalla si el día ya estaba cumplido.
+- **Verificar las citas bíblicas antes de publicar:** los 14 Salmos del banco de muestra (23, 121, 46, 91, 27, 34, 139, 42, 62, 103, 100, 63, 16 y 90) están escritos de memoria en la Reina-Valera 1909 (dominio público, ortografía actual). Comprobarlos literalmente contra una edición, en especial 34, 139 y 103. Algunos pasajes se recortaron (90:12, 14 y 16; 139:1-5, 23-24; 42:1, 2 y 5).
+- **Probar la sesión (HU-002 b) en un dispositivo real** con `npm start` y Expo Go: elegir nivel, leer, "Terminé", volver a entrar el mismo día ("Ya cumpliste hoy"), cambiar de nivel y el inicio con los días cumplidos. Las pruebas usan el almacenamiento y el contenido reales pero simulan el dispositivo; la ruta `src/app/sesion.tsx` no tiene test propio.
+- **Contenido real de 66 días** (396 piezas) y paso del contenido de muestra a `modo: 'secuencial'` en `src/app/sesion.tsx`. Si el contenido real se sirve en orden, el escenario de no repetir texto ya no aplica.
+- **El inicio muestra "N de 66 días cumplidos" y su porcentaje, y el círculo sigue siendo provisional:** el anillo real y el mensaje de gracia son de HU-005.
+- Si no se puede leer el historial al abrir la sesión, hoy se muestra como un día nuevo (podría ofrecer de nuevo el nivel a quien ya cumplió). Decidir si debe mostrar un error.
 - Definir qué ve el usuario en HU-004 si eligió "Ahora no" en el aviso previo al permiso y si se le vuelve a ofrecer el recordatorio.
 - Definir con precisión la métrica de recuperación (48 h): propuesta de fallo = día sin cumplir y retoma = día cumplido en los 2 días siguientes.
 - Definir el método de registro de las métricas y los eventos de RT-01 (sin datos sensibles ni creencias).

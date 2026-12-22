@@ -13,6 +13,8 @@ Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
 | Día cumplido | Día en que el usuario terminó una sesión, con cualquiera de los 3 niveles. Si ya estaba cumplido, se conserva el nivel del primer registro | 2027-01-06, nivel de 15 segundos |
 | Día | Va de 00:00 a 00:00 hora local y pertenece a la fecha en que se toca "Terminé" | 2027-01-11 |
 | Ciclo | Recorrido de 66 días cumplidos. No vence por calendario | 33 de 66 días |
+| Banco de contenido *(nuevo)* | Lista de temas de una disciplina; cada tema trae un texto para cada uno de los 3 niveles. El nivel solo cambia la extensión, no el tema | 14 temas de muestra por disciplina |
+| Modo del contenido *(nuevo)* | Cómo se recorre el banco: *aleatorio* (orden propio de cada persona, por rondas y sin repetir; contenido de muestra) o *secuencial* (la posición n es el tema n; contenido real de 66 días) | Con 14 temas, la ronda 1 recorre los 14 sin repetir ninguno |
 | Día del ciclo *(nuevo)* | Posición que lee el contenido: días cumplidos + 1, no el calendario. Quien falta una semana retoma donde se quedó | Con 2 días cumplidos, el siguiente es el día 3 |
 | Anillo de constancia | Progreso visual del ciclo: días cumplidos sobre 66, en porcentaje entero | 50 % |
 | Micro-cierre emocional | Toque opcional al terminar la sesión para marcar cómo se siente el usuario | "Agradecido" |
