@@ -97,4 +97,24 @@ describe('HU-002 (b) · Sesión con almacenamiento y contenido reales', () => {
       screen.getByText(contenido(HABITO.disciplina, '15 segundos', 2).texto),
     ).toBeTruthy();
   });
+
+  test('HU-003: la emoción se guarda en el día cumplido y al volver no se ofrece de nuevo', async () => {
+    await abrirSesion('2027-01-06');
+    await user.press(await screen.findByText('1 minuto'));
+    await user.press(screen.getByText('Terminé'));
+    await screen.findByText('Día cumplido');
+
+    await user.press(screen.getByText('Agradecido'));
+    expect(await screen.findByText('Gracias por este momento.')).toBeTruthy();
+
+    // Lo guardado en el almacenamiento real conserva el día con su emoción.
+    expect(await new RepositorioDiasCumplidosAsyncStorage().obtenerTodos()).toEqual([
+      { fecha: '2027-01-06', nivel: '1 minuto', emocion: 'Agradecido' },
+    ]);
+
+    // Nueva sesión el mismo día: "Ya cumpliste hoy", sin volver a preguntar ni mostrar la emoción.
+    await abrirSesion('2027-01-06');
+    expect(await screen.findByText('Ya cumpliste hoy')).toBeTruthy();
+    expect(screen.queryAllByText('¿Cómo te sientes?')).toHaveLength(0);
+  });
 });

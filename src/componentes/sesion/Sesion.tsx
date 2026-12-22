@@ -9,9 +9,13 @@ import { ActivityIndicator, View } from 'react-native';
 import { diaDelCiclo } from '../../dominio/ciclo';
 import type { Habito } from '../../dominio/configurar-habito';
 import type { ContenidoDelDia } from '../../dominio/contenido';
-import { registrarDiaCumplido } from '../../dominio/dias-cumplidos';
+import {
+  registrarDiaCumplido,
+  registrarEmocion,
+} from '../../dominio/dias-cumplidos';
 import type {
   DiaCumplido,
+  Emocion,
   Nivel,
   RepositorioDiasCumplidos,
 } from '../../dominio/dias-cumplidos';
@@ -24,7 +28,12 @@ type Estado =
   | { tipo: 'cargando' }
   | { tipo: 'eligiendo' }
   | { tipo: 'leyendo'; nivel: Nivel }
-  | { tipo: 'completado'; diasCumplidos: number }
+  | {
+      tipo: 'completado';
+      diasCumplidos: number;
+      fecha: string; // día que se cumplió: ahí se guarda la emoción, no en la fecha de ahora (HU-003 R4)
+      emocionElegida: boolean;
+    }
   | { tipo: 'yaCumplido'; dia: DiaCumplido; diasCumplidos: number };
 
 type Props = {
@@ -42,6 +51,9 @@ export function Sesion({ habito, repositorio, contenido, hoy, alVolver }: Props)
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const guardandoRef = useRef(false);
+  const guardandoEmocionRef = useRef(false);
+  const [guardandoEmocion, setGuardandoEmocion] = useState(false);
+  const [errorEmocion, setErrorEmocion] = useState<string | null>(null);
 
   useEffect(() => {
     let activo = true;
@@ -86,12 +98,38 @@ export function Sesion({ habito, repositorio, contenido, hoy, alVolver }: Props)
     }
     setEstado(
       resultado.nuevo
-        ? { tipo: 'completado', diasCumplidos: resultado.diasCumplidos }
+        ? {
+            tipo: 'completado',
+            diasCumplidos: resultado.diasCumplidos,
+            fecha: resultado.dia.fecha,
+            emocionElegida: false,
+          }
         : {
             tipo: 'yaCumplido',
             dia: resultado.dia,
             diasCumplidos: resultado.diasCumplidos,
           },
+    );
+  }
+
+  // HU-003: la emoción es opcional. Un fallo aquí nunca deshace el día cumplido (R5) y se puede
+  // reintentar; al guardarla, las opciones desaparecen (R3).
+  async function elegirEmocion(fecha: string, emocion: Emocion) {
+    if (guardandoEmocionRef.current) {
+      return; // un doble toque no vuelve a guardar
+    }
+    guardandoEmocionRef.current = true;
+    setGuardandoEmocion(true);
+    setErrorEmocion(null);
+    const resultado = await registrarEmocion({ fecha, emocion }, { repositorio });
+    guardandoEmocionRef.current = false;
+    setGuardandoEmocion(false);
+    if (!resultado.ok) {
+      setErrorEmocion(resultado.mensaje);
+      return;
+    }
+    setEstado((actual) =>
+      actual.tipo === 'completado' ? { ...actual, emocionElegida: true } : actual,
     );
   }
 
@@ -128,7 +166,14 @@ export function Sesion({ habito, repositorio, contenido, hoy, alVolver }: Props)
       );
     case 'completado':
       return (
-        <DiaCompletado diasCumplidos={estado.diasCumplidos} alVolver={alVolver} />
+        <DiaCompletado
+          diasCumplidos={estado.diasCumplidos}
+          emocionElegida={estado.emocionElegida}
+          guardandoEmocion={guardandoEmocion}
+          errorEmocion={errorEmocion}
+          alElegirEmocion={(emocion) => elegirEmocion(estado.fecha, emocion)}
+          alVolver={alVolver}
+        />
       );
     case 'yaCumplido':
       return (
