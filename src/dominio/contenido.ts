@@ -9,6 +9,15 @@ export type TextoSesion = {
   texto: string;
 };
 
+// Los textos de un tema para los 3 niveles. El nivel solo cambia la extensión (spec R16b).
+export type TextosDelDia = Record<Nivel, string>;
+
+// Banco de contenido: para cada disciplina, una lista de temas.
+export type BancoDeContenido = Record<Disciplina, TextosDelDia[]>;
+
+// Cómo se recorre el banco: en orden propio por persona (muestra) o día a día (contenido real).
+export type ModoContenido = 'aleatorio' | 'secuencial';
+
 // `diaDelCiclo` va de 1 a 66 (ver `diaDelCiclo` en ciclo.ts). Siempre devuelve un texto.
 export type ContenidoDelDia = (
   disciplina: Disciplina,
