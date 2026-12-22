@@ -1,0 +1,145 @@
+# Spec · RT-01 Registro anónimo de uso
+
+> Spec viva: cambia **en el mismo PR** que el código. Va en `specs/RT-01/spec.md`.
+> Decisión de arquitectura: `docs/adr/0003-registro-anonimo-de-uso.md` (propuesta pendiente de confirmar). Historia: `docs/historias/RT-01-registro-anonimo-de-uso.md`.
+
+## 1. Contexto
+Candil envía, solo si la persona acepta, una **foto de uso** anónima (ID, fecha de onboarding y días cumplidos con su nivel) para calcular las métricas de constancia y recuperación del PRD. Se construye en dos partes: **(a) fundamentos** (esta parte: la foto, su privacidad y las definiciones de las métricas como código probado) y **(b) consentimiento y envío** (pantalla de consentimiento, ID, ajuste, cliente de envío y su configuración).
+
+## 2. Criterios de aceptación
+
+```gherkin
+Escenario: Se pregunta una sola vez tras el onboarding
+  Dado que Daniela terminó su onboarding el 2027-01-04
+  Cuando llega al inicio por primera vez
+  Entonces ve la pregunta "Ayúdanos a mejorar Candil" con los botones "Sí, ayudar" y "No, gracias"
+  Y no se ha enviado nada todavía
+
+Escenario: Daniela acepta y se envía su foto de uso
+  Dado que Daniela terminó su onboarding el 2027-01-04 y aún no cumple ningún día
+  Cuando toca "Sí, ayudar"
+  Entonces se envía una foto con su ID anónimo, la fecha de onboarding 2027-01-04 y ninguna fecha cumplida
+
+Escenario: Daniela rechaza y no se envía nada nunca
+  Dado que Daniela tocó "No, gracias"
+  Cuando cumple los días 2027-01-05 y 2027-01-06
+  Entonces no se envía ninguna foto
+  Y no se le vuelve a preguntar
+  Y la app funciona igual que para quien aceptó
+
+Escenario: La foto no lleva nada sensible
+  Dado que Daniela eligió "Lectura de un Salmo", el ancla "Antes de dormir" a las 22:30
+  Y marcó la emoción "En paz" el 2027-01-05
+  Cuando se envía su foto de uso
+  Entonces la foto solo contiene el ID, la fecha de onboarding, los días cumplidos con su nivel y la versión de la app
+  Y no aparece "Lectura de un Salmo", "Antes de dormir", "22:30" ni "En paz"
+
+Escenario: Al cumplir un día se actualiza la foto
+  Dado que Daniela aceptó compartir su uso
+  Cuando termina su sesión de 1 minuto el 2027-01-05
+  Entonces se envía una foto con el día 2027-01-05 en el nivel de 1 minuto
+
+Escenario: Sin conexión no pasa nada y el siguiente envío lo recupera
+  Dado que Daniela aceptó y no tiene conexión
+  Cuando cumple el día 2027-01-05
+  Entonces no ve ningún error
+  Y cuando abre la app con conexión el 2027-01-06 se envía la foto con el día 2027-01-05
+
+Escenario: Un fallo del servidor no se muestra
+  Dado que Daniela aceptó y el servidor responde con un error
+  Cuando se intenta enviar su foto
+  Entonces no ve ningún error ni se bloquea nada
+
+Escenario: El ID se genera una vez y es anónimo
+  Dado que Daniela aceptó compartir su uso
+  Cuando abre la app tres veces
+  Entonces usa siempre el mismo ID
+  Y el ID es un identificador aleatorio que no se deriva de su hábito ni de su dispositivo
+
+Escenario: Daniela cambia de opinión en Ajustes
+  Dado que Daniela aceptó compartir su uso
+  Cuando apaga "Compartir uso anónimo" en Ajustes
+  Entonces deja de enviarse su foto
+  Y puede volver a activarlo cuando quiera
+
+Escenario: Una persona cumple la constancia de las 9 semanas
+  Dado que una persona hizo su onboarding el 2027-01-04
+  Y cumplió al menos 4 días en cada una de las 9 semanas que van del 2027-01-05 al 2027-03-08
+  Cuando se evalúa el 2027-03-09
+  Entonces cumple la métrica de constancia
+
+Escenario: Una semana floja deja fuera de la constancia
+  Dado que una persona cumplió 4 días en 8 semanas y solo 3 en la semana 5
+  Cuando se evalúa el 2027-03-09
+  Entonces no cumple la métrica de constancia
+
+Escenario: Aún no se puede evaluar la constancia
+  Dado que una persona hizo su onboarding el 2027-01-04
+  Cuando se evalúa el 2027-03-08, antes de que termine la semana 9
+  Entonces su constancia aún no es evaluable
+
+Escenario: Quien vuelve en los 2 días siguientes a un fallo se recupera
+  Dado que una persona cumplió el 2027-01-05 y no cumplió el 2027-01-06
+  Cuando cumple el 2027-01-08
+  Entonces el fallo del 2027-01-06 cuenta como recuperado
+
+Escenario: Quien tarda más de 2 días no se recupera
+  Dado que una persona cumplió el 2027-01-05 y no cumplió desde el 2027-01-06
+  Cuando vuelve a cumplir el 2027-01-09
+  Entonces el fallo del 2027-01-06 no cuenta como recuperado
+
+Escenario: Una racha de días sin cumplir es un solo fallo
+  Dado que una persona cumplió el 2027-01-05 y no cumplió el 2027-01-06, el 2027-01-07 ni el 2027-01-08
+  Cuando se cuentan sus fallos
+  Entonces tiene un solo fallo, que empieza el 2027-01-06
+```
+
+## 3. Reglas de negocio
+
+### Parte (a) · Foto de uso y métricas
+- **R1.** La foto de uso tiene exactamente estos campos: `id`, `onboarding` (AAAA-MM-DD), `dias` (lista de `{ fecha, nivel }`, ordenada por fecha) y `version`. Ningún otro.
+- **R2.** La foto nunca incluye la disciplina, el ancla, la hora, la emoción ni ningún dato del dispositivo, aunque el hábito y los días cumplidos los tengan.
+- **R3.** El ID anónimo es un UUID v4. Se genera una vez en el dispositivo y no se deriva de ningún dato de la persona.
+- **R4. Constancia.** La semana k (de 1 a 9) son los 7 días que empiezan el día siguiente al del onboarding: la semana 1 va del día +1 al +7 y la semana 9 del +57 al +63. El día del onboarding no cuenta en ninguna semana. Cumple quien tiene al menos 4 días cumplidos en cada una de las 9 semanas.
+- **R5.** La constancia solo es evaluable cuando la semana 9 ya terminó: la fecha de evaluación es posterior al día +63.
+- **R6. Recuperación.** Un **fallo** empieza en un día D, desde el día siguiente al onboarding, sin día cumplido, cuando D es el primer día después del onboarding o el día anterior (D−1) sí estuvo cumplido. Una racha de días sin cumplir es un solo fallo.
+- **R7.** El fallo en D se **recupera** si hay un día cumplido en D+1 o en D+2. Solo se cuentan los fallos cuya ventana ya cerró (D+2 es anterior a la fecha de evaluación). La métrica es los fallos recuperados sobre los contados; sin fallos contados, no está definida.
+
+### Parte (b) · Consentimiento y envío
+- **R8.** Tras el onboarding se pregunta una sola vez ("Ayúdanos a mejorar Candil", con "Sí, ayudar" y "No, gracias"). Sin respuesta o con rechazo no se envía nada y no se vuelve a preguntar.
+- **R9.** Con consentimiento, la foto se envía al abrir la app y al cumplir un día. Es idempotente: reenviarla no duplica nada.
+- **R10.** Un fallo al enviar (sin conexión, error del servidor, tiempo agotado) no se muestra ni bloquea la app. El siguiente envío lleva la foto completa.
+- **R11.** El consentimiento se puede cambiar en Ajustes ("Compartir uso anónimo"). Al apagarlo se deja de enviar.
+- **R12.** Sin dirección del servicio configurada, no se envía nada aunque haya consentimiento.
+
+## 4. Contrato (parte a)
+| Entrada de `construirFotoDeUso` | Tipo | Descripción |
+|---|---|---|
+| id | string | UUID v4 anónimo |
+| habito | Habito | solo se usa `fechaOnboarding` |
+| dias | DiaCumplido[] | solo se usan `fecha` y `nivel` |
+| version | string | versión de la app |
+
+| Salida | Tipo | Descripción |
+|---|---|---|
+| FotoDeUso | { id, onboarding, dias, version } | R1 y R2 |
+
+| Función de métricas | Entrada | Salida |
+|---|---|---|
+| `evaluarConstancia(foto, hoy)` | foto y fecha de evaluación | `{ evaluable, cumple }` |
+| `fallosDeLaFoto(foto, hoy)` | foto y fecha de evaluación | lista de `{ inicio, recuperado }` (solo ventanas cerradas) |
+| `proporcionDeConstancia(fotos, hoy)` | lista de fotos | `{ evaluables, cumplen, proporcion }` |
+| `proporcionDeRecuperacion(fotos, hoy)` | lista de fotos | `{ fallos, recuperados, proporcion }` |
+
+`proporcion` es null si no hay evaluables o fallos. Las funciones de métricas las usa el análisis de la beta; no las importa la app.
+
+## 5. Fuera de alcance
+- La parte (b) (consentimiento, ID, envío y Ajustes) se construye en el siguiente PR.
+- Montar el servicio y la tabla (decisión y trabajo fuera del código de la app).
+- Borrar datos ya enviados (pendiente de la jurisdicción).
+- Medir si alguien abandona "por culpa" (solo se mide si vuelve).
+- Qué ocurre con los fallos después de completar el ciclo de 66 días cumplidos (Should #9 del PRD).
+
+## 6. Preguntas abiertas
+- Confirmar el destino (ADR-0003), las definiciones de las métricas y el opt-in.
+- País de los primeros usuarios: ley de datos aplicable y redacción final del consentimiento.

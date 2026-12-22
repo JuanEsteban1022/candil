@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `docs/verificacion-iphone` abierto) |
-| Última tarea cerrada | `docs/verificacion-iphone` (registro de lo verificado en iPhone) |
+| Tarea en curso | (ninguna; PR de `feat/rt-01-fundamentos` abierto, pendiente de revisión y fusión) |
+| Última tarea cerrada | `feat/rt-01-fundamentos` (RT-01 parte a: historia, spec, ADR-0003 propuesto, foto de uso y métricas como código probado) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Tus decisiones: autor, revisión pastoral y plazo del contenido de los 66 días (396 piezas, con la guía de `docs/contenido/`), RT-01 y un Android para probar. Cuando haya textos: escribirlos, marcarlos `revisado` y correr `npm run contenido:validar`. Android sigue sin verificar |
+| Siguiente paso | Confirmar o ajustar ADR-0003 (destino, foto de uso, opt-in, definiciones de las métricas y país de los primeros usuarios). Luego RT-01 parte b: consentimiento, ID, ajuste y envío. En paralelo: textos del contenido de 66 días, Android y los pendientes de HU-004 |
 
 ---
 
@@ -35,7 +35,7 @@ React Native con Expo y TypeScript (Android e iOS), notificaciones y datos local
 Lo que apareció pero no es de la tarea actual.
 
 - **Spike de recordatorios (HU-004): terminado en iPhone** (iOS 18.2, Expo Go 58.0.0). Los avisos locales llegan con la app abierta, bloqueada y cerrada (C y D), iOS conserva 64 pendientes como máximo (E) y cancelar por identificador quita exactamente uno (F). ADR-0002 aceptado. **Sin verificar:** Android (entrega, retraso, permiso, reinicios y cierres forzados), la prueba de una noche completa (I) y la compilación propia fuera de Expo Go. Guía y resultados en `docs/spikes/notificaciones-locales.md`.
-- Decidir el destino del registro anónimo (RT-01): servicio de eventos, ya que el MVP no tiene backend propio.
+- **RT-01 (registro anónimo de uso):** la parte (a) está hecha (foto de uso, ID y métricas como código probado) y el destino está **propuesto** en `docs/adr/0003-registro-anonimo-de-uso.md` (función serverless con una tabla, foto por ID, opt-in). Falta confirmar la propuesta y el **país de los primeros usuarios** (ley de datos y redacción del consentimiento), y construir la parte (b): consentimiento, ID, ajuste en Ajustes y cliente de envío. Montar el servicio y la tabla queda fuera del código de la app.
 - **Verificado en un iPhone con Expo Go (2026-12-22):** HU-001, HU-002, HU-003 y HU-005 (onboarding, selector de hora, aviso y permiso, sesión, cambio de nivel, "Ya cumpliste hoy", micro-cierre, anillo y mensaje de gracia); el **rediseño** de inicio, onboarding y sesión (incluido el anillo con 0 días, sin punto sobre la pista, y la lectura de 5 minutos con scroll y botones fijos); **HU-006** (selector, guardado, hora nueva en el inicio y aviso que llega puntual a la hora nueva con la app cerrada y el teléfono bloqueado); de **HU-004**, la tarjeta de oferta del recordatorio y la cancelación del aviso al tocar "Terminé" (con el día cumplido no llega el aviso, como debe); "Día cumplido" y el mensaje de gracia. Hay capturas en `report/`, que no está en git. El botón azul del engranaje que aparece en ellas es el menú de desarrollo de Expo Go, no de Candil.
 - **Formato 12 h / 24 h en Android:** el botón que abre el diálogo de hora muestra la hora según la configuración regional, que puede no coincidir con el ajuste de 12/24 h del sistema. **Sin verificar: no hay un Android disponible.** Verificarlo en un dispositivo y, si falla, leer ese ajuste del sistema.
 - **Anillo de constancia:** el dibujo, la orientación (nace arriba y avanza en sentido horario) y el caso de 0 días se vieron bien en un iPhone.
@@ -63,6 +63,19 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/rt-01-fundamentos · RT-01 parte a: foto de uso y métricas · 2026-12-22
+- Entregable: historia RT-01 (15 escenarios), spec `specs/RT-01/spec.md`, ADR-0003 (propuesto), `construirFotoDeUso`, `uuidV4DesdeBytes` y `esIdAnonimo` (`uso-anonimo.ts`) y las métricas de constancia y recuperación como funciones puras (`metricas-de-uso.ts`, para el análisis de la beta; la app no las importa).
+- Decisiones (propuestas, hasta que se confirmen):
+  - Una foto de uso por ID (ID, fecha de onboarding, días con su nivel y versión) en lugar de eventos sueltos: idempotente, sin cola de envíos pendientes.
+  - Nada de disciplina, ancla, hora ni emoción en lo que se envía.
+  - Destino: función serverless con una tabla; consentimiento opt-in tras el onboarding, con cambio posible en Ajustes.
+  - Constancia: semana k = los 7 días que empiezan el día siguiente al onboarding; el día del onboarding no cuenta. Recuperación: un fallo es el inicio de una racha sin cumplir; se recupera con un día cumplido en D+1 o D+2; solo cuentan los fallos con la ventana cerrada.
+- Aprendí:
+  - Con solo fechas de días cumplidos se calculan las dos métricas del PRD; los fallos y retornos se deducen, no hace falta enviarlos.
+  - Las métricas como código probado dejan la definición sin ambigüedad (cada escenario del PRD es un test) y sirven para contrastar luego las consultas SQL.
+  - Once mutaciones de las métricas y la foto fallan cada una en el test correcto.
+- Pendiente: confirmar ADR-0003 y el país; construir la parte (b); montar el servicio.
 
 ### docs/verificacion-iphone · Registro de lo verificado en iPhone · 2026-12-22
 - Entregable: `CONTEXT.md` al día con lo comprobado en un iPhone con Expo Go (rediseño, HU-006, oferta y cancelación de HU-004, "Día cumplido" y mensaje de gracia).
