@@ -8,8 +8,8 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `feat/rt-01-servicio` abierto, pendiente de revisión y fusión) |
-| Última tarea cerrada | `feat/rt-01-servicio` (RT-01: esquema SQL, función serverless, validación estricta, guía de despliegue y cálculo de métricas) |
+| Tarea en curso | (ninguna; PR de `chore/actualizar-parches-expo` abierto, pendiente de fusión) |
+| Última tarea cerrada | `chore/actualizar-parches-expo` (parches de Expo SDK 58: `expo-doctor` de nuevo en 20/20) |
 | Fecha | 2026-12-22 |
 | Siguiente paso | Tú: crear la cuenta del servicio y elegir la región tras la revisión jurídica, y seguir la guía `docs/servicio/uso-anonimo.md` (pasos 3 a 6), luego probar RT-01 de punta a punta en el iPhone. También: revisar los días 2 a 5, Android y pendientes de HU-004 |
 
@@ -61,6 +61,11 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### chore/actualizar-parches-expo · Parches de Expo SDK 58 · 2026-12-22
+- Entregable: `npx expo install --fix` actualizó `expo` (58.1.4 a 58.1.5), `expo-linking`, `expo-router`, `expo-splash-screen` y `jest-expo` a sus parches más recientes, y con ellos 12 paquetes transitivos del propio ecosistema de Expo (`@expo/cli`, `@expo/config`, `babel-preset-expo`...). `expo-doctor` volvió a 20/20; 924 tests, typecheck, lint, builds de Android y de iOS y el comando de validación del contenido siguen en verde.
+- Aprendí: `expo-doctor` compara con las versiones publicadas, así que un chequeo que pasaba puede fallar sin que cambie el código cuando Expo saca un parche; no es un fallo del proyecto y se arregla con `npx expo install --fix` en una tarea aparte.
+- Pendiente: nada nuevo. Sigue pendiente la revisión de `npm audit` (ver Pendientes).
 
 ### feat/rt-01-servicio · RT-01: el servicio que recibe la foto de uso · 2026-12-22
 - Entregable: contrato estricto en la spec (4b); `supabase/functions/_shared/validar-foto.ts` (83 tests, 11 mutaciones); migración `uso_anonimo` con restricciones, seguridad por filas sin políticas y permisos solo para `service_role`, probada contra Postgres real con `supabase/probar-migracion.mjs`; función `registrar-uso` (Deno); `scripts/calcular-metricas.mjs` (`npm run metricas`) con un archivo de ejemplo; guía `docs/servicio/uso-anonimo.md`.
