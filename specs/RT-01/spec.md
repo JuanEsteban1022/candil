@@ -68,6 +68,12 @@ Escenario: Daniela cambia de opinión en Ajustes
   Entonces deja de enviarse su foto
   Y puede volver a activarlo cuando quiera
 
+Escenario: Daniela puede ver y copiar su ID anónimo
+  Dado que Daniela aceptó compartir su uso
+  Cuando abre Ajustes
+  Entonces ve "Tu ID anónimo" con su ID
+  Y puede tocar "Copiar ID" para copiarlo y ve "ID copiado"
+
 Escenario: Una persona cumple la constancia de las 9 semanas
   Dado que una persona hizo su onboarding el 2027-01-04
   Y cumplió al menos 4 días en cada una de las 9 semanas que van del 2027-01-05 al 2027-03-08
@@ -114,10 +120,14 @@ Escenario: Una racha de días sin cumplir es un solo fallo
 ### Parte (b) · Consentimiento y envío
 - **R8.** Tras el onboarding se pregunta una sola vez ("Ayúdanos a mejorar Candil", con "Sí, ayudar" y "No, gracias"). Sin respuesta o con rechazo no se envía nada y no se vuelve a preguntar.
 - **R8b.** El texto del consentimiento dice, en lenguaje claro: qué se envía (de forma anónima, cuántos días cumple y en qué nivel), para qué (saber si la app ayuda a mantener el hábito), qué no se envía (su nombre, lo que elige practicar, su rutina, su hora ni cómo se siente) y que puede cambiarlo cuando quiera en Ajustes. **Texto propuesto** (a aprobar, y a completar con el responsable del tratamiento y el enlace a la política de privacidad al cerrar el punto jurídico): "Ayúdanos a mejorar Candil. Si aceptas, Candil enviará de forma anónima cuántos días cumples y en qué nivel, para saber si la app ayuda a mantener el hábito. No enviamos tu nombre, lo que eliges practicar, tu rutina, tu hora ni cómo te sientes. Puedes cambiarlo cuando quieras en Ajustes."
+- **R8c.** Si no se puede guardar la respuesta, la app sigue al inicio sin mostrar ningún error y se vuelve a preguntar la próxima vez que se abre. Si no se puede leer el consentimiento guardado, no se pregunta ni se envía nada en esa apertura.
 - **R9.** Con consentimiento, la foto se envía al abrir la app y al cumplir un día. Es idempotente: reenviarla no duplica nada.
 - **R10.** Un fallo al enviar (sin conexión, error del servidor, tiempo agotado) no se muestra ni bloquea la app. El siguiente envío lleva la foto completa.
-- **R11.** El consentimiento se puede cambiar en Ajustes ("Compartir uso anónimo"). Al apagarlo se deja de enviar.
-- **R12.** Sin dirección del servicio configurada, no se envía nada aunque haya consentimiento.
+- **R11.** El consentimiento se puede cambiar en Ajustes con el interruptor "Compartir uso anónimo". Al apagarlo se deja de enviar (queda como rechazado y no se vuelve a preguntar); al encenderlo se guarda como aceptado y se envía la foto de inmediato.
+- **R11b.** Cuando ya existe un ID, Ajustes muestra "Tu ID anónimo" con el ID y el botón "Copiar ID", que lo copia al portapapeles y muestra "ID copiado". Sirve para pedir que se borre lo enviado con ese ID.
+- **R12.** Sin dirección del servicio configurada, no se envía nada aunque haya consentimiento. La dirección se configura con la variable `EXPO_PUBLIC_USO_ANONIMO_URL` y solo se acepta si empieza por `https://`.
+- **R13.** El ID se crea la primera vez que hace falta (al aceptar) y se conserva aunque se apague y se vuelva a encender el consentimiento. Si el valor guardado no es un UUID v4 válido, se crea uno nuevo. Si no se puede guardar el ID, no se envía nada (un ID distinto en cada envío falsearía las métricas).
+- **R14.** El envío es un `POST` con el cuerpo JSON de la foto y el encabezado `Content-Type: application/json`, con un límite de espera de 10 segundos. Cuenta como enviado solo con una respuesta 2xx.
 
 ## 4. Contrato (parte a)
 | Entrada de `construirFotoDeUso` | Tipo | Descripción |
@@ -131,6 +141,12 @@ Escenario: Una racha de días sin cumplir es un solo fallo
 |---|---|---|
 | FotoDeUso | { id, onboarding, dias, version } | R1 y R2 |
 
+## 4b. Contrato del servicio (para quien lo monte)
+`POST <dirección>` con el cuerpo JSON de la foto de uso (`{ id, onboarding, dias: [{ fecha, nivel }], version }`).
+- Guarda o reemplaza la foto por `id` (idempotente) y responde 2xx (por ejemplo 204).
+- Valida la forma: `id` UUID v4, fechas AAAA-MM-DD, `nivel` uno de los tres, y un tamaño máximo razonable. Rechaza lo demás con 4xx.
+- No guarda nada más (ni IP ni encabezados) y no responde con datos de otras personas.
+
 | Función de métricas | Entrada | Salida |
 |---|---|---|
 | `evaluarConstancia(foto, hoy)` | foto y fecha de evaluación | `{ evaluable, cumple }` |
@@ -141,8 +157,7 @@ Escenario: Una racha de días sin cumplir es un solo fallo
 `proporcion` es null si no hay evaluables o fallos. Las funciones de métricas las usa el análisis de la beta; no las importa la app.
 
 ## 5. Fuera de alcance
-- La parte (b) (consentimiento, ID, envío y Ajustes) se construye en el siguiente PR.
-- Montar el servicio y la tabla (decisión y trabajo fuera del código de la app).
+- Montar el servicio y la tabla (decisión y trabajo fuera del código de la app); el contrato está en la sección 4b.
 - Borrar datos ya enviados (pendiente de la jurisdicción).
 - Medir si alguien abandona "por culpa" (solo se mide si vuelve).
 - Qué ocurre con los fallos después de completar el ciclo de 66 días cumplidos (Should #9 del PRD).
@@ -150,4 +165,4 @@ Escenario: Una racha de días sin cumplir es un solo fallo
 ## 6. Preguntas abiertas
 - Con asesoría jurídica (Ley 1581 de 2012): responsable del tratamiento y canal de contacto, política de tratamiento, registro de la base de datos y transferencia internacional si el servidor queda fuera de Colombia.
 - Revocar y suprimir: propuesta de mostrar el ID anónimo en Ajustes (con botón para copiarlo) y ofrecer un canal para pedir su borrado. A decidir al construir la parte (b).
-- Aprobar el cuerpo del texto del consentimiento (R8b).
+- Aprobar el texto "ID copiado" y las etiquetas "Compartir uso anónimo", "Tu ID anónimo" y "Copiar ID" (propuestas en R11 y R11b).

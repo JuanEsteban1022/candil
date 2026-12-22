@@ -25,6 +25,9 @@ type Props = {
   version: number;
   alEmpezarSesion: () => void;
   alAbrirAjustes?: () => void;
+  // RT-01 R9: se llama con los días cargados para actualizar la foto de uso. No se espera y un
+  // fallo aquí se ignora.
+  alActualizarUso?: (dias: readonly DiaCumplido[]) => void | Promise<unknown>;
   programador: ProgramadorDeAvisos;
   solicitarPermiso: () => Promise<boolean>;
   abrirAjustes: () => void;
@@ -43,6 +46,7 @@ export function ContenedorInicio({
   version,
   alEmpezarSesion,
   alAbrirAjustes,
+  alActualizarUso,
   programador,
   solicitarPermiso,
   abrirAjustes,
@@ -58,6 +62,17 @@ export function ContenedorInicio({
       montado.current = false;
     };
   }, []);
+
+  function avisarUso(dias: readonly DiaCumplido[]) {
+    if (!alActualizarUso) {
+      return;
+    }
+    try {
+      Promise.resolve(alActualizarUso(dias)).catch(() => undefined);
+    } catch {
+      // Un fallo al actualizar el uso no afecta al inicio.
+    }
+  }
 
   // Cancela y reprograma los avisos y decide qué tarjeta mostrar según el permiso. Nunca lanza;
   // si falla, no se muestra ningún error ni tarjeta nueva (R11) y se reintenta al volver.
@@ -92,6 +107,7 @@ export function ContenedorInicio({
       setResumen(
         resumenDelInicio({ hoy: hoy(), fechaOnboarding: habito.fechaOnboarding, dias }),
       );
+      avisarUso(dias);
       await sincronizar(dias, () => activo);
     })();
     return () => {

@@ -10,12 +10,21 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ContenedorInicio } from '../componentes/inicio/ContenedorInicio';
 import { useAlVolverAlPrimerPlano } from '../componentes/inicio/useAlVolverAlPrimerPlano';
 import { useHabitoVigente } from '../componentes/inicio/useHabitoVigente';
+import { PantallaConsentimiento } from '../componentes/uso/PantallaConsentimiento';
+import { useConsentimientoDeUso } from '../componentes/uso/useConsentimientoDeUso';
 import { Onboarding } from '../componentes/onboarding/Onboarding';
+import { debePreguntarConsentimiento } from '../dominio/compartir-uso';
+import type { Consentimiento } from '../dominio/compartir-uso';
 import { fechaLocal } from '../infraestructura/fecha';
 import { solicitarPermisoNotificaciones } from '../infraestructura/permiso-notificaciones';
 import { programadorDeAvisos } from '../infraestructura/programador-compartido';
 import { RepositorioDiasCumplidosAsyncStorage } from '../infraestructura/repositorio-dias-cumplidos-asyncstorage';
 import { RepositorioHabitoAsyncStorage } from '../infraestructura/repositorio-habito-asyncstorage';
+import {
+  almacenDeUso,
+  enviarUsoActual,
+  responderConsentimientoActual,
+} from '../infraestructura/uso-anonimo-app';
 import { colores } from '../tema';
 
 const repositorio = new RepositorioHabitoAsyncStorage();
@@ -34,13 +43,27 @@ export default function Inicio() {
     }, [recargar]),
   );
 
+  // RT-01 R8: tras el onboarding se pregunta una sola vez si quiere compartir su uso anónimo. Al
+  // responder, se guarda y (si aceptó) se envía la foto; la app sigue sin esperar.
+  const alResponderConsentimiento = useCallback(
+    async (respuesta: Consentimiento) => {
+      if (!habito) {
+        return;
+      }
+      const dias = await repositorioDias.obtenerTodos().catch(() => []);
+      await responderConsentimientoActual(respuesta, habito, dias);
+    },
+    [habito],
+  );
+  const uso = useConsentimientoDeUso(almacenDeUso, alResponderConsentimiento);
+
   // Al volver a Candil desde los ajustes del teléfono (por ejemplo, tras conceder el permiso de
   // notificaciones) la pantalla no cambia, así que se resincroniza al volver al primer plano.
   useAlVolverAlPrimerPlano(() => {
     void recargar();
   });
 
-  if (cargando) {
+  if (cargando || uso.cargando) {
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
         <ActivityIndicator />
@@ -50,7 +73,9 @@ export default function Inicio() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colores.background }}>
-      {habito ? (
+      {habito && debePreguntarConsentimiento(uso.consentimiento) ? (
+        <PantallaConsentimiento alResponder={uso.responder} />
+      ) : habito ? (
         <ContenedorInicio
           habito={habito}
           repositorioDias={repositorioDias}
@@ -58,6 +83,7 @@ export default function Inicio() {
           version={version}
           alEmpezarSesion={() => router.push('/sesion')}
           alAbrirAjustes={() => router.push('/ajustes')}
+          alActualizarUso={(dias) => enviarUsoActual(habito, dias)}
           programador={programadorDeAvisos}
           solicitarPermiso={solicitarPermisoNotificaciones}
           abrirAjustes={() => {

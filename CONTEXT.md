@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `docs/rt-01-decisiones` abierto, pendiente de revisión y fusión) |
-| Última tarea cerrada | `docs/rt-01-decisiones` (RT-01: decisiones aceptadas, jurisdicción de Colombia y texto del consentimiento) |
+| Tarea en curso | (ninguna; PR de `feat/rt-01-consentimiento-y-envio` abierto, pendiente de revisión y fusión) |
+| Última tarea cerrada | `feat/rt-01-consentimiento-y-envio` (RT-01 parte b: consentimiento, ID, ajuste y envío, apagado sin dirección) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | RT-01 parte b (consentimiento, ID, ajuste y cliente de envío, con el envío apagado hasta configurar la dirección del servicio) y, con asesoría jurídica, el responsable del tratamiento y la política de privacidad. Tú: borradores de los días 1 a 5 del contenido (propuesta en `docs/contenido/`), Android y los pendientes de HU-004 |
+| Siguiente paso | Probar RT-01 en el iPhone (pantalla de consentimiento y Ajustes). Para que el envío funcione hay que montar el servicio (contrato en `specs/RT-01/spec.md`, sección 4b) y poner su dirección en `EXPO_PUBLIC_USO_ANONIMO_URL`; antes de la beta, los puntos jurídicos. Tú: revisar los días 2 a 5 (PR de la propuesta), Android y los pendientes de HU-004 |
 
 ---
 
@@ -35,7 +35,7 @@ React Native con Expo y TypeScript (Android e iOS), notificaciones y datos local
 Lo que apareció pero no es de la tarea actual.
 
 - **Spike de recordatorios (HU-004): terminado en iPhone** (iOS 18.2, Expo Go 58.0.0). Los avisos locales llegan con la app abierta, bloqueada y cerrada (C y D), iOS conserva 64 pendientes como máximo (E) y cancelar por identificador quita exactamente uno (F). ADR-0002 aceptado. **Sin verificar:** Android (entrega, retraso, permiso, reinicios y cierres forzados), la prueba de una noche completa (I) y la compilación propia fuera de Expo Go. Guía y resultados en `docs/spikes/notificaciones-locales.md`.
-- **RT-01 (registro anónimo de uso):** decisiones **aceptadas** (ADR-0003): una foto de uso por ID enviada a una función serverless con una tabla, opt-in tras el onboarding y sin enviar la disciplina ni la emoción. La parte (a) está hecha (foto de uso, ID y métricas como código probado). Falta la parte (b): pantalla de consentimiento, almacenamiento del ID y del consentimiento, ajuste en Ajustes y cliente de envío. Montar el servicio y la tabla queda fuera del código de la app.
+- **RT-01 (registro anónimo de uso):** decisiones **aceptadas** (ADR-0003). Partes (a) y (b) hechas: foto de uso, ID, métricas, pantalla de consentimiento, interruptor e ID visible en Ajustes y cliente de envío, **apagado hasta configurar `EXPO_PUBLIC_USO_ANONIMO_URL`** (solo https). Falta montar el servicio y la tabla (contrato en la sección 4b de la spec), probarlo en el iPhone y cerrar los puntos jurídicos.
 - **Verificado en un iPhone con Expo Go (2026-12-22):** HU-001, HU-002, HU-003 y HU-005 (onboarding, selector de hora, aviso y permiso, sesión, cambio de nivel, "Ya cumpliste hoy", micro-cierre, anillo y mensaje de gracia); el **rediseño** de inicio, onboarding y sesión (incluido el anillo con 0 días, sin punto sobre la pista, y la lectura de 5 minutos con scroll y botones fijos); **HU-006** (selector, guardado, hora nueva en el inicio y aviso que llega puntual a la hora nueva con la app cerrada y el teléfono bloqueado); de **HU-004**, la tarjeta de oferta del recordatorio y la cancelación del aviso al tocar "Terminé" (con el día cumplido no llega el aviso, como debe); "Día cumplido" y el mensaje de gracia. Hay capturas en `report/`, que no está en git. El botón azul del engranaje que aparece en ellas es el menú de desarrollo de Expo Go, no de Candil.
 - **Formato 12 h / 24 h en Android:** el botón que abre el diálogo de hora muestra la hora según la configuración regional, que puede no coincidir con el ajuste de 12/24 h del sistema. **Sin verificar: no hay un Android disponible.** Verificarlo en un dispositivo y, si falla, leer ese ajuste del sistema.
 - **Anillo de constancia:** el dibujo, la orientación (nace arriba y avanza en sentido horario) y el caso de 0 días se vieron bien en un iPhone.
@@ -61,6 +61,19 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/rt-01-consentimiento-y-envio · RT-01 parte b: consentimiento, ID, ajuste y envío · 2026-12-22
+- Entregable: `compartir-uso.ts` (dirección https, ID, envío y respuesta al consentimiento, que nunca lanzan), almacén en AsyncStorage, envío por POST con límite de 10 s y sin cookies, ID con bytes seguros de `expo-crypto`, pantalla "Ayúdanos a mejorar Candil", hooks `useConsentimientoDeUso` y `useUsoAnonimo`, sección "Compartir uso anónimo" con "Tu ID anónimo" y "Copiar ID" (`expo-clipboard`) en Ajustes, el inicio y la sesión que actualizan la foto, `.env.example`, historia (17 escenarios) y spec con el contrato del servicio.
+- Decisiones:
+  - El envío queda apagado mientras no haya una dirección https configurada: se puede fusionar sin montar la infraestructura.
+  - Aceptar envía la foto de inmediato; apagar el interruptor guarda "rechazado" y conserva el ID; si no se puede guardar el ID o la respuesta, no se envía y no se muestra nada.
+  - Si no se puede leer el consentimiento guardado, esa apertura no pregunta ni envía.
+  - Dos dependencias oficiales de Expo: `expo-crypto` (ID aleatorio) y `expo-clipboard` (copiar el ID).
+- Aprendí:
+  - En esta versión de la librería de pruebas `fireEvent` es asíncrono: sin `await` se solapan las llamadas a `act` y contaminan las pruebas siguientes.
+  - Una comprobación redundante (volver a mirar la respuesta antes de enviar) era un mutante equivalente: se eliminó en vez de forzar un test.
+  - Doce mutaciones del dominio y la infraestructura y ocho de la interfaz fallan cada una en el test correcto.
+- Pendiente: montar el servicio y configurar la dirección; probar en iPhone; rutas `index.tsx`, `sesion.tsx` y `ajustes.tsx` solo con typecheck y bundle; puntos jurídicos.
 
 ### docs/rt-01-decisiones · RT-01: decisiones aceptadas y marco de Colombia · 2026-12-22
 - Entregable: ADR-0003 en estado Aceptado con una sección de marco legal de Colombia; historia RT-01 (16 escenarios, con el del texto del consentimiento) y spec al día; PRD con las decisiones de métrica secundaria, método de registro y datos sensibles; glosario y arquitectura sin "propuesto".

@@ -83,6 +83,12 @@ Escenario: Daniela cambia de opinión en Ajustes
   Entonces deja de enviarse su foto
   Y puede volver a activarlo cuando quiera
 
+Escenario: Daniela puede ver y copiar su ID anónimo
+  Dado que Daniela aceptó compartir su uso
+  Cuando abre Ajustes
+  Entonces ve "Tu ID anónimo" con su ID
+  Y puede tocar "Copiar ID" para copiarlo y ve "ID copiado"
+
 Escenario: Una persona cumple la constancia de las 9 semanas
   Dado que una persona hizo su onboarding el 2027-01-04
   Y cumplió al menos 4 días en cada una de las 9 semanas que van del 2027-01-05 al 2027-03-08
