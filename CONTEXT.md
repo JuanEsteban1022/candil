@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | `feat/hu-002b-sesion-diaria`: pantalla de sesión con los 3 niveles y contenido de muestra (HU-002, parte b) |
-| Última tarea cerrada | `feat/hu-002a-dias-cumplidos` (HU-002 parte a: dominio y persistencia de días cumplidos) |
+| Tarea en curso | — |
+| Última tarea cerrada | `feat/hu-002b-sesion-diaria` (HU-002 completa: días cumplidos, sesión con 3 niveles y contenido de muestra) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Cerrar HU-002 (b) con `/cerrar-tarea`; probar la sesión en un dispositivo con Expo Go. El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
+| Siguiente paso | Fusionar el PR de HU-002 (b); probar HU-001 y HU-002 en un dispositivo con Expo Go y planificar HU-003 (micro-cierre) y HU-005 (anillo y mensaje de gracia). El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
 
 ---
 
@@ -60,6 +60,22 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/hu-002b-sesion-diaria · Pantalla de sesión diaria y contenido de muestra (HU-002, parte b) · 2026-12-22
+- Entregable: pantalla de sesión (`Sesion`, `SelectorNivel`, `LecturaSesion`, `DiaCompletado`, `YaCumplido`), ruta `src/app/sesion.tsx`, inicio con días cumplidos y botón "Hacer mi sesión de hoy", ciclo de 66 días (`diaDelCiclo`, `porcentajeDelCiclo`), orden aleatorio del contenido y banco de muestra de 14 temas × 3 niveles × 2 disciplinas. 153 tests en 14 suites; `typecheck`, `lint`, bundles de Android e iOS y `expo-doctor` (20 de 20) sin errores.
+- Decisiones:
+  - La fecha del día se calcula al tocar "Terminé", no al abrir la sesión. Si el día ya está cumplido se muestra "Ya cumpliste hoy" con el texto del nivel del primer registro, sin botón "Terminé" y con "Volver al inicio".
+  - Se puede cambiar de nivel antes de terminar sin que quede nada registrado.
+  - El día del ciclo que lee el contenido es días cumplidos + 1, con máximo 66.
+  - Contenido de muestra en modo aleatorio: cada persona tiene su orden propio, por rondas de 14 temas con semilla derivada del hábito. Sin repetir dentro de una ronda ni entre rondas; volver a entrar el mismo día da el mismo texto. Los tres niveles de un tema comparten tema. El contenido real se servirá en modo secuencial cambiando un argumento.
+  - Textos de Salmos en la Reina-Valera 1909 (dominio público) y oraciones guiadas originales, con tono de gracia; los versículos dudosos se recortaron.
+  - El inicio muestra "Día 1 de 66" con 0 días y "N de 66 días cumplidos" con su porcentaje; el círculo sigue siendo provisional hasta HU-005.
+- Aprendí:
+  - Un orden por rondas con semilla determinista da variedad sin guardar estado y se prueba con propiedades, sin azar real.
+  - Una prueba de tono ("sin culpa ni exigencias") encontró una frase amable que no cumplía la regla; se corrigió el texto, no la prueba.
+  - La prueba de fuego volvió a validar los tests: fecha fija y día del ciclo roto hicieron fallar 6 tests de pantalla; quitar el ajuste entre rondas hizo fallar los 2 del borde.
+  - Las rutas finas se cubren con una prueba de integración con almacenamiento y contenido reales, en lugar de probar la ruta en sí.
+- Pendiente: verificar las citas de los 14 Salmos, probar en un dispositivo, paso a modo secuencial con el contenido real, error si falla la lectura del historial y los de HU-003, HU-004 y HU-005 (ver Pendientes).
 
 ### feat/hu-002a-dias-cumplidos · Dominio y persistencia de días cumplidos (HU-002, parte a) · 2026-12-22
 - Entregable: `registrarDiaCumplido` en `src/dominio/dias-cumplidos.ts` y `RepositorioDiasCumplidosAsyncStorage` en `src/infraestructura/`, con `specs/HU-002/spec.md` y dos escenarios nuevos en la historia. 67 tests en verde; `typecheck`, `lint` y `build` en 0.
