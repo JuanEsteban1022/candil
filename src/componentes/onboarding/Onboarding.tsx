@@ -17,7 +17,7 @@ import type {
   Habito,
   RepositorioHabito,
 } from '../../dominio/configurar-habito';
-import { estilos } from './estilos';
+import { estilos } from '../estilos';
 import {
   ANCLAS_SUGERIDAS,
   DISCIPLINAS,
