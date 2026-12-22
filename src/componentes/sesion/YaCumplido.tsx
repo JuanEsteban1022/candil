@@ -1,10 +1,14 @@
 // Estado cuando el día de hoy ya estaba cumplido (R12): cálido, sin "Terminé", y con el
 // texto del nivel que hizo para poder releerlo.
 
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { TOTAL_DIAS_CICLO } from '../../dominio/ciclo';
-import { estilos } from '../estilos';
+import { espaciado } from '../../tema';
+import { Boton } from '../ui/Boton';
+import { Icono } from '../ui/Icono';
+import { Tarjeta } from '../ui/Tarjeta';
+import { Texto } from '../ui/Texto';
 
 type Props = {
   diasCumplidos: number;
@@ -15,16 +19,25 @@ type Props = {
 export function YaCumplido({ diasCumplidos, texto, alVolver }: Props) {
   return (
     <View style={estilos.contenedor}>
-      <Text style={estilos.titulo}>Ya cumpliste hoy</Text>
-      <Text style={estilos.explicacion}>
-        {`Llevas ${diasCumplidos} de ${TOTAL_DIAS_CICLO} días`}
-      </Text>
-      <ScrollView>
-        <Text style={estilos.lectura}>{texto}</Text>
+      <View style={estilos.encabezado}>
+        <Icono nombre="marcado" color="secondary" tamano={40} />
+        <Texto variante="titularGrande">Ya cumpliste hoy</Texto>
+        <Texto color="onSurfaceVariant">
+          {`Llevas ${diasCumplidos} de ${TOTAL_DIAS_CICLO} días`}
+        </Texto>
+      </View>
+      <ScrollView contentContainerStyle={estilos.lectura}>
+        <Tarjeta relleno="lg">
+          <Texto variante="titularMedio">{texto}</Texto>
+        </Tarjeta>
       </ScrollView>
-      <Pressable accessibilityRole="button" style={estilos.boton} onPress={alVolver}>
-        <Text style={estilos.textoBoton}>Volver al inicio</Text>
-      </Pressable>
+      <Boton texto="Volver al inicio" alPresionar={alVolver} />
     </View>
   );
 }
+
+const estilos = StyleSheet.create({
+  contenedor: { flex: 1, padding: espaciado.margenPagina, gap: espaciado.md },
+  encabezado: { gap: espaciado.sm },
+  lectura: { flexGrow: 1, justifyContent: 'center' },
+});

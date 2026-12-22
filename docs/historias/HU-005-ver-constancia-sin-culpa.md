@@ -16,7 +16,7 @@
 - **Retomando:** hoy no está cumplido y pasó al menos un día completo sin sesión desde la referencia, que es el último día cumplido o, si no hay ninguno, el día del onboarding. Si cumplió ayer, o ya cumplió hoy, no hay mensaje.
 - Hay **un solo mensaje de gracia** para todos los casos de retorno, sin escalar según los días de ausencia. Quien nunca hizo una sesión lo recibe tras uno o más días completos desde el onboarding.
 - **Sin culpa por construcción:** la interfaz recibe el texto del mensaje o nada, nunca cuántos días faltaron, y el anillo depende solo del total de días cumplidos.
-- El anillo es un arco continuo (sin huecos que parezcan una racha rota). Con 0 días cumplidos el inicio dice "Día 1 de 66"; con N ≥ 1, "N de 66 días cumplidos".
+- El anillo es un arco continuo (sin huecos que parezcan una racha rota). Con 0 días cumplidos el inicio dice "0 / 66 días"; con N ≥ 1, "N / 66 días".
 - Qué ocurre al completar el día 66 (pantalla final, reiniciar o cambiar de disciplina) es un Should fuera del alcance de esta historia. Aquí solo se muestra el anillo al 100 %.
 
 ## Criterios de aceptación
@@ -26,7 +26,7 @@ Escenario: El anillo refleja los días cumplidos
   Dado que Daniela inició su ciclo el 2027-01-04 y ha cumplido 33 días de los 66
   Cuando abre la pantalla de progreso
   Entonces ve el anillo al 50 %
-  Y ve el texto "33 de 66 días cumplidos"
+  Y ve el texto "33 / 66 días"
 
 Escenario: Tras fallar tres días, el mensaje es de gracia
   Dado que Daniela cumplió los días 2027-01-04 y 2027-01-05
@@ -45,13 +45,13 @@ Escenario: Cumplir de nuevo suma sin recuperar días perdidos
 Escenario: El anillo no se cierra incompleto aunque pasen más de 66 días calendario
   Dado que Daniela inició su ciclo el 2027-01-04 y el 2027-03-11 (día calendario 67) tiene 50 días cumplidos
   Cuando abre la pantalla de progreso
-  Entonces ve el anillo al 76 % y el texto "50 de 66 días cumplidos"
+  Entonces ve el anillo al 76 % y el texto "50 / 66 días"
   Y no ve ningún mensaje de ciclo vencido ni de fracaso
 
 Escenario: El día 66 cumplido completa el anillo
   Dado que Daniela tiene 65 de 66 días cumplidos
   Cuando cumple un día más
-  Entonces el anillo muestra 100 % y el texto "66 de 66 días cumplidos"
+  Entonces el anillo muestra 100 % y el texto "66 / 66 días"
 
 Escenario: Un día sin cumplir no reduce el progreso
   Dado que Daniela tiene 10 de 66 días cumplidos el 2027-01-20
@@ -75,7 +75,7 @@ Escenario: Quien nunca hizo una sesión también recibe el mensaje de gracia
   Dado que Daniela configuró su hábito el 2027-01-04 y no ha cumplido ningún día
   Cuando abre Candil el 2027-01-09
   Entonces ve el mensaje "Cada día cuenta. Empieza hoy con 15 segundos."
-  Y ve "Día 1 de 66" con el anillo al 0 %
+  Y ve "0 / 66 días" con el anillo al 0 %
 
 Escenario: La pantalla nunca muestra cuántos días faltaron
   Dado que Daniela cumplió los días 2027-01-04 y 2027-01-05 y abre Candil el 2027-01-20

@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `feat/hu-004-recordatorio` abierto, pendiente de prueba en iPhone y fusión) |
-| Última tarea cerrada | `feat/hu-004-recordatorio` (HU-004: recordatorios locales, tarjeta del inicio y cancelación al terminar) |
+| Tarea en curso | (ninguna; PR de `feat/rediseno-pantallas` abierto, pendiente de revisión visual en iPhone y fusión) |
+| Última tarea cerrada | `feat/rediseno-pantallas` (rediseño R3 y R4: inicio, onboarding y sesión con el tema) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Probar HU-004 en el iPhone y fusionar su PR; después el rediseño de las pantallas (R3 y R4). Android y la prueba de una noche siguen sin verificar |
+| Siguiente paso | Revisar el rediseño en el iPhone y fusionar su PR; probar HU-004 en el iPhone. Luego, lo que decidas del backlog (contenido real de 66 días, Android, RT-01). Android sigue sin verificar |
 
 ---
 
@@ -33,8 +33,6 @@ React Native con Expo y TypeScript (Android e iOS), notificaciones y datos local
 ## Pendientes
 
 Lo que apareció pero no es de la tarea actual.
-- **Rediseño, pasos R3 y R4 (aplicar a las pantallas):** inicio, onboarding, sesión, "Ya cumpliste hoy" y "Día cumplido" con el tema y los componentes de `src/componentes/ui`, y revisión visual en un iPhone. Va después de HU-004 para no chocar en `PantallaInicio` y `Sesion`. En lo funcional mandan el PRD y las specs aprobadas; de la maqueta se toma lo visual y estos textos: "Un paso pequeño cada día, sin culpa", "Sin cuentas ni rachas que castigan. Todo se guarda solo en tu teléfono." y los subtítulos de nivel "Un respiro breve" (15 s), "Pausa serena" (1 min) y "Tiempo profundo" (5 min).
-- **Mover `design/` a `docs/diseno/` y versionarla como referencia** al aplicar el rediseño (R3). Hoy no está en git, igual que `report/`.
 
 - **Spike de recordatorios (HU-004): terminado en iPhone** (iOS 18.2, Expo Go 58.0.0). Los avisos locales llegan con la app abierta, bloqueada y cerrada (C y D), iOS conserva 64 pendientes como máximo (E) y cancelar por identificador quita exactamente uno (F). ADR-0002 aceptado. **Sin verificar:** Android (entrega, retraso, permiso, reinicios y cierres forzados), la prueba de una noche completa (I) y la compilación propia fuera de Expo Go. Guía y resultados en `docs/spikes/notificaciones-locales.md`.
 - Decidir el destino del registro anónimo (RT-01): servicio de eventos, ya que el MVP no tiene backend propio.
@@ -48,6 +46,7 @@ Lo que apareció pero no es de la tarea actual.
 - **Verificar las citas bíblicas antes de publicar:** los 14 Salmos del banco de muestra (23, 121, 46, 91, 27, 34, 139, 42, 62, 103, 100, 63, 16 y 90) están escritos de memoria en la Reina-Valera 1909 (dominio público, ortografía actual). Comprobarlos literalmente contra una edición, en especial 34, 139 y 103. Algunos pasajes se recortaron (90:12, 14 y 16; 139:1-5, 23-24; 42:1, 2 y 5).
 - **HU-004 sin verificar en dispositivo:** prueba física completa en iPhone (oferta, permiso, banner con la app abierta, cancelación al tocar "Terminé" y regreso desde Ajustes). Android y la prueba de una noche completa (I del spike) también siguen pendientes.
 - **Cableado de las rutas de HU-004 sin test automático:** `_layout.tsx`, `index.tsx` y `sesion.tsx` solo pasan typecheck y bundle; los componentes, el hook y el dominio sí tienen pruebas.
+- **Rediseño sin verificar a ojo:** las pantallas nuevas solo se probaron con tests; falta verlas en un iPhone (espaciados, fuentes, el tamaño del anillo) y en Android (íconos, tarjetas con textos largos y fuentes de sistema grandes). La tarjeta de lectura con el texto de 5 minutos hace scroll: confirmar que se lee bien.
 - **Android sin verificar:** HU-001 a HU-005 solo se han visto en un iPhone. Repetir la checklist en un Android real cuando haya uno. La ruta `src/app/sesion.tsx` no tiene test propio; se cubre con las pruebas de integración.
 - **Permiso de notificaciones en Android 13 o superior (sin verificar):** `solicitarPermisoNotificaciones` ahora crea el canal `recordatorios` (importancia por defecto) antes de pedir el permiso, con pruebas en rojo primero. Falta comprobar en un Android real que el aviso del sistema aparezca. La importancia de un canal ya creado no se puede subir desde la app; HU-004 programa sus avisos en ese mismo canal.
 - **Contenido real de 66 días** (396 piezas) y paso del contenido de muestra a `modo: 'secuencial'` en `src/app/sesion.tsx`. Si el contenido real se sirve en orden, el escenario de no repetir texto ya no aplica.
@@ -62,6 +61,17 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/rediseno-pantallas · Rediseño de las pantallas (R3 y R4) · 2026-12-22
+- Entregable: inicio (cabecera con la vela, anillo verde, conteo "N / 66 días" en monoespaciada), onboarding (disciplinas en tarjetas, anclas en chips con ícono, bienvenida sin culpa), sesión (niveles con subtítulo, lectura en tarjeta serif con flecha para volver, micro-cierre con tres botones con ícono, "Día cumplido" y "Ya cumpliste hoy") y `design/` movida a `docs/diseno/`. 489 tests en 38 suites, typecheck, lint, build de Android, bundle de iOS y `expo-doctor` en verde.
+- Decisiones:
+  - El conteo visible del anillo pasa a "N / 66 días" (HU-002 R17 y HU-005 actualizados); el lector de pantalla sigue anunciando "N de 66 días cumplidos".
+  - Lo funcional manda sobre la maqueta: el nivel se elige dentro de la sesión (no en el inicio), se mantienen "Terminé", "Otro...", el selector de hora y las frases completas de las anclas.
+  - Se elimina `componentes/estilos.ts`; una prueba vigila que ninguna pantalla use colores sueltos ni `fontWeight`.
+- Aprendí:
+  - Las cinco mutaciones de la prueba de fuego fallaron cada una en el test correcto; el color de un trazo SVG llega a las pruebas como objeto y se compara con `processColor`.
+  - El proyecto no declara los tipos de Node: una prueba que lee archivos debe tiparlos a mano en vez de añadir una dependencia.
+- Pendiente: revisión visual en iPhone y Android (ver Pendientes).
 
 ### feat/hu-004-recordatorio · Recordatorios locales (HU-004) · 2026-12-22
 - Entregable: dominio de los recordatorios (`recordatorios.ts`: texto, plan de avisos, sincronización y cancelación), adaptador de `expo-notifications`, tarjeta del inicio (`AvisoRecordatorios`), cancelación del aviso al tocar "Terminé", resincronización al volver al primer plano (`useAlVolverAlPrimerPlano`), manejador de avisos al arrancar y términos nuevos en `docs/dominio.md`. 429 tests en 33 suites, typecheck, lint, build de Android, bundle de iOS y `expo-doctor` en verde.

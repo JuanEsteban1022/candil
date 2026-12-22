@@ -4,10 +4,10 @@
 import DateTimePicker, {
   DateTimePickerAndroid,
 } from '@react-native-community/datetimepicker';
-import { Platform, Pressable, StyleSheet, Text } from 'react-native';
+import { Platform } from 'react-native';
 
 import { fechaDeHora, horaDeFecha } from '../../infraestructura/fecha';
-import { estilos } from '../estilos';
+import { Boton } from '../ui/Boton';
 
 type Props = {
   hora: string; // HH:MM
@@ -20,10 +20,10 @@ export function SelectorHora({ hora, alCambiar }: Props) {
   if (Platform.OS === 'android') {
     // En Android el selector es un diálogo que se abre con un botón.
     return (
-      <Pressable
-        accessibilityRole="button"
-        style={[estilos.opcion, local.boton]}
-        onPress={() =>
+      <Boton
+        variante="secundario"
+        texto={valor.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
+        alPresionar={() =>
           DateTimePickerAndroid.open({
             value: valor,
             mode: 'time',
@@ -34,11 +34,7 @@ export function SelectorHora({ hora, alCambiar }: Props) {
             },
           })
         }
-      >
-        <Text style={estilos.textoOpcion}>
-          {valor.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
-        </Text>
-      </Pressable>
+      />
     );
   }
 
@@ -55,7 +51,3 @@ export function SelectorHora({ hora, alCambiar }: Props) {
     />
   );
 }
-
-const local = StyleSheet.create({
-  boton: { alignItems: 'center' },
-});

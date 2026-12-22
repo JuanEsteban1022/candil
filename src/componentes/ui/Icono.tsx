@@ -23,6 +23,8 @@ export const ICONOS = {
   marcado: 'check-circle',
   vacio: 'radiobox-blank',
   campana: 'bell-outline',
+  diente: 'tooth-outline',
+  lapiz: 'pencil-outline',
 } as const;
 
 export type NombreDeIcono = keyof typeof ICONOS;
@@ -35,7 +37,13 @@ type Props = {
   testID?: string;
 };
 
-export function Icono({ nombre, tamano = 24, color = 'onSurface', etiqueta, testID }: Props) {
+export function Icono({
+  nombre,
+  tamano = 24,
+  color = 'onSurface',
+  etiqueta,
+  testID = `icono-${nombre}`,
+}: Props) {
   const decorativo = etiqueta === undefined;
   return (
     <MaterialCommunityIcons

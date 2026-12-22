@@ -32,7 +32,7 @@ describe('PantallaInicio', () => {
   test('Regla R10: con 0 días cumplidos muestra el día 1 de 66 con el anillo en 0 %', async () => {
     await render(pantalla(0));
 
-    expect(screen.getByText('Día 1 de 66')).toBeTruthy();
+    expect(screen.getByText('0 / 66 días')).toBeTruthy();
     expect(screen.getByText('0 %')).toBeTruthy();
   });
 
@@ -44,10 +44,10 @@ describe('PantallaInicio', () => {
   });
 
   test.each([
-    [1, '1 de 66 días cumplidos', '2 %'],
-    [3, '3 de 66 días cumplidos', '5 %'],
-    [33, '33 de 66 días cumplidos', '50 %'],
-    [66, '66 de 66 días cumplidos', '100 %'],
+    [1, '1 / 66 días', '2 %'],
+    [3, '3 / 66 días', '5 %'],
+    [33, '33 / 66 días', '50 %'],
+    [66, '66 / 66 días', '100 %'],
   ])(
     'Regla R17: con %i días cumplidos muestra "%s" y el %s',
     async (diasCumplidos, texto, porcentaje) => {
@@ -55,7 +55,7 @@ describe('PantallaInicio', () => {
 
       expect(screen.getByText(texto)).toBeTruthy();
       expect(screen.getByText(porcentaje)).toBeTruthy();
-      expect(screen.queryByText('Día 1 de 66')).toBeNull();
+      expect(screen.queryByText('0 / 66 días')).toBeNull();
     },
   );
 
@@ -87,7 +87,7 @@ describe('PantallaInicio', () => {
     await render(pantalla(2, GRACIA));
 
     expect(screen.getByText(GRACIA)).toBeTruthy();
-    expect(screen.getByText('2 de 66 días cumplidos')).toBeTruthy();
+    expect(screen.getByText('2 / 66 días')).toBeTruthy();
     expect(screen.getByText('3 %')).toBeTruthy();
     expect(screen.getByText('Hacer mi sesión de hoy')).toBeTruthy();
   });
@@ -102,7 +102,7 @@ describe('PantallaInicio', () => {
   test('Escenario: quien nunca hizo una sesión ve "Día 1 de 66", el anillo al 0 % y el mensaje', async () => {
     await render(pantalla(0, GRACIA));
 
-    expect(screen.getByText('Día 1 de 66')).toBeTruthy();
+    expect(screen.getByText('0 / 66 días')).toBeTruthy();
     expect(screen.getByText('0 %')).toBeTruthy();
     expect(screen.getByText(GRACIA)).toBeTruthy();
   });
@@ -111,7 +111,7 @@ describe('PantallaInicio', () => {
     await render(pantalla(50));
 
     expect(screen.getByText('76 %')).toBeTruthy();
-    expect(screen.getByText('50 de 66 días cumplidos')).toBeTruthy();
+    expect(screen.getByText('50 / 66 días')).toBeTruthy();
     expect(screen.queryByText(/vencid|fracaso|terminó el plazo/i)).toBeNull();
   });
 

@@ -58,7 +58,7 @@ describe('HU-005 · Inicio con los días reales', () => {
     );
 
     expect(await screen.findByText(GRACIA)).toBeTruthy();
-    expect(screen.getByText('2 de 66 días cumplidos')).toBeTruthy();
+    expect(screen.getByText('2 / 66 días')).toBeTruthy();
     expect(screen.getByText('3 %')).toBeTruthy();
     expect(screen.queryByText(/atrasad|racha|perdiste|fallaste/i)).toBeNull();
   });
@@ -80,7 +80,7 @@ describe('HU-005 · Inicio con los días reales', () => {
       }),
     );
 
-    expect(await screen.findByText('2 de 66 días cumplidos')).toBeTruthy();
+    expect(await screen.findByText('2 / 66 días')).toBeTruthy();
     expect(screen.queryByText(GRACIA)).toBeNull();
   });
 
@@ -88,14 +88,14 @@ describe('HU-005 · Inicio con los días reales', () => {
     await render(inicio({ repositorio: repositorioCon([]), hoy: '2027-01-09' }));
 
     expect(await screen.findByText(GRACIA)).toBeTruthy();
-    expect(screen.getByText('Día 1 de 66')).toBeTruthy();
+    expect(screen.getByText('0 / 66 días')).toBeTruthy();
     expect(screen.getByText('0 %')).toBeTruthy();
   });
 
   test('Escenario: el mismo día del onboarding no hay mensaje', async () => {
     await render(inicio({ repositorio: repositorioCon([]), hoy: '2027-01-04' }));
 
-    expect(await screen.findByText('Día 1 de 66')).toBeTruthy();
+    expect(await screen.findByText('0 / 66 días')).toBeTruthy();
     expect(screen.queryByText(GRACIA)).toBeNull();
   });
 
@@ -111,7 +111,7 @@ describe('HU-005 · Inicio con los días reales', () => {
       }),
     );
 
-    expect(await screen.findByText('50 de 66 días cumplidos')).toBeTruthy();
+    expect(await screen.findByText('50 / 66 días')).toBeTruthy();
     expect(screen.getByText('76 %')).toBeTruthy();
     expect(screen.queryByText(/vencid|fracaso/i)).toBeNull();
   });
@@ -119,11 +119,11 @@ describe('HU-005 · Inicio con los días reales', () => {
   test('Escenario: un día sin cumplir no reduce el progreso', async () => {
     const repositorio = repositorioCon(['2027-01-11', '2027-01-12', '2027-01-13']);
     const { rerender } = await render(inicio({ repositorio, hoy: '2027-01-14' }));
-    expect(await screen.findByText('3 de 66 días cumplidos')).toBeTruthy();
+    expect(await screen.findByText('3 / 66 días')).toBeTruthy();
 
     await rerender(inicio({ repositorio, hoy: '2027-01-20', version: 1 }));
 
-    expect(await screen.findByText('3 de 66 días cumplidos')).toBeTruthy();
+    expect(await screen.findByText('3 / 66 días')).toBeTruthy();
     expect(screen.getByText('5 %')).toBeTruthy();
   });
 
@@ -162,12 +162,12 @@ describe('HU-005 · Inicio con los días reales', () => {
     };
     await render(inicio({ repositorio, hoy: '2027-01-09' }));
 
-    expect(screen.queryByText('Día 1 de 66')).toBeNull();
+    expect(screen.queryByText('0 / 66 días')).toBeNull();
     expect(screen.queryByText(GRACIA)).toBeNull();
 
     resolver([{ fecha: '2027-01-08', nivel: '15 segundos' }]);
 
-    expect(await screen.findByText('1 de 66 días cumplidos')).toBeTruthy();
+    expect(await screen.findByText('1 / 66 días')).toBeTruthy();
   });
 
   test('el botón "Hacer mi sesión de hoy" lleva a la sesión', async () => {
