@@ -15,6 +15,8 @@ Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
 | Día | Va de 00:00 a 00:00 hora local y pertenece a la fecha en que se toca "Terminé" | 2027-01-11 |
 | Ciclo | Recorrido de 66 días cumplidos. No vence por calendario | 33 de 66 días |
 | Banco de contenido *(nuevo)* | Lista de temas de una disciplina; cada tema trae un texto para cada uno de los 3 niveles. El nivel solo cambia la extensión, no el tema | 14 temas de muestra por disciplina |
+| Contenido real *(nuevo)* | Los 66 temas por disciplina (396 textos) que escribe el autor y revisa la revisión pastoral, guardados en archivos JSON del repositorio. Solo se activa cuando está completo, válido y revisado; mientras tanto la app usa el contenido de muestra | `oracion-guiada.json` |
+| Estado de revisión *(nuevo)* | Cada día del contenido real está en *borrador* o *revisado*. *Revisado* significa que la revisión pastoral aprobó los tres textos y, en los Salmos, comprobó la cita contra la edición Reina-Valera 1909 | Día 12: revisado |
 | Modo del contenido *(nuevo)* | Cómo se recorre el banco: *aleatorio* (orden propio de cada persona, por rondas y sin repetir; contenido de muestra) o *secuencial* (la posición n es el tema n; contenido real de 66 días) | Con 14 temas, la ronda 1 recorre los 14 sin repetir ninguno |
 | Día del ciclo *(nuevo)* | Posición que lee el contenido: días cumplidos + 1, no el calendario. Quien falta una semana retoma donde se quedó | Con 2 días cumplidos, el siguiente es el día 3 |
 | Anillo de constancia | Progreso visual del ciclo: un arco continuo de días cumplidos sobre 66, con el porcentaje entero en el centro. Solo acumula: sin marcas por día ni huecos, y nunca baja | 50 % |
