@@ -7,7 +7,8 @@ Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
 |---|---|---|
 | Disciplina | Práctica espiritual que el usuario sostiene. En el MVP hay dos y solo una activa a la vez | "Oración guiada", "Lectura de un Salmo" |
 | Ancla | Rutina existente a la que se vincula el hábito, escrita como frase completa | "Después de preparar el café" |
-| Hora del ancla | Hora local a la que el usuario hace su rutina y recibe el recordatorio | 06:50 |
+| Hora del ancla | Hora local a la que el usuario hace su rutina y recibe el recordatorio. Se elige en el onboarding y se puede cambiar en Ajustes sin tocar el progreso ni el contenido | 06:50 |
+| Ajustes *(nuevo)* | Pantalla a la que se llega desde el inicio para cambiar la hora del recordatorio. Al guardar, los avisos se recalculan al instante con la hora nueva; salir sin guardar no cambia nada | De 06:50 a 07:30 |
 | Nivel | Esfuerzo de la sesión del día | 15 segundos, 1 minuto o 5 minutos |
 | Sesión | Momento diario en que el usuario lee el texto del nivel elegido. Termina al tocar "Terminé" | Sesión de 1 minuto del 2027-01-07 |
 | Día cumplido | Día en que el usuario terminó una sesión, con cualquiera de los 3 niveles. Si ya estaba cumplido, se conserva el nivel del primer registro | 2027-01-06, nivel de 15 segundos |
