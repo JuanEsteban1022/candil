@@ -35,15 +35,16 @@ Clasificación MoSCoW. El MVP son los **Must** y cubre el flujo principal de pun
 
 | Funcionalidad | Prioridad | Historia |
 |---|---|---|
-| Onboarding: elegir la disciplina (oración guiada o Salmo), definir el ancla ("Después de X, abro Candil") y la hora | Must | HU-001 |
+| Onboarding: elegir la disciplina habitual (oración guiada o Salmo), definir el ancla ("Después de X, abro Candil") y la hora | Must | HU-001 |
 | Sesión diaria con 3 niveles (15 s / 1 min / 5 min), solo texto, con contenido para los 66 días | Must | HU-002 |
 | Micro-cierre emocional: un toque al terminar (En paz / Agradecido / Fortalecido) | Must | HU-003 |
 | Recordatorio contextual vinculado a la hora del ancla | Must | HU-004 |
 | Anillo de constancia sobre 66 días, con mensaje de gracia tras un fallo (sin rachas punitivas ni días atrasados) | Must | HU-005 |
 | Registro anónimo de uso para medir las métricas de la sección 4 | Must (requisito transversal RT-01) | — |
 | Ajustar hora, ancla o nivel por defecto | Should | — |
+| Hacer hoy la otra disciplina con un toque y cambiar la habitual en Ajustes | Should | HU-007 |
 | Historial o calendario de días cumplidos | Should | — |
-| Cierre del ciclo de 66 días: pantalla final y opción de reiniciar o cambiar de disciplina | Should | — |
+| Cierre del ciclo de 66 días: pantalla final y opción de reiniciar (la disciplina ya se puede cambiar en Ajustes, HU-007) | Should | — |
 | Audio en la oración guiada | Could (v2) | — |
 | Nota o reflexión escrita tras la sesión | Could | — |
 
@@ -53,7 +54,7 @@ Sin él no se pueden validar las métricas (45 % y 70 %). Envía solo eventos b�
 ### Decisiones del MVP
 - **Oración guiada:** solo texto breve estructurado en los 3 niveles. Sin audio.
 - **Datos:** se guardan solo en el dispositivo, sin login ni cuenta, para tener fricción cero en el onboarding.
-- **Disciplina:** una sola activa a la vez.
+- **Disciplina:** una habitual a la vez (se elige en el onboarding y se cambia en Ajustes). Un día cualquiera se puede hacer la otra con un toque, sin cambiar la habitual (HU-007).
 - **Ciclo:** se completa al sumar 66 días cumplidos (no 66 días calendario). La métrica se mide sobre los primeros 66 días calendario desde el onboarding.
 - **Día:** cambia a las 00:00 hora local y pertenece a la fecha en que se toca "Terminé".
 - **Micro-cierre emocional:** opcional; omitirlo no quita el día cumplido.
@@ -67,13 +68,13 @@ Sin él no se pueden validar las métricas (45 % y 70 %). Envía solo eventos b�
 - **Widget en pantalla de bloqueo:** depende del stack nativo y no bloquea la validación de los 66 días (Won't por ahora, Could en v2).
 - **Comunidad, feed o chat:** Candil no es una red social cristiana (ver "Qué NO es" en la ficha).
 - **Rankings, medallas competitivas y castigos por perder un día:** contradice el enfoque de gracia sin culpa.
-- **Varias disciplinas activas a la vez y planes largos:** dispersan al usuario y suben la fricción; el MVP se limita a una disciplina.
+- **Varias disciplinas activas a la vez y planes largos:** dispersan al usuario y suben la fricción; el MVP tiene una disciplina habitual, y la otra es solo una elección de un día, nunca un plan paralelo.
 - **Cuenta, login y sincronización entre dispositivos:** el MVP guarda los datos solo en local.
 
 ## 7. Supuestos y riesgos
 | Supuesto o riesgo | Impacto | Cómo validarlo o mitigarlo |
 |---|---|---|
-| Una sola disciplina anclada a una rutina basta para sostener el hábito, y los usuarios aceptan limitarse a una | Alto: es el núcleo del producto | Medir la métrica principal en el MVP; revisar con entrevistas a los primeros usuarios |
+| Una disciplina habitual anclada a una rutina basta para sostener el hábito, y los usuarios aceptan una habitual con la otra a un toque cuando el ánimo del día lo pide | Alto: es el núcleo del producto | Medir la métrica principal en el MVP; revisar con entrevistas a los primeros usuarios. Como RT-01 no envía la disciplina, cuántas veces eligen la otra solo se sabe preguntando |
 | El ciclo de 66 días sin rachas punitivas retiene más que las rachas; algunos usuarios podrían querer una racha visible | Alto | Comparar la retención con la meta del 45 %; preguntar a quienes abandonan |
 | Un día de 15 segundos construye hábito real y no solo cumple la métrica | Medio: la métrica podría cumplirse sin valor real | Revisar la distribución de niveles usados; entrevistas |
 | **Contenido de los 66 días:** son 396 piezas de texto (66 días × 3 niveles × 2 disciplinas) y su autor aún no está definido | Alto: bloquea HU-002 | Definir autor y plazo antes de la fase 4; empezar con Salmos de dominio público y oraciones originales |

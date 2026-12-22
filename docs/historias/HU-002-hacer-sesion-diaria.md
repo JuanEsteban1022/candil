@@ -9,6 +9,7 @@
 
 ## Notas
 - Tres niveles por disciplina: 15 s, 1 min y 5 min. Solo texto, sin audio.
+- La disciplina de la sesión es la **habitual**, salvo que la persona elija hacer la otra ese día (HU-007). El día cumplido guarda la disciplina con la que se hizo, para releer el mismo texto en "Ya cumpliste hoy".
 - Cualquiera de los 3 niveles cuenta como día cumplido, incluido el de 15 segundos.
 - El nivel se elige cada día. Un día solo cuenta una vez, aunque se abra la sesión más de una vez. Si el día ya está cumplido, **se conserva el nivel del primer registro** y los siguientes no cambian nada.
 - El día del ciclo que lee el contenido es **días cumplidos + 1**, no el calendario: quien falta una semana retoma donde se quedó, sin saltarse contenido.
