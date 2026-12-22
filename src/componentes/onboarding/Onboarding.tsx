@@ -4,7 +4,7 @@
 // R8: no se guarda progreso parcial; al reabrir la app empieza en el paso 1.
 
 import { useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import {
   configurarHabito,
@@ -17,11 +17,19 @@ import type {
   Habito,
   RepositorioHabito,
 } from '../../dominio/configurar-habito';
-import { estilos } from '../estilos';
+import { colores, espaciado, familias, radios } from '../../tema';
+import { Boton } from '../ui/Boton';
+import { Chip } from '../ui/Chip';
+import { Icono } from '../ui/Icono';
+import { Opcion } from '../ui/Opcion';
+import { Tarjeta } from '../ui/Tarjeta';
+import { Texto } from '../ui/Texto';
 import {
   ANCLAS_SUGERIDAS,
+  DETALLE_DE_DISCIPLINA,
   DISCIPLINAS,
   HORA_POR_DEFECTO,
+  ICONO_DE_ANCLA,
   LIMITE_ANCLA_LIBRE,
   TEXTO_AVISO_PERMISO,
 } from './opciones';
@@ -35,49 +43,6 @@ type Props = {
   solicitarPermiso: () => Promise<boolean>;
   alCompletar: (habito: Habito) => void;
 };
-
-function Boton({
-  texto,
-  alPresionar,
-  secundario = false,
-}: {
-  texto: string;
-  alPresionar: () => void;
-  secundario?: boolean;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={alPresionar}
-      style={secundario ? estilos.botonSecundario : estilos.boton}
-    >
-      <Text style={secundario ? estilos.textoBotonSecundario : estilos.textoBoton}>
-        {texto}
-      </Text>
-    </Pressable>
-  );
-}
-
-function Opcion({
-  texto,
-  elegida,
-  alPresionar,
-}: {
-  texto: string;
-  elegida: boolean;
-  alPresionar: () => void;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="radio"
-      accessibilityState={{ selected: elegida }}
-      onPress={alPresionar}
-      style={[estilos.opcion, elegida && estilos.opcionElegida]}
-    >
-      <Text style={estilos.textoOpcion}>{texto}</Text>
-    </Pressable>
-  );
-}
 
 export function Onboarding({
   repositorio,
@@ -141,105 +106,164 @@ export function Onboarding({
     }
   }
 
+  const pieDeError = error && (
+    <Texto accessibilityRole="alert" color="error">
+      {error}
+    </Texto>
+  );
+
   return (
     <View style={estilos.contenedor}>
+      <View style={estilos.cabecera}>
+        <Icono nombre="vela" color="flame" tamano={28} />
+        <Texto variante="tituloGrande" style={estilos.marca}>
+          Candil
+        </Texto>
+      </View>
+
       {paso === 'disciplina' && (
         <>
-          <Text style={estilos.titulo}>¿Qué quieres cultivar?</Text>
-          {DISCIPLINAS.map((d) => (
-            <Opcion
-              key={d}
-              texto={d}
-              elegida={disciplina === d}
-              alPresionar={() => {
-                setDisciplina(d);
-                setError(null);
-              }}
-            />
-          ))}
-          {error && (
-            <Text accessibilityRole="alert" style={estilos.error}>
-              {error}
-            </Text>
-          )}
-          <Boton texto="Continuar" alPresionar={continuarDeDisciplina} />
+          <ScrollView contentContainerStyle={estilos.contenido}>
+            <Texto variante="displayGrande">Un paso pequeño cada día, sin culpa</Texto>
+            <Texto variante="cuerpoGrande" color="onSurfaceVariant">
+              Sin cuentas ni rachas que castigan. Todo se guarda solo en tu teléfono.
+            </Texto>
+            <View style={estilos.fila}>
+              <Texto variante="tituloMedio">¿Qué quieres cultivar?</Texto>
+              <Texto variante="etiquetaMedia" color="onSurfaceVariant">
+                Solo una a la vez
+              </Texto>
+            </View>
+            {DISCIPLINAS.map((d) => (
+              <Opcion
+                key={d}
+                titulo={d}
+                descripcion={DETALLE_DE_DISCIPLINA[d].descripcion}
+                icono={DETALLE_DE_DISCIPLINA[d].icono}
+                elegida={disciplina === d}
+                alPresionar={() => {
+                  setDisciplina(d);
+                  setError(null);
+                }}
+              />
+            ))}
+          </ScrollView>
+          <View style={estilos.pie}>
+            {pieDeError}
+            <Boton texto="Continuar" alPresionar={continuarDeDisciplina} />
+          </View>
         </>
       )}
 
       {paso === 'ancla' && (
         <>
-          <Text style={estilos.titulo}>¿Después de qué rutina abrirás Candil?</Text>
-          {ANCLAS_SUGERIDAS.map((a) => (
-            <Opcion
-              key={a}
-              texto={a}
-              elegida={!usaOtro && anclaDeLista === a}
-              alPresionar={() => {
-                setUsaOtro(false);
-                setAnclaDeLista(a);
-                setError(null);
-              }}
-            />
-          ))}
-          <Opcion
-            texto="Otro..."
-            elegida={usaOtro}
-            alPresionar={() => {
-              setUsaOtro(true);
-              setAnclaDeLista(null);
-              setError(null);
-            }}
-          />
-          {usaOtro && (
-            <>
-              <TextInput
-                accessibilityLabel="Tu rutina"
-                style={estilos.campo}
-                maxLength={LIMITE_ANCLA_LIBRE}
-                value={textoOtro}
-                onChangeText={(texto) => {
-                  setTextoOtro(texto);
+          <ScrollView contentContainerStyle={estilos.contenido}>
+            <Texto variante="titularGrande">¿Después de qué rutina abrirás Candil?</Texto>
+            <View style={estilos.chips}>
+              {ANCLAS_SUGERIDAS.map((a) => (
+                <Chip
+                  key={a}
+                  texto={a}
+                  icono={ICONO_DE_ANCLA[a]}
+                  elegida={!usaOtro && anclaDeLista === a}
+                  alPresionar={() => {
+                    setUsaOtro(false);
+                    setAnclaDeLista(a);
+                    setError(null);
+                  }}
+                />
+              ))}
+              <Chip
+                texto="Otro..."
+                icono="lapiz"
+                elegida={usaOtro}
+                alPresionar={() => {
+                  setUsaOtro(true);
+                  setAnclaDeLista(null);
                   setError(null);
                 }}
               />
-              <Text style={estilos.contador}>
-                {`${textoOtro.length}/${LIMITE_ANCLA_LIBRE}`}
-              </Text>
-            </>
-          )}
-          {error && (
-            <Text accessibilityRole="alert" style={estilos.error}>
-              {error}
-            </Text>
-          )}
-          <Boton texto="Continuar" alPresionar={continuarDeAncla} />
+            </View>
+            {usaOtro && (
+              <View style={estilos.campoConContador}>
+                <TextInput
+                  accessibilityLabel="Tu rutina"
+                  style={estilos.campo}
+                  maxLength={LIMITE_ANCLA_LIBRE}
+                  value={textoOtro}
+                  onChangeText={(texto) => {
+                    setTextoOtro(texto);
+                    setError(null);
+                  }}
+                />
+                <Texto variante="mono" color="onSurfaceVariant" style={estilos.contador}>
+                  {`${textoOtro.length}/${LIMITE_ANCLA_LIBRE}`}
+                </Texto>
+              </View>
+            )}
+          </ScrollView>
+          <View style={estilos.pie}>
+            {pieDeError}
+            <Boton texto="Continuar" alPresionar={continuarDeAncla} />
+          </View>
         </>
       )}
 
       {paso === 'hora' && (
         <>
-          <Text style={estilos.titulo}>¿A qué hora?</Text>
-          <SelectorHora hora={hora} alCambiar={setHora} />
-          {error && (
-            <Text accessibilityRole="alert" style={estilos.error}>
-              {error}
-            </Text>
-          )}
-          <Boton texto="Confirmar" alPresionar={confirmar} />
+          <ScrollView contentContainerStyle={estilos.contenido}>
+            <Texto variante="titularGrande">¿A qué hora?</Texto>
+            <SelectorHora hora={hora} alCambiar={setHora} />
+          </ScrollView>
+          <View style={estilos.pie}>
+            {pieDeError}
+            <Boton texto="Confirmar" alPresionar={confirmar} />
+          </View>
         </>
       )}
 
       {paso === 'aviso' && (
         <>
-          <Text style={estilos.explicacion}>{TEXTO_AVISO_PERMISO}</Text>
-          <Boton texto="Activar recordatorio" alPresionar={activarRecordatorio} />
-          <Boton
-            texto="Ahora no"
-            secundario
-            alPresionar={() => habito && alCompletar(habito)}
-          />
+          <View style={estilos.contenido}>
+            <Tarjeta relleno="lg" style={estilos.aviso}>
+              <Icono nombre="campana" color="secondary" tamano={32} />
+              <Texto variante="cuerpoGrande">{TEXTO_AVISO_PERMISO}</Texto>
+            </Tarjeta>
+          </View>
+          <View style={estilos.pie}>
+            <Boton texto="Activar recordatorio" alPresionar={activarRecordatorio} />
+            <Boton
+              texto="Ahora no"
+              variante="texto"
+              alPresionar={() => habito && alCompletar(habito)}
+            />
+          </View>
         </>
       )}
     </View>
   );
 }
+
+const estilos = StyleSheet.create({
+  contenedor: { flex: 1, padding: espaciado.margenPagina, gap: espaciado.md },
+  cabecera: { flexDirection: 'row', alignItems: 'center', gap: espaciado.sm },
+  marca: { flex: 1 },
+  contenido: { gap: espaciado.md, paddingVertical: espaciado.sm },
+  fila: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaciado.sm },
+  campoConContador: { gap: espaciado.xs },
+  campo: {
+    minHeight: 48,
+    borderWidth: 1,
+    borderColor: colores.outlineVariant,
+    borderRadius: radios.md,
+    backgroundColor: colores.surfaceContainerLowest,
+    paddingHorizontal: espaciado.md,
+    fontFamily: familias.cuerpo,
+    fontSize: 16,
+    color: colores.onSurface,
+  },
+  contador: { textAlign: 'right' },
+  aviso: { gap: espaciado.md },
+  pie: { gap: espaciado.sm },
+});
