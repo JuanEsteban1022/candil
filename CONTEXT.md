@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `feat/rt-01-consentimiento-y-envio` abierto, pendiente de revisión y fusión) |
-| Última tarea cerrada | `feat/rt-01-consentimiento-y-envio` (RT-01 parte b: consentimiento, ID, ajuste y envío, apagado sin dirección) |
+| Tarea en curso | (ninguna; PR de `feat/rt-01-servicio` abierto, pendiente de revisión y fusión) |
+| Última tarea cerrada | `feat/rt-01-servicio` (RT-01: esquema SQL, función serverless, validación estricta, guía de despliegue y cálculo de métricas) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Probar RT-01 en el iPhone (pantalla de consentimiento y Ajustes). Para que el envío funcione hay que montar el servicio (contrato en `specs/RT-01/spec.md`, sección 4b) y poner su dirección en `EXPO_PUBLIC_USO_ANONIMO_URL`; antes de la beta, los puntos jurídicos. Tú: revisar los días 2 a 5 (PR de la propuesta), Android y los pendientes de HU-004 |
+| Siguiente paso | Tú: crear la cuenta del servicio y elegir la región tras la revisión jurídica, y seguir la guía `docs/servicio/uso-anonimo.md` (pasos 3 a 6), luego probar RT-01 de punta a punta en el iPhone. También: revisar los días 2 a 5, Android y pendientes de HU-004 |
 
 ---
 
@@ -35,7 +35,7 @@ React Native con Expo y TypeScript (Android e iOS), notificaciones y datos local
 Lo que apareció pero no es de la tarea actual.
 
 - **Spike de recordatorios (HU-004): terminado en iPhone** (iOS 18.2, Expo Go 58.0.0). Los avisos locales llegan con la app abierta, bloqueada y cerrada (C y D), iOS conserva 64 pendientes como máximo (E) y cancelar por identificador quita exactamente uno (F). ADR-0002 aceptado. **Sin verificar:** Android (entrega, retraso, permiso, reinicios y cierres forzados), la prueba de una noche completa (I) y la compilación propia fuera de Expo Go. Guía y resultados en `docs/spikes/notificaciones-locales.md`.
-- **RT-01 (registro anónimo de uso):** decisiones **aceptadas** (ADR-0003). Partes (a) y (b) hechas: foto de uso, ID, métricas, pantalla de consentimiento, interruptor e ID visible en Ajustes y cliente de envío, **apagado hasta configurar `EXPO_PUBLIC_USO_ANONIMO_URL`** (solo https). Falta montar el servicio y la tabla (contrato en la sección 4b de la spec), probarlo en el iPhone y cerrar los puntos jurídicos.
+- **RT-01 (registro anónimo de uso):** decisiones **aceptadas** (ADR-0003); partes (a) y (b) en la app y el **servicio listo para desplegar** (`supabase/`: tabla, función y validación estricta; guía en `docs/servicio/uso-anonimo.md`). Falta: crear la cuenta y elegir la región (tras la asesoría jurídica), desplegar con la guía, probar con `curl` y de punta a punta, y endurecer (límite de peticiones, retención y registros de la plataforma). La función de Deno y el despliegue **no se han ejecutado** todavía; el SQL sí se probó contra un Postgres real (PGlite) y el validador con 83 tests.
 - **Verificado en un iPhone con Expo Go (2026-12-22):** HU-001, HU-002, HU-003 y HU-005 (onboarding, selector de hora, aviso y permiso, sesión, cambio de nivel, "Ya cumpliste hoy", micro-cierre, anillo y mensaje de gracia); el **rediseño** de inicio, onboarding y sesión (incluido el anillo con 0 días, sin punto sobre la pista, y la lectura de 5 minutos con scroll y botones fijos); **HU-006** (selector, guardado, hora nueva en el inicio y aviso que llega puntual a la hora nueva con la app cerrada y el teléfono bloqueado); de **HU-004**, la tarjeta de oferta del recordatorio y la cancelación del aviso al tocar "Terminé" (con el día cumplido no llega el aviso, como debe); "Día cumplido" y el mensaje de gracia. Hay capturas en `report/`, que no está en git. El botón azul del engranaje que aparece en ellas es el menú de desarrollo de Expo Go, no de Candil.
 - **Formato 12 h / 24 h en Android:** el botón que abre el diálogo de hora muestra la hora según la configuración regional, que puede no coincidir con el ajuste de 12/24 h del sistema. **Sin verificar: no hay un Android disponible.** Verificarlo en un dispositivo y, si falla, leer ese ajuste del sistema.
 - **Anillo de constancia:** el dibujo, la orientación (nace arriba y avanza en sentido horario) y el caso de 0 días se vieron bien en un iPhone.
@@ -61,6 +61,18 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/rt-01-servicio · RT-01: el servicio que recibe la foto de uso · 2026-12-22
+- Entregable: contrato estricto en la spec (4b); `supabase/functions/_shared/validar-foto.ts` (83 tests, 11 mutaciones); migración `uso_anonimo` con restricciones, seguridad por filas sin políticas y permisos solo para `service_role`, probada contra Postgres real con `supabase/probar-migracion.mjs`; función `registrar-uso` (Deno); `scripts/calcular-metricas.mjs` (`npm run metricas`) con un archivo de ejemplo; guía `docs/servicio/uso-anonimo.md`.
+- Decisiones:
+  - Función de borde con la clave de servicio y la tabla cerrada a las claves públicas, en lugar de dejar que la app escriba en la base: la app no manda ninguna clave y no hay nada que filtrar.
+  - El validador rechaza cualquier campo de más (disciplina, ancla, hora, emoción...), para que un error de la app no pueda guardar algo sensible; y las fechas futuras, así que probar con la fecha del teléfono adelantada no actualiza la foto.
+  - El validador no importa nada, para usarse igual en Deno y en Jest; `metricas-de-uso.ts` tampoco importa módulos en tiempo de ejecución, para que Node lo ejecute directo.
+- Aprendí:
+  - Un Postgres real dentro de Node (PGlite) permite probar una migración sin Docker: encontró que sin un permiso explícito `service_role` no podía escribir en la tabla fuera de Supabase.
+  - La prueba de humo del comando de métricas encontró un error real al calcular qué argumento era el archivo.
+  - Dos comprobaciones eran redundantes (el día en `esFechaReal` y una restricción de la tabla): una se quitó y la otra se dejó como documentación.
+- Pendiente: desplegar y probar con la guía; límite de peticiones; retención; la función de Deno sin ejecutar.
 
 ### feat/rt-01-consentimiento-y-envio · RT-01 parte b: consentimiento, ID, ajuste y envío · 2026-12-22
 - Entregable: `compartir-uso.ts` (dirección https, ID, envío y respuesta al consentimiento, que nunca lanzan), almacén en AsyncStorage, envío por POST con límite de 10 s y sin cookies, ID con bytes seguros de `expo-crypto`, pantalla "Ayúdanos a mejorar Candil", hooks `useConsentimientoDeUso` y `useUsoAnonimo`, sección "Compartir uso anónimo" con "Tu ID anónimo" y "Copiar ID" (`expo-clipboard`) en Ajustes, el inicio y la sesión que actualizan la foto, `.env.example`, historia (17 escenarios) y spec con el contrato del servicio.

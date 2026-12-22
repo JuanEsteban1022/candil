@@ -1,0 +1,530 @@
+[
+  {
+    "id": "3f2b8a40-5c1d-4e7a-9b6c-1d2e3f4a5b6c",
+    "onboarding": "2027-01-04",
+    "dias": [
+      {
+        "fecha": "2027-01-05",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-06",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-07",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-08",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-12",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-13",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-14",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-15",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-19",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-20",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-21",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-22",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-26",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-27",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-28",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-29",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-02",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-03",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-04",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-05",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-09",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-10",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-11",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-12",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-16",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-17",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-18",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-19",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-23",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-24",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-25",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-26",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-02",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-03",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-04",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-05",
+        "nivel": "15 segundos"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+    "onboarding": "2027-01-04",
+    "dias": [
+      {
+        "fecha": "2027-01-05",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-06",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-07",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-08",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-09",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-10",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-11",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-12",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-13",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-14",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-15",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-16",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-17",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-18",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-19",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-20",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-21",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-22",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-23",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-24",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-25",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-26",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-27",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-28",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-29",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-30",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-31",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-01",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-02",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-03",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-04",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-05",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-06",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-07",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-08",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-09",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-10",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-11",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-12",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-13",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-14",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-15",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-16",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-17",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-18",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-19",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-20",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-21",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-22",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-23",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-24",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-25",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-26",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-27",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-28",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-01",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-02",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-03",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-04",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-05",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-06",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-07",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-08",
+        "nivel": "15 segundos"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d",
+    "onboarding": "2027-01-04",
+    "dias": [
+      {
+        "fecha": "2027-01-05",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-06",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-07",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-12",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-13",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-14",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-19",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-20",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-21",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-26",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-27",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-01-28",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-02",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-03",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-04",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-09",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-10",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-11",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-16",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-17",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-18",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-23",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-24",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-02-25",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-02",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-03",
+        "nivel": "15 segundos"
+      },
+      {
+        "fecha": "2027-03-04",
+        "nivel": "15 segundos"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "sin-forma"
+  }
+]

@@ -2,8 +2,15 @@
 // Reglas: specs/RT-01/spec.md. Son la definición ejecutable de las dos métricas del PRD: las usa
 // el análisis de la beta (consultas o un script sobre las fotos recibidas); la app no las importa.
 
-import { sumarDias } from './fechas';
 import type { FotoDeUso } from './uso-anonimo';
+
+// Suma días a una fecha AAAA-MM-DD en UTC. Es la misma cuenta que `sumarDias` de fechas.ts, copiada
+// aquí para que este archivo no importe nada en tiempo de ejecución y Node lo pueda ejecutar
+// directamente desde scripts/calcular-metricas.mjs.
+function sumarDias(fecha: string, dias: number): string {
+  const [anio, mes, dia] = fecha.split('-').map(Number);
+  return new Date(Date.UTC(anio, mes - 1, dia + dias)).toISOString().slice(0, 10);
+}
 
 const SEMANAS = 9;
 const DIAS_POR_SEMANA = 7;
