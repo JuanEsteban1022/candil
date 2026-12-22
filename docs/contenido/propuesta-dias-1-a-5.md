@@ -44,7 +44,7 @@ Un arco suave de entrada: de entregar el día a bendecir a alguien.
 > Amén.
 
 **5 minutos** (101 palabras)
-> Busca un lugar donde puedas estar quieto unos minutos.
+> Busca un lugar donde puedas detenerte unos minutos.
 >
 > 1. Respira hondo tres veces, despacio. Suelta los hombros.
 > 2. Piensa en lo que te espera hoy. Nómbralo en voz baja, sin ordenarlo: el trabajo, las personas, lo que te inquieta.
@@ -102,12 +102,12 @@ Mismo molde y tono del día 1. Pasan las reglas del validador (sin lenguaje de c
 > Amén.
 
 **5 minutos** (94 palabras)
-> Busca un lugar donde puedas estar quieto unos minutos.
+> Busca un lugar donde puedas detenerte unos minutos.
 >
 > 1. Respira hondo tres veces, despacio.
 > 2. Mira a tu alrededor y nombra en voz baja tres cosas pequeñas que agradeces hoy: algo que ves, algo que tienes y alguien que está en tu vida.
 > 3. Da las gracias por cada una: "Señor, gracias por…".
-> 4. Piensa en una dificultad de hoy y agradece también que no la enfrentas solo.
+> 4. Piensa en una dificultad de hoy y agradece también que no tienes que enfrentarla sin compañía.
 > 5. Quédate un minuto en silencio, dejando que la gratitud se asiente.
 > 6. Pídele que te ayude a notar lo bueno durante el día.
 >
@@ -121,12 +121,12 @@ Mismo molde y tono del día 1. Pasan las reglas del validador (sin lenguaje de c
 **1 minuto** (49 palabras)
 > Respira hondo una vez.
 >
-> Señor, hoy hay cosas que parecen urgentes y me aprietan el pecho. Me detengo un momento para respirar contigo. Ayúdame a distinguir lo que de verdad importa y a hacer una cosa a la vez. Cuando me sienta apurado, recuérdame que no estoy solo.
+> Señor, hoy hay cosas que parecen urgentes y me aprietan el pecho. Me detengo un momento para respirar contigo. Ayúdame a distinguir lo que de verdad importa y a hacer una cosa a la vez. Cuando la prisa me apriete, recuérdame que voy contigo.
 >
 > Amén.
 
 **5 minutos** (95 palabras)
-> Busca un lugar donde puedas estar quieto unos minutos.
+> Busca un lugar donde puedas detenerte unos minutos.
 >
 > 1. Respira contando hasta cuatro al inhalar y hasta cuatro al soltar el aire. Repítelo tres veces.
 > 2. Nombra en voz baja lo que hoy te parece urgente.
@@ -150,7 +150,7 @@ Mismo molde y tono del día 1. Pasan las reglas del validador (sin lenguaje de c
 > Amén.
 
 **5 minutos** (86 palabras)
-> Busca un lugar donde puedas estar quieto unos minutos.
+> Busca un lugar donde puedas detenerte unos minutos.
 >
 > 1. Respira hondo tres veces, despacio.
 > 2. Elige una preocupación y nómbrala en voz baja, tal como es.
@@ -174,7 +174,7 @@ Mismo molde y tono del día 1. Pasan las reglas del validador (sin lenguaje de c
 > Amén.
 
 **5 minutos** (93 palabras)
-> Busca un lugar donde puedas estar quieto unos minutos.
+> Busca un lugar donde puedas detenerte unos minutos.
 >
 > 1. Respira hondo tres veces, despacio.
 > 2. Trae a tu mente a una persona cercana y recuerda algo bueno de ella.
