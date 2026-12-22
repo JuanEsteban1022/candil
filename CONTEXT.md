@@ -8,7 +8,7 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | — |
+| Tarea en curso | `feat/hu-003-micro-cierre`: emoción opcional al terminar la sesión (HU-003) |
 | Última tarea cerrada | `feat/hu-002b-sesion-diaria` (HU-002 completa: días cumplidos, sesión con 3 niveles y contenido de muestra) |
 | Fecha | 2026-12-22 |
 | Siguiente paso | Fusionar el PR de HU-002 (b); probar HU-001 y HU-002 en un dispositivo con Expo Go y planificar HU-003 (micro-cierre) y HU-005 (anillo y mensaje de gracia). El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
