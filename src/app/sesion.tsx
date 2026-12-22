@@ -15,6 +15,7 @@ import { fechaLocal } from '../infraestructura/fecha';
 import { programadorDeAvisos } from '../infraestructura/programador-compartido';
 import { RepositorioDiasCumplidosAsyncStorage } from '../infraestructura/repositorio-dias-cumplidos-asyncstorage';
 import { RepositorioHabitoAsyncStorage } from '../infraestructura/repositorio-habito-asyncstorage';
+import { enviarUsoActual } from '../infraestructura/uso-anonimo-app';
 import { colores } from '../tema';
 
 const repositorioHabito = new RepositorioHabitoAsyncStorage();
@@ -74,9 +75,15 @@ export default function RutaSesion() {
         hoy={fechaLocal}
         alVolver={() => (puedeVolver ? router.back() : router.replace('/'))}
         // HU-004 R6: el aviso de ese día se cancela en cuanto el día queda registrado.
-        alCumplirDia={(fecha) =>
-          cancelarRecordatorioDelDia(fecha, { programador: programadorDeAvisos }).then(() => undefined)
-        }
+        // RT-01 R9: después se actualiza la foto de uso con el día recién cumplido (si hay
+        // consentimiento). Sesion no espera esto ni se rompe si falla.
+        alCumplirDia={async (fecha) => {
+          await cancelarRecordatorioDelDia(fecha, { programador: programadorDeAvisos });
+          const dias = await repositorioDias.obtenerTodos().catch(() => null);
+          if (dias) {
+            await enviarUsoActual(habito, dias);
+          }
+        }}
       />
     </SafeAreaView>
   );
