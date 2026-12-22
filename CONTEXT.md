@@ -9,9 +9,9 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
 | Tarea en curso | — |
-| Última tarea cerrada | `feat/hu-003-micro-cierre` (HU-003 completa: emoción opcional al terminar la sesión) |
+| Última tarea cerrada | `feat/hu-005-anillo-y-gracia` (HU-005 completa: anillo de constancia y mensaje de gracia) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Fusionar el PR de HU-003 y planificar HU-005 (anillo y mensaje de gracia). Probar HU-001 a HU-003 en un dispositivo con Expo Go. El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
+| Siguiente paso | Fusionar el PR de HU-005 y probar HU-001 a HU-005 en un dispositivo con Expo Go. Falta HU-004 (recordatorio): retomar el spike para decidir el ADR-0002. El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
 
 ---
 
@@ -38,15 +38,15 @@ Lo que apareció pero no es de la tarea actual.
 - Decidir el destino del registro anónimo (RT-01): servicio de eventos, ya que el MVP no tiene backend propio.
 - **Probar HU-001 en un dispositivo real** con `npm start` y Expo Go (onboarding completo, selector de hora y permiso de notificaciones). Las pruebas actuales simulan el selector y el permiso; no se ha visto la app en pantalla.
 - **Formato 12 h / 24 h en Android:** el botón que abre el diálogo de hora muestra la hora según la configuración regional, que puede no coincidir con el ajuste de 12/24 h del sistema. Verificarlo en un dispositivo y, si falla, leer ese ajuste del sistema.
-- **Anillo de constancia provisional:** hoy es un círculo con "0 %" y "Día 1 de 66". El anillo real llega con HU-005.
+- **Revisar el anillo de constancia en un teléfono:** con 0 días, comprobar que el extremo redondeado del arco no deje ningún punto visible sobre la pista, que el arco nazca arriba y avance en sentido horario, y que se vea bien el mensaje de gracia. Las pruebas comprueban los valores del arco, no cómo se ve.
 - Decidir si el dominio de HU-001 añade un límite defensivo de 60 caracteres para el ancla libre (hoy lo aplica solo la interfaz). La disciplina y la lista cerrada siguen protegidas por tipos e interfaz.
 - Vigilar que `"types": ["jest"]` en `tsconfig.json` no excluya otros tipos globales al añadir módulos de Expo.
-- Revisar los 35 avisos de `npm audit` (16 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). No usar `npm audit fix --force`.
+- Revisar los 38 avisos de `npm audit` (16 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). Incluyen un aviso moderado de `css-what`, que llega con `react-native-svg` (solo usamos `Svg` y `Circle`, no su análisis de CSS). No usar `npm audit fix --force`.
 - Definir `ios.bundleIdentifier` y `android.package` en `app.json` antes de la primera compilación para la beta.
 - **Verificar las citas bíblicas antes de publicar:** los 14 Salmos del banco de muestra (23, 121, 46, 91, 27, 34, 139, 42, 62, 103, 100, 63, 16 y 90) están escritos de memoria en la Reina-Valera 1909 (dominio público, ortografía actual). Comprobarlos literalmente contra una edición, en especial 34, 139 y 103. Algunos pasajes se recortaron (90:12, 14 y 16; 139:1-5, 23-24; 42:1, 2 y 5).
 - **Probar la sesión (HU-002 b) y el micro-cierre emocional (HU-003) en un dispositivo real** con `npm start` y Expo Go: elegir nivel, leer, "Terminé", volver a entrar el mismo día ("Ya cumpliste hoy"), cambiar de nivel y el inicio con los días cumplidos. Las pruebas usan el almacenamiento y el contenido reales pero simulan el dispositivo; la ruta `src/app/sesion.tsx` no tiene test propio.
 - **Contenido real de 66 días** (396 piezas) y paso del contenido de muestra a `modo: 'secuencial'` en `src/app/sesion.tsx`. Si el contenido real se sirve en orden, el escenario de no repetir texto ya no aplica.
-- **El inicio muestra "N de 66 días cumplidos" y su porcentaje, y el círculo sigue siendo provisional:** el anillo real y el mensaje de gracia son de HU-005.
+- Cuando se retome el spike de recordatorios (PR #6), hacer que `ventana-recordatorios.ts` importe `sumarDias` de `src/dominio/fechas.ts` en lugar de tener su propia copia.
 - Si no se puede leer el historial al abrir la sesión, hoy se muestra como un día nuevo (podría ofrecer de nuevo el nivel a quien ya cumplió). Decidir si debe mostrar un error.
 - Definir qué ve el usuario en HU-004 si eligió "Ahora no" en el aviso previo al permiso y si se le vuelve a ofrecer el recordatorio.
 - Definir con precisión la métrica de recuperación (48 h): propuesta de fallo = día sin cumplir y retoma = día cumplido en los 2 días siguientes.
@@ -60,6 +60,22 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/hu-005-anillo-y-gracia · Anillo de constancia y mensaje de gracia (HU-005) · 2026-12-22
+- Entregable: `fechas.ts` (`diasEntre`, `sumarDias`), `situacion-del-ciclo.ts` (`situacionDelCiclo`, `resumenDelInicio`), `AnilloConstancia` con arco continuo en `react-native-svg`, `ContenedorInicio` y el inicio con anillo y mensaje de gracia; `specs/HU-005/spec.md` y cuatro escenarios nuevos en la historia. 256 tests en 20 suites; `typecheck`, `lint`, bundles de Android e iOS (que ahora incluyen `react-native-svg`) y `expo-doctor` (20 de 20) sin errores.
+- Decisiones:
+  - Arco continuo en lugar de un anillo de 66 marcas: solo muestra lo acumulado, sin huecos que parezcan una racha rota.
+  - "Retomando" = hoy no cumplido y al menos un día completo sin sesión desde el último día cumplido (o desde el onboarding si nunca cumplió). Un solo mensaje de gracia, "Cada día cuenta. Empieza hoy con 15 segundos.", para todos los casos de retorno.
+  - Sin culpa por construcción: `resumenDelInicio` devuelve solo `{ diasCumplidos, mensajeDeGracia }`; el número de días que faltaron no sale del dominio y la pantalla no puede mostrarlo.
+  - El inicio recalcula con la fecha de hoy cada vez que recupera el foco. Se creó `ContenedorInicio` (no estaba en el plan) para probar ese recálculo y el cruce de medianoche con datos reales sin depender de Expo Router.
+  - Si no se pueden leer los días, el inicio no inventa un mensaje de gracia.
+  - Se alinearon los textos de la historia con el inicio: "N de 66 días cumplidos".
+- Aprendí:
+  - `react-native-svg` representa un desplazamiento de 0 como `null`; las pruebas del arco completo deben tratarlo como 0.
+  - El número de módulos del bundle sirve para comprobar que una dependencia nueva queda empaquetada de verdad, no solo instalada.
+  - Una expresión regular demasiado amplia (`\d{2,}`) detectó el "15" legítimo del mensaje aprobado: conviene comprobar la ausencia de lo que sí está prohibido, no de todo lo parecido.
+  - Separar el contenedor de la ruta permite probar el comportamiento de "al recuperar el foco" con una simple propiedad `version`.
+- Pendiente: revisar el anillo en un teléfono (extremo con 0 días, orientación y mensaje), `npm audit` con el aviso de `css-what`, y unificar `sumarDias` al retomar el spike (ver Pendientes).
 
 ### feat/hu-003-micro-cierre · Micro-cierre emocional opcional (HU-003) · 2026-12-22
 - Entregable: `registrarEmocion` y `guardarEmocionSiNoHay` (dominio y repositorio con AsyncStorage), micro-cierre en `DiaCompletado` ("¿Cómo te sientes?" con En paz, Agradecido y Fortalecido) y `specs/HU-003/spec.md` con tres escenarios nuevos en la historia. 181 tests en 15 suites; `typecheck`, `lint`, bundles de Android e iOS y `expo-doctor` (20 de 20) sin errores.

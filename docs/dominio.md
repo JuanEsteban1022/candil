@@ -16,7 +16,8 @@ Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
 | Banco de contenido *(nuevo)* | Lista de temas de una disciplina; cada tema trae un texto para cada uno de los 3 niveles. El nivel solo cambia la extensión, no el tema | 14 temas de muestra por disciplina |
 | Modo del contenido *(nuevo)* | Cómo se recorre el banco: *aleatorio* (orden propio de cada persona, por rondas y sin repetir; contenido de muestra) o *secuencial* (la posición n es el tema n; contenido real de 66 días) | Con 14 temas, la ronda 1 recorre los 14 sin repetir ninguno |
 | Día del ciclo *(nuevo)* | Posición que lee el contenido: días cumplidos + 1, no el calendario. Quien falta una semana retoma donde se quedó | Con 2 días cumplidos, el siguiente es el día 3 |
-| Anillo de constancia | Progreso visual del ciclo: días cumplidos sobre 66, en porcentaje entero | 50 % |
+| Anillo de constancia | Progreso visual del ciclo: un arco continuo de días cumplidos sobre 66, con el porcentaje entero en el centro. Solo acumula: sin marcas por día ni huecos, y nunca baja | 50 % |
+| Retomando *(nuevo)* | Situación en que hoy no está cumplido y pasó al menos un día completo sin sesión desde el último día cumplido (o desde el onboarding si nunca cumplió). Se calcula dentro del dominio y la interfaz nunca ve cuántos días fueron | Cumplió el 2027-01-05 y hoy es el 2027-01-09 |
 | Micro-cierre emocional | Toque opcional al terminar la sesión para marcar cómo se siente el usuario. Se guarda en el día que se cumplió, la primera emoción gana y solo vive en el dispositivo | "Agradecido" |
 | Emoción | Una de tres opciones del micro-cierre | En paz, Agradecido, Fortalecido |
 | Recordatorio | Notificación local a la hora del ancla, que no se envía si el día ya está cumplido | "Antes de dormir, abre Candil" |

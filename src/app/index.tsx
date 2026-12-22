@@ -1,12 +1,13 @@
-// Ruta de inicio. Si ya hay un hábito guardado muestra la pantalla inicial; si no, el onboarding.
-// Los componentes viven en src/componentes: en Expo Router cada archivo de src/app es una ruta.
+// Ruta de inicio. Si ya hay un hábito guardado muestra el inicio con el anillo y el mensaje de
+// gracia; si no, el onboarding. Los componentes viven en src/componentes: en Expo Router cada
+// archivo de src/app es una ruta.
 
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { PantallaInicio } from '../componentes/inicio/PantallaInicio';
+import { ContenedorInicio } from '../componentes/inicio/ContenedorInicio';
 import { Onboarding } from '../componentes/onboarding/Onboarding';
 import type { Habito } from '../dominio/configurar-habito';
 import { fechaLocal } from '../infraestructura/fecha';
@@ -21,7 +22,9 @@ export default function Inicio() {
   const router = useRouter();
   const [cargando, setCargando] = useState(true);
   const [habito, setHabito] = useState<Habito | null>(null);
-  const [diasCumplidos, setDiasCumplidos] = useState(0);
+  // Cada vez que el inicio recupera el foco (p. ej. al volver de la sesión, o con la app abierta
+  // pasada la medianoche) sube la versión y el contenedor recalcula con la fecha de hoy (R10).
+  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     let activo = true;
@@ -39,21 +42,9 @@ export default function Inicio() {
     };
   }, []);
 
-  // Al volver de la sesión se recalculan los días cumplidos (R17).
   useFocusEffect(
     useCallback(() => {
-      let activo = true;
-      repositorioDias
-        .obtenerTodos()
-        .catch(() => [])
-        .then((dias) => {
-          if (activo) {
-            setDiasCumplidos(dias.length);
-          }
-        });
-      return () => {
-        activo = false;
-      };
+      setVersion((v) => v + 1);
     }, []),
   );
 
@@ -68,9 +59,11 @@ export default function Inicio() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#ffffff' }}>
       {habito ? (
-        <PantallaInicio
+        <ContenedorInicio
           habito={habito}
-          diasCumplidos={diasCumplidos}
+          repositorioDias={repositorioDias}
+          hoy={fechaLocal}
+          version={version}
           alEmpezarSesion={() => router.push('/sesion')}
         />
       ) : (
