@@ -6,6 +6,14 @@ import { TOTAL_DIAS_CICLO } from './ciclo';
 
 export type Disciplina = 'Oración guiada' | 'Lectura de un Salmo';
 
+// Las dos disciplinas del MVP. `esDisciplina` valida en ejecución un valor que viene de fuera del
+// sistema de tipos (almacenamiento, entrada de la interfaz).
+export const DISCIPLINAS: readonly Disciplina[] = ['Oración guiada', 'Lectura de un Salmo'];
+
+export function esDisciplina(valor: unknown): valor is Disciplina {
+  return typeof valor === 'string' && (DISCIPLINAS as readonly string[]).includes(valor);
+}
+
 export type AnclaElegida =
   | { tipo: 'lista'; valor: string }
   | { tipo: 'otro'; texto: string };

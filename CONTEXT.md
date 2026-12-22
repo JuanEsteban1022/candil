@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `docs/hu-007-disciplina-del-dia` abierto, pendiente de aprobación) |
-| Última tarea cerrada | `docs/hu-007-disciplina-del-dia` (historia HU-007: disciplina habitual y disciplina de hoy) |
+| Tarea en curso | (ninguna; PR de `feat/hu-007-disciplina-de-hoy` abierto, pendiente de revisión y fusión) |
+| Última tarea cerrada | `feat/hu-007-disciplina-de-hoy` (HU-007: disciplina habitual en Ajustes y disciplina de hoy en la sesión) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Aprobar HU-007 (y sus puntos de propuesta) para empezar su spec y su construcción: parte (a) cambiar la habitual en Ajustes y parte (b) la disciplina de hoy en la sesión. Tú: leer los días 1 a 10 de Oración guiada (y aplicar los reemplazos neutros de género), los versículos de los Salmos, la revisión jurídica de RT-01 y un Android |
+| Siguiente paso | Probar HU-007 en el iPhone (cambiar la habitual en Ajustes y "Hoy prefiero…" en la sesión; para repetir la sesión del mismo día, adelanta la fecha del teléfono). Tú: leer los días 1 a 10 de Oración guiada (y aplicar los reemplazos neutros de género), los versículos de los Salmos, la revisión jurídica de RT-01 y un Android |
 
 ---
 
@@ -51,7 +51,7 @@ Lo que apareció pero no es de la tarea actual.
 - **Rediseño en Android:** falta ver los íconos, las tarjetas con textos largos y las fuentes de sistema grandes en un Android real.
 - **Android sin verificar:** HU-001 a HU-005 solo se han visto en un iPhone. Repetir la checklist en un Android real cuando haya uno. La ruta `src/app/sesion.tsx` no tiene test propio; se cubre con las pruebas de integración.
 - **Permiso de notificaciones en Android 13 o superior (sin verificar):** `solicitarPermisoNotificaciones` ahora crea el canal `recordatorios` (importancia por defecto) antes de pedir el permiso, con pruebas en rojo primero. Falta comprobar en un Android real que el aviso del sistema aparezca. La importancia de un canal ya creado no se puede subir desde la app; HU-004 programa sus avisos en ese mismo canal.
-- **HU-007 (disciplina de hoy y habitual), aprobada en lo esencial y sin construir:** cambia reglas de HU-001, HU-002 y HU-006 (la semilla del contenido de muestra pasa a depender solo de la fecha de onboarding). Requiere un campo opcional `disciplina` en el día cumplido (los días anteriores se leen como la habitual), un enlace "Hoy prefiero…" en la sesión y una sección "Disciplina habitual" en Ajustes. Propuestas por aprobar: los textos "Hoy: …" y "Disciplina habitual", y guardar el cambio de la habitual al instante, sin botón.
+- **HU-007 (disciplina de hoy y habitual), construida y sin verificar en dispositivo:** cambiar la habitual en Ajustes (se guarda al instante) y el enlace "Hoy prefiero leer un Salmo" / "Hoy prefiero orar" en la sesión; el día cumplido guarda su disciplina (los anteriores se leen como la habitual) y la disciplina nunca se envía en RT-01. Cambió la semilla del contenido de muestra: ahora depende solo de la fecha de onboarding, así que los textos de muestra **pueden aparecer en otro orden** que antes en quien ya había empezado (no afecta al contenido real, que es secuencial).
 - **Contenido real de 66 días (396 piezas):** la estructura, la validación y la activación automática ya están hechas (plantilla vacía, `npm run contenido:validar`, guía en `docs/contenido/guia-de-autoria.md`). Falta **escribirlo y revisarlo**: al estar todo completo, válido y revisado, la app lo usa sola en modo secuencial. Con el contenido real en orden, el escenario de no repetir texto de la muestra ya no aplica. Faltan decidir los rangos de extensión finales cuando haya autor. **Avance (2026-12-22):** los días 1 a 5 de Oración guiada están cargados en `oracion-guiada.json` en `borrador` (5/66 en cada nivel, 0 revisados); los Salmos siguen vacíos hasta pegar los versículos desde la Reina-Valera 1909. El resto (61 días de Oración y 66 de Salmos) y toda la revisión pastoral siguen pendientes. Los días 6 a 10 de Oración guiada están redactados en `docs/contenido/propuesta-dias-6-a-10.md` (validados junto con los días 1 a 5, sin cargar en el JSON todavía).
 - Si no se puede leer el historial al abrir la sesión, hoy se muestra como un día nuevo (podría ofrecer de nuevo el nivel a quien ya cumplió). Decidir si debe mostrar un error.
 - **Puntos jurídicos de RT-01 (Colombia, Ley 1581 de 2012), con asesoría jurídica antes de abrir la beta:** responsable del tratamiento y su canal de contacto, política de tratamiento y aviso de privacidad, registro de la base de datos y transferencia internacional si el servidor queda fuera de Colombia. Propuesta para la parte (b): mostrar el ID anónimo en Ajustes, con botón para copiarlo, y un canal para pedir su borrado.
@@ -62,6 +62,12 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/hu-007-disciplina-de-hoy · HU-007: disciplina habitual y disciplina de hoy · 2026-12-22
+- Entregable: spec `specs/HU-007/spec.md` (16 escenarios de la historia); `cambiarDisciplinaHabitual`, `otraDisciplina` y `disciplinaDelDia` (dominio); campo opcional `disciplina` en el día cumplido y su almacenamiento sin migración; sección "Disciplina habitual" en Ajustes con guardado al instante y un solo guardado a la vez (hora o disciplina); enlace "Hoy prefiero…" y "Hoy: …" en la sesión; onboarding con "Esta será tu habitual"; semilla del contenido de muestra solo con la fecha de onboarding. 982 tests en 67 suites, typecheck, lint, builds de Android e iOS y `expo-doctor` en verde.
+- Decisiones: la elección de hoy vive solo en la sesión (no se guarda aparte); el día cumplido guarda la disciplina con la que se hizo, y gana el primer registro; "Cambiar nivel" conserva la elección de hoy; el cambio de la habitual no reprograma avisos porque no dependen de la disciplina.
+- Aprendí: 11 pruebas antiguas de HU-002 y HU-003 comparaban el día guardado de forma exacta y hubo que actualizarlas porque el día ahora guarda la disciplina (cambio de la spec aprobado, no de comportamiento previo); en una, el valor esperado era la habitual y en otra el día se había sembrado a mano sin disciplina, y la regla "gana el primer registro" lo confirma. Prettier no está configurado en el proyecto: formatear archivos antiguos con él ensucia el diff.
+- Pendiente: probar en iPhone; en Android; el contenido de las dos disciplinas debe avanzar a la par (66 días cada una).
 
 ### docs/hu-007-disciplina-del-dia · Historia HU-007: disciplina de hoy y habitual · 2026-12-22
 - Origen: al probar el onboarding, se vio que la disciplina se elige una sola vez y no se puede cambiar, y que un día sin ánimo de orar no tiene salida.

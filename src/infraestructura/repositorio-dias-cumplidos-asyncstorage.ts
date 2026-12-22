@@ -1,12 +1,15 @@
 // Almacenamiento local de los días cumplidos con AsyncStorage (ADR-0001: datos solo en el dispositivo).
 // Reglas: specs/HU-002/spec.md (R4, R5, R6 y R8) y specs/HU-003/spec.md (R3, R5, R7 y R8).
 //
-// Formato: un único objeto JSON { "AAAA-MM-DD": { "nivel": "…", "emocion"?: "…" } }. La fecha es
-// la clave, así que un día no puede estar dos veces. `emocion` es opcional: los días guardados
-// antes de HU-003 no la tienen y siguen siendo válidos, sin migración.
+// Formato: un único objeto JSON { "AAAA-MM-DD": { "nivel": "…", "disciplina"?: "…", "emocion"?: "…" } }.
+// La fecha es la clave, así que un día no puede estar dos veces. `disciplina` (HU-007) y `emocion`
+// (HU-003) son opcionales: los días guardados antes no las tienen y siguen siendo válidos, sin
+// migración.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { esDisciplina } from '../dominio/configurar-habito';
+import type { Disciplina } from '../dominio/configurar-habito';
 import type {
   DiaCumplido,
   Emocion,
@@ -21,7 +24,7 @@ const NIVELES: Nivel[] = ['15 segundos', '1 minuto', '5 minutos'];
 const EMOCIONES: Emocion[] = ['En paz', 'Agradecido', 'Fortalecido'];
 const FORMATO_FECHA = /^\d{4}-\d{2}-\d{2}$/;
 
-type Entrada = { nivel: Nivel; emocion?: Emocion };
+type Entrada = { nivel: Nivel; disciplina?: Disciplina; emocion?: Emocion };
 type Almacenado = Record<string, Entrada>;
 
 // Cola compartida por todas las instancias: guardar es una lectura seguida de una escritura,
@@ -53,7 +56,7 @@ async function leer(): Promise<Almacenado> {
   }
   const validos: Almacenado = {};
   for (const [fecha, valor] of Object.entries(datos)) {
-    const bruto = valor as { nivel?: unknown; emocion?: unknown } | null;
+    const bruto = valor as { nivel?: unknown; disciplina?: unknown; emocion?: unknown } | null;
     const nivel = bruto?.nivel;
     if (
       !FORMATO_FECHA.test(fecha) ||
@@ -62,18 +65,25 @@ async function leer(): Promise<Almacenado> {
     ) {
       continue;
     }
+    // Una disciplina o una emoción inválidas se ignoran, pero el día se conserva.
     const emocion = bruto?.emocion;
-    validos[fecha] = EMOCIONES.includes(emocion as Emocion)
-      ? { nivel: nivel as Nivel, emocion: emocion as Emocion }
-      : { nivel: nivel as Nivel };
+    const disciplina = bruto?.disciplina;
+    validos[fecha] = {
+      nivel: nivel as Nivel,
+      ...(esDisciplina(disciplina) ? { disciplina } : {}),
+      ...(EMOCIONES.includes(emocion as Emocion) ? { emocion: emocion as Emocion } : {}),
+    };
   }
   return validos;
 }
 
 function aDia(fecha: string, entrada: Entrada): DiaCumplido {
-  return entrada.emocion
-    ? { fecha, nivel: entrada.nivel, emocion: entrada.emocion }
-    : { fecha, nivel: entrada.nivel };
+  return {
+    fecha,
+    nivel: entrada.nivel,
+    ...(entrada.disciplina ? { disciplina: entrada.disciplina } : {}),
+    ...(entrada.emocion ? { emocion: entrada.emocion } : {}),
+  };
 }
 
 function aLista(almacenado: Almacenado): DiaCumplido[] {
@@ -100,7 +110,10 @@ export class RepositorioDiasCumplidosAsyncStorage
           total: Object.keys(almacenado).length,
         };
       }
-      almacenado[dia.fecha] = { nivel: dia.nivel };
+      almacenado[dia.fecha] = {
+        nivel: dia.nivel,
+        ...(esDisciplina(dia.disciplina) ? { disciplina: dia.disciplina } : {}),
+      };
       await AsyncStorage.setItem(CLAVE, JSON.stringify(almacenado));
       return {
         dia: aDia(dia.fecha, almacenado[dia.fecha]),

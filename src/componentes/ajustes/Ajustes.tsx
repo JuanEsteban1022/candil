@@ -5,15 +5,18 @@
 import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Switch, View } from 'react-native';
 
+import { cambiarDisciplinaHabitual } from '../../dominio/cambiar-disciplina';
 import { cambiarHoraDelRecordatorio } from '../../dominio/cambiar-hora';
 import type { Consentimiento } from '../../dominio/compartir-uso';
-import type { Habito, RepositorioHabito } from '../../dominio/configurar-habito';
+import type { Disciplina, Habito, RepositorioHabito } from '../../dominio/configurar-habito';
 import type { DiaCumplido, RepositorioDiasCumplidos } from '../../dominio/dias-cumplidos';
 import type { ProgramadorDeAvisos } from '../../dominio/recordatorios';
 import { horaDeFecha } from '../../infraestructura/fecha';
 import { colores, espaciado } from '../../tema';
+import { DETALLE_DE_DISCIPLINA, DISCIPLINAS } from '../onboarding/opciones';
 import { SelectorHora } from '../onboarding/SelectorHora';
 import { Boton } from '../ui/Boton';
+import { Opcion } from '../ui/Opcion';
 import { BotonDeIcono } from '../ui/BotonDeIcono';
 import { Tarjeta } from '../ui/Tarjeta';
 import { Texto } from '../ui/Texto';
@@ -52,15 +55,17 @@ export function Ajustes({
   const [guardado, setGuardado] = useState(habito);
   const [hora, setHora] = useState(habito.hora);
   const [error, setError] = useState<string | null>(null);
-  const guardandoRef = useRef(false);
+  // Un solo guardado a la vez (hora o disciplina): dos seguidos se pisarían, porque cada uno
+  // escribe el hábito completo (HU-007 R5).
+  const ocupadoRef = useRef(false);
   const [guardando, setGuardando] = useState(false);
   const [idCopiado, setIdCopiado] = useState<string | null>(null);
 
   async function guardar() {
-    if (guardandoRef.current) {
+    if (ocupadoRef.current) {
       return; // un doble toque no vuelve a guardar
     }
-    guardandoRef.current = true;
+    ocupadoRef.current = true;
     setGuardando(true);
     setError(null);
     // Sin los días no se reprograma nada: podría avisarse de un día ya cumplido (R7).
@@ -69,8 +74,27 @@ export function Ajustes({
       { habito: guardado, hora, dias, ahora: { fecha: hoy(), hora: horaActual() } },
       { repositorio: repositorioHabito, programador },
     );
-    guardandoRef.current = false;
+    ocupadoRef.current = false;
     setGuardando(false);
+    if (!resultado.ok) {
+      setError(resultado.mensaje);
+      return;
+    }
+    setGuardado(resultado.habito);
+  }
+
+  // HU-007 R2 a R5: la disciplina habitual se guarda al instante al tocar una opción.
+  async function elegirDisciplina(disciplina: Disciplina) {
+    if (ocupadoRef.current) {
+      return;
+    }
+    ocupadoRef.current = true;
+    setError(null);
+    const resultado = await cambiarDisciplinaHabitual(
+      { habito: guardado, disciplina },
+      { repositorio: repositorioHabito },
+    );
+    ocupadoRef.current = false;
     if (!resultado.ok) {
       setError(resultado.mensaje);
       return;
@@ -108,6 +132,18 @@ export function Ajustes({
               setError(null);
             }}
           />
+        </Tarjeta>
+        <Tarjeta relleno="lg" style={estilos.tarjeta}>
+          <Texto variante="tituloMedio">Disciplina habitual</Texto>
+          {DISCIPLINAS.map((d) => (
+            <Opcion
+              key={d}
+              titulo={d}
+              icono={DETALLE_DE_DISCIPLINA[d].icono}
+              elegida={guardado.disciplina === d}
+              alPresionar={() => void elegirDisciplina(d)}
+            />
+          ))}
         </Tarjeta>
         {usoAnonimo && (
           <Tarjeta relleno="lg" style={estilos.tarjeta}>

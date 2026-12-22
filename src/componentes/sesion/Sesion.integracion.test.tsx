@@ -109,7 +109,7 @@ describe('HU-002 (b) · Sesión con almacenamiento y contenido reales', () => {
 
     // Lo guardado en el almacenamiento real conserva el día con su emoción.
     expect(await new RepositorioDiasCumplidosAsyncStorage().obtenerTodos()).toEqual([
-      { fecha: '2027-01-06', nivel: '1 minuto', emocion: 'Agradecido' },
+      { fecha: '2027-01-06', nivel: '1 minuto', disciplina: 'Lectura de un Salmo', emocion: 'Agradecido' },
     ]);
 
     // Nueva sesión el mismo día: "Ya cumpliste hoy", sin volver a preguntar ni mostrar la emoción.

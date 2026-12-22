@@ -46,19 +46,18 @@ describe('semillaDeHabito', () => {
     expect(semillaDeHabito(habito)).toBe(semillaDeHabito({ ...habito }));
   });
 
-  test.each([
-    ['disciplina', { disciplina: 'Lectura de un Salmo' as const }],
-    ['fecha de onboarding', { fechaOnboarding: '2027-01-05' }],
-  ])('cambia si cambia la %s', (_nombre, cambio) => {
-    expect(semillaDeHabito({ ...habito, ...cambio })).not.toBe(
+  test('cambia si cambia la fecha de onboarding', () => {
+    expect(semillaDeHabito({ ...habito, fechaOnboarding: '2027-01-05' })).not.toBe(
       semillaDeHabito(habito),
     );
   });
 
-  // HU-006 R11: editar la hora (o, más adelante, el ancla) no reordena el contenido.
+  // HU-006 R11 y HU-007 R12: editar la hora, el ancla o la disciplina habitual no reordena el
+  // contenido: la semilla sale solo de la fecha de onboarding.
   test.each([
     ['hora', { hora: '07:30' }],
     ['ancla', { ancla: 'Antes de dormir' }],
+    ['disciplina', { disciplina: 'Lectura de un Salmo' as const }],
   ])('no cambia si cambia la %s', (_nombre, cambio) => {
     expect(semillaDeHabito({ ...habito, ...cambio })).toBe(semillaDeHabito(habito));
   });
