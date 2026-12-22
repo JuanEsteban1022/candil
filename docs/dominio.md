@@ -29,7 +29,7 @@ Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
 | Estado del permiso *(nuevo)* | Situación del permiso de notificaciones: concedido (se programan los avisos), sin preguntar o tras "Ahora no" (el inicio ofrece activarlo) o denegado (el inicio lleva a los ajustes). Un rechazo que aún permite preguntar cuenta como denegado | "denegado" |
 | Mensaje de gracia | Texto de retorno tras días sin cumplir, sin culpa ni contadores | "Cada día cuenta. Empieza hoy con 15 segundos." |
 | Onboarding | Configuración inicial: disciplina, ancla y hora | Daniela, 2027-01-04 |
-| Registro anónimo de uso (RT-01) | Registro de uso y retención con un ID anónimo, sin datos sensibles y solo con el consentimiento de la persona. Se envía como una *foto de uso* (propuesta, ADR-0003) | Foto de uso |
+| Registro anónimo de uso (RT-01) | Registro de uso y retención con un ID anónimo, sin datos sensibles y solo con el consentimiento de la persona. Se envía como una *foto de uso* (ADR-0003) | Foto de uso |
 | ID anónimo | Identificador (UUID aleatorio) generado una vez en el dispositivo, que no se deriva de ningún dato de la persona. Cambia si reinstala la app | 3f2b8a40-5c1d-4e7a-9b6c-1d2e3f4a5b6c |
 | Foto de uso *(nuevo)* | Lo único que se envía en RT-01: ID anónimo, fecha de onboarding, días cumplidos con su nivel y versión de la app. Nunca la disciplina, el ancla, la hora ni la emoción. Se reenvía completa al abrir la app y al cumplir un día | Onboarding 2027-01-04, días 2027-01-05 y 2027-01-06 |
 | Constancia de 9 semanas *(nuevo)* | Métrica principal: al menos 4 días cumplidos en cada una de las 9 semanas que empiezan el día siguiente al onboarding. Solo se evalúa cuando la semana 9 ya terminó | Semana 1: del 2027-01-05 al 2027-01-11 |

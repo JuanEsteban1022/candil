@@ -7,7 +7,7 @@
 | Prioridad | Must (requisito transversal del PRD) |
 | Depende de | HU-001, HU-002 |
 
-> **Estado de las decisiones:** el destino, el consentimiento y las definiciones de las métricas son **propuestas** (ver ADR-0003) hasta que la persona dueña del producto las confirme, junto con el país de los primeros usuarios (define qué ley de datos aplica y la redacción final del consentimiento).
+> **Estado de las decisiones:** destino, foto de uso, opt-in, métricas y jurisdicción están **aprobados** (ADR-0003, aceptado el 2026-12-22). Los primeros usuarios estarán en **Colombia** (referencia: Ley 1581 de 2012). Quedan por cerrar con asesoría jurídica el responsable del tratamiento, la política de privacidad y la transferencia internacional.
 
 ## Notas
 - **Qué se envía:** una "foto de uso" por ID anónimo: `id`, fecha de onboarding, la lista de días cumplidos (fecha y nivel) y la versión de la app. Nada más.
@@ -16,7 +16,7 @@
 - **Consentimiento opt-in:** tras el onboarding se pregunta una vez, con "Sí, ayudar" y "No, gracias". Sin respuesta no se envía nada. La app funciona igual en los dos casos. Se puede cambiar de opinión en Ajustes.
 - **Foto, no eventos:** la foto completa se reenvía al abrir la app y al cumplir un día; así un envío perdido se recupera en el siguiente y no hace falta una cola de eventos pendientes.
 - **Sin ruido:** un fallo al enviar (sin conexión, servidor caído) no se muestra ni bloquea nada.
-- **Métricas (definiciones propuestas):**
+- **Métricas (definiciones aprobadas):**
   - *Constancia:* semana k (de 1 a 9) = los 7 días que empiezan el día siguiente al onboarding (semana 1: días 1 a 7 después del onboarding). El día del onboarding no cuenta en ninguna semana. Cumple quien tiene al menos 4 días cumplidos en cada una de las 9 semanas; solo se evalúa cuando las 9 semanas ya terminaron.
   - *Recuperación:* un **fallo** empieza en el primer día sin cumplir desde el día siguiente al onboarding, o el primero sin cumplir después de un día cumplido (una racha de días sin cumplir es un solo fallo). **Retoma** quien cumple un día en los 2 días siguientes al inicio del fallo. Solo se cuentan los fallos cuya ventana de 2 días ya cerró. No se puede saber si alguien abandona "por culpa": solo si vuelve.
 - Sin cuenta, sin login y sin datos personales.
@@ -29,6 +29,12 @@ Escenario: Se pregunta una sola vez tras el onboarding
   Cuando llega al inicio por primera vez
   Entonces ve la pregunta "Ayúdanos a mejorar Candil" con los botones "Sí, ayudar" y "No, gracias"
   Y no se ha enviado nada todavía
+
+Escenario: El consentimiento explica qué se envía, para qué y cómo cambiarlo
+  Dado que Daniela ve la pregunta "Ayúdanos a mejorar Candil"
+  Entonces el texto dice que se envía de forma anónima cuántos días cumple y en qué nivel, para saber si la app ayuda a mantener el hábito
+  Y dice que no se envía su nombre, lo que elige practicar, su rutina, su hora ni cómo se siente
+  Y dice que puede cambiarlo cuando quiera en Ajustes
 
 Escenario: Daniela acepta y se envía su foto de uso
   Dado que Daniela terminó su onboarding el 2027-01-04 y aún no cumple ningún día
@@ -110,4 +116,4 @@ Escenario: Una racha de días sin cumplir es un solo fallo
 ```
 
 ## Revisión INVEST
-- [x] Independiente (solo necesita HU-001 y HU-002) · [x] Negociable (el destino y los textos son propuestas) · [x] Valiosa (sin ella no se validan las dos métricas del PRD) · [ ] Estimable (depende de confirmar el destino y la jurisdicción) · [ ] Pequeña (se construye en dos partes: fundamentos y métricas, luego consentimiento y envío) · [x] Verificable (datos concretos en cada escenario)
+- [x] Independiente (solo necesita HU-001 y HU-002) · [x] Negociable · [x] Valiosa (sin ella no se validan las dos métricas del PRD) · [x] Estimable · [ ] Pequeña (se construye en dos partes: fundamentos y métricas, luego consentimiento y envío) · [x] Verificable (datos concretos en cada escenario)

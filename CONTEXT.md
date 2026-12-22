@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `feat/rt-01-fundamentos` abierto, pendiente de revisión y fusión) |
-| Última tarea cerrada | `feat/rt-01-fundamentos` (RT-01 parte a: historia, spec, ADR-0003 propuesto, foto de uso y métricas como código probado) |
+| Tarea en curso | (ninguna; PR de `docs/rt-01-decisiones` abierto, pendiente de revisión y fusión) |
+| Última tarea cerrada | `docs/rt-01-decisiones` (RT-01: decisiones aceptadas, jurisdicción de Colombia y texto del consentimiento) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Confirmar o ajustar ADR-0003 (destino, foto de uso, opt-in, definiciones de las métricas y país de los primeros usuarios). Luego RT-01 parte b: consentimiento, ID, ajuste y envío. En paralelo: textos del contenido de 66 días, Android y los pendientes de HU-004 |
+| Siguiente paso | RT-01 parte b (consentimiento, ID, ajuste y cliente de envío, con el envío apagado hasta configurar la dirección del servicio) y, con asesoría jurídica, el responsable del tratamiento y la política de privacidad. Tú: borradores de los días 1 a 5 del contenido (propuesta en `docs/contenido/`), Android y los pendientes de HU-004 |
 
 ---
 
@@ -35,7 +35,7 @@ React Native con Expo y TypeScript (Android e iOS), notificaciones y datos local
 Lo que apareció pero no es de la tarea actual.
 
 - **Spike de recordatorios (HU-004): terminado en iPhone** (iOS 18.2, Expo Go 58.0.0). Los avisos locales llegan con la app abierta, bloqueada y cerrada (C y D), iOS conserva 64 pendientes como máximo (E) y cancelar por identificador quita exactamente uno (F). ADR-0002 aceptado. **Sin verificar:** Android (entrega, retraso, permiso, reinicios y cierres forzados), la prueba de una noche completa (I) y la compilación propia fuera de Expo Go. Guía y resultados en `docs/spikes/notificaciones-locales.md`.
-- **RT-01 (registro anónimo de uso):** la parte (a) está hecha (foto de uso, ID y métricas como código probado) y el destino está **propuesto** en `docs/adr/0003-registro-anonimo-de-uso.md` (función serverless con una tabla, foto por ID, opt-in). Falta confirmar la propuesta y el **país de los primeros usuarios** (ley de datos y redacción del consentimiento), y construir la parte (b): consentimiento, ID, ajuste en Ajustes y cliente de envío. Montar el servicio y la tabla queda fuera del código de la app.
+- **RT-01 (registro anónimo de uso):** decisiones **aceptadas** (ADR-0003): una foto de uso por ID enviada a una función serverless con una tabla, opt-in tras el onboarding y sin enviar la disciplina ni la emoción. La parte (a) está hecha (foto de uso, ID y métricas como código probado). Falta la parte (b): pantalla de consentimiento, almacenamiento del ID y del consentimiento, ajuste en Ajustes y cliente de envío. Montar el servicio y la tabla queda fuera del código de la app.
 - **Verificado en un iPhone con Expo Go (2026-12-22):** HU-001, HU-002, HU-003 y HU-005 (onboarding, selector de hora, aviso y permiso, sesión, cambio de nivel, "Ya cumpliste hoy", micro-cierre, anillo y mensaje de gracia); el **rediseño** de inicio, onboarding y sesión (incluido el anillo con 0 días, sin punto sobre la pista, y la lectura de 5 minutos con scroll y botones fijos); **HU-006** (selector, guardado, hora nueva en el inicio y aviso que llega puntual a la hora nueva con la app cerrada y el teléfono bloqueado); de **HU-004**, la tarjeta de oferta del recordatorio y la cancelación del aviso al tocar "Terminé" (con el día cumplido no llega el aviso, como debe); "Día cumplido" y el mensaje de gracia. Hay capturas en `report/`, que no está en git. El botón azul del engranaje que aparece en ellas es el menú de desarrollo de Expo Go, no de Candil.
 - **Formato 12 h / 24 h en Android:** el botón que abre el diálogo de hora muestra la hora según la configuración regional, que puede no coincidir con el ajuste de 12/24 h del sistema. **Sin verificar: no hay un Android disponible.** Verificarlo en un dispositivo y, si falla, leer ese ajuste del sistema.
 - **Anillo de constancia:** el dibujo, la orientación (nace arriba y avanza en sentido horario) y el caso de 0 días se vieron bien en un iPhone.
@@ -53,9 +53,7 @@ Lo que apareció pero no es de la tarea actual.
 - **Permiso de notificaciones en Android 13 o superior (sin verificar):** `solicitarPermisoNotificaciones` ahora crea el canal `recordatorios` (importancia por defecto) antes de pedir el permiso, con pruebas en rojo primero. Falta comprobar en un Android real que el aviso del sistema aparezca. La importancia de un canal ya creado no se puede subir desde la app; HU-004 programa sus avisos en ese mismo canal.
 - **Contenido real de 66 días (396 piezas):** la estructura, la validación y la activación automática ya están hechas (plantilla vacía, `npm run contenido:validar`, guía en `docs/contenido/guia-de-autoria.md`). Falta **escribirlo y revisarlo**: al estar todo completo, válido y revisado, la app lo usa sola en modo secuencial. Con el contenido real en orden, el escenario de no repetir texto de la muestra ya no aplica. Faltan decidir los rangos de extensión finales cuando haya autor.
 - Si no se puede leer el historial al abrir la sesión, hoy se muestra como un día nuevo (podría ofrecer de nuevo el nivel a quien ya cumplió). Decidir si debe mostrar un error.
-- Definir con precisión la métrica de recuperación (48 h): propuesta de fallo = día sin cumplir y retoma = día cumplido en los 2 días siguientes.
-- Definir el método de registro de las métricas y los eventos de RT-01 (sin datos sensibles ni creencias).
-- Definir la jurisdicción y el consentimiento para el registro anónimo de uso, y si el evento de la disciplina elegida debe enviarse.
+- **Puntos jurídicos de RT-01 (Colombia, Ley 1581 de 2012), con asesoría jurídica antes de abrir la beta:** responsable del tratamiento y su canal de contacto, política de tratamiento y aviso de privacidad, registro de la base de datos y transferencia internacional si el servidor queda fuera de Colombia. Propuesta para la parte (b): mostrar el ID anónimo en Ajustes, con botón para copiarlo, y un canal para pedir su borrado.
 - Definir autor, revisión pastoral y plazo del contenido de los 66 días (396 piezas). Es la decisión de producto que más pesa para la beta; la estructura ya está lista.
 - Decidir si se parten HU-001 y HU-002 (INVEST: no son pequeñas) y si se estima HU-002 cuando el contenido esté definido.
 - Validar los supuestos de la ficha (una sola disciplina, ciclo de 66 días sin rachas punitivas, valor del nivel de 15 segundos).
@@ -63,6 +61,14 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### docs/rt-01-decisiones · RT-01: decisiones aceptadas y marco de Colombia · 2026-12-22
+- Entregable: ADR-0003 en estado Aceptado con una sección de marco legal de Colombia; historia RT-01 (16 escenarios, con el del texto del consentimiento) y spec al día; PRD con las decisiones de métrica secundaria, método de registro y datos sensibles; glosario y arquitectura sin "propuesto".
+- Decisiones: destino (función serverless con una tabla, sin SDK de terceros), foto de uso en lugar de eventos, definiciones de constancia y recuperación, opt-in con la pantalla "Ayúdanos a mejorar Candil", sin enviar la disciplina ni la emoción, y Colombia como jurisdicción (referencia: Ley 1581 de 2012).
+- Aprendí:
+  - Un ID aleatorio con fechas se trata por prudencia como dato personal: opt-in, finalidad explícita y forma de retirar el permiso. Las convicciones religiosas son datos sensibles, así que no enviar la disciplina ni la emoción simplifica el cumplimiento.
+  - Con un ID que no se vincula a nadie, suprimir los datos de una persona exige que ella conozca su ID: de ahí la propuesta de mostrarlo en Ajustes.
+- Pendiente: puntos jurídicos con asesoría (ver Pendientes); aprobar el cuerpo del texto del consentimiento; construir la parte (b).
 
 ### feat/rt-01-fundamentos · RT-01 parte a: foto de uso y métricas · 2026-12-22
 - Entregable: historia RT-01 (15 escenarios), spec `specs/RT-01/spec.md`, ADR-0003 (propuesto), `construirFotoDeUso`, `uuidV4DesdeBytes` y `esIdAnonimo` (`uso-anonimo.ts`) y las métricas de constancia y recuperación como funciones puras (`metricas-de-uso.ts`, para el análisis de la beta; la app no las importa).

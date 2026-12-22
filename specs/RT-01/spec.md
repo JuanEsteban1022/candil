@@ -1,7 +1,7 @@
 # Spec · RT-01 Registro anónimo de uso
 
 > Spec viva: cambia **en el mismo PR** que el código. Va en `specs/RT-01/spec.md`.
-> Decisión de arquitectura: `docs/adr/0003-registro-anonimo-de-uso.md` (propuesta pendiente de confirmar). Historia: `docs/historias/RT-01-registro-anonimo-de-uso.md`.
+> Decisión de arquitectura: `docs/adr/0003-registro-anonimo-de-uso.md` (aceptada). Jurisdicción: Colombia (Ley 1581 de 2012). Historia: `docs/historias/RT-01-registro-anonimo-de-uso.md`.
 
 ## 1. Contexto
 Candil envía, solo si la persona acepta, una **foto de uso** anónima (ID, fecha de onboarding y días cumplidos con su nivel) para calcular las métricas de constancia y recuperación del PRD. Se construye en dos partes: **(a) fundamentos** (esta parte: la foto, su privacidad y las definiciones de las métricas como código probado) y **(b) consentimiento y envío** (pantalla de consentimiento, ID, ajuste, cliente de envío y su configuración).
@@ -14,6 +14,12 @@ Escenario: Se pregunta una sola vez tras el onboarding
   Cuando llega al inicio por primera vez
   Entonces ve la pregunta "Ayúdanos a mejorar Candil" con los botones "Sí, ayudar" y "No, gracias"
   Y no se ha enviado nada todavía
+
+Escenario: El consentimiento explica qué se envía, para qué y cómo cambiarlo
+  Dado que Daniela ve la pregunta "Ayúdanos a mejorar Candil"
+  Entonces el texto dice que se envía de forma anónima cuántos días cumple y en qué nivel, para saber si la app ayuda a mantener el hábito
+  Y dice que no se envía su nombre, lo que elige practicar, su rutina, su hora ni cómo se siente
+  Y dice que puede cambiarlo cuando quiera en Ajustes
 
 Escenario: Daniela acepta y se envía su foto de uso
   Dado que Daniela terminó su onboarding el 2027-01-04 y aún no cumple ningún día
@@ -107,6 +113,7 @@ Escenario: Una racha de días sin cumplir es un solo fallo
 
 ### Parte (b) · Consentimiento y envío
 - **R8.** Tras el onboarding se pregunta una sola vez ("Ayúdanos a mejorar Candil", con "Sí, ayudar" y "No, gracias"). Sin respuesta o con rechazo no se envía nada y no se vuelve a preguntar.
+- **R8b.** El texto del consentimiento dice, en lenguaje claro: qué se envía (de forma anónima, cuántos días cumple y en qué nivel), para qué (saber si la app ayuda a mantener el hábito), qué no se envía (su nombre, lo que elige practicar, su rutina, su hora ni cómo se siente) y que puede cambiarlo cuando quiera en Ajustes. **Texto propuesto** (a aprobar, y a completar con el responsable del tratamiento y el enlace a la política de privacidad al cerrar el punto jurídico): "Ayúdanos a mejorar Candil. Si aceptas, Candil enviará de forma anónima cuántos días cumples y en qué nivel, para saber si la app ayuda a mantener el hábito. No enviamos tu nombre, lo que eliges practicar, tu rutina, tu hora ni cómo te sientes. Puedes cambiarlo cuando quieras en Ajustes."
 - **R9.** Con consentimiento, la foto se envía al abrir la app y al cumplir un día. Es idempotente: reenviarla no duplica nada.
 - **R10.** Un fallo al enviar (sin conexión, error del servidor, tiempo agotado) no se muestra ni bloquea la app. El siguiente envío lleva la foto completa.
 - **R11.** El consentimiento se puede cambiar en Ajustes ("Compartir uso anónimo"). Al apagarlo se deja de enviar.
@@ -141,5 +148,6 @@ Escenario: Una racha de días sin cumplir es un solo fallo
 - Qué ocurre con los fallos después de completar el ciclo de 66 días cumplidos (Should #9 del PRD).
 
 ## 6. Preguntas abiertas
-- Confirmar el destino (ADR-0003), las definiciones de las métricas y el opt-in.
-- País de los primeros usuarios: ley de datos aplicable y redacción final del consentimiento.
+- Con asesoría jurídica (Ley 1581 de 2012): responsable del tratamiento y canal de contacto, política de tratamiento, registro de la base de datos y transferencia internacional si el servidor queda fuera de Colombia.
+- Revocar y suprimir: propuesta de mostrar el ID anónimo en Ajustes (con botón para copiarlo) y ofrecer un canal para pedir su borrado. A decidir al construir la parte (b).
+- Aprobar el cuerpo del texto del consentimiento (R8b).
