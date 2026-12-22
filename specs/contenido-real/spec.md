@@ -20,7 +20,7 @@ Hoy la sesión usa un banco de muestra (14 temas por disciplina, en orden aleato
 - **R7. Sin repetidos:** dentro de una disciplina y un nivel no hay dos textos idénticos.
 - **R8. Sin culpa:** ningún texto usa lenguaje de culpa: "atrasad…", "racha", "perdiste", "fallaste", "culpa" y "castig…" (salvo en la expresión "sin culpa" o "sin castig…"), "no cumpliste" ni "te falta…".
 - **R9. Sin marcadores pendientes:** ningún texto contiene "TODO", "XXX", "PENDIENTE", "lorem ipsum" ni marcas vacías como "[...]" o "[…]".
-- **R10. Citas de los Salmos:** cada día de "Lectura de un Salmo" tiene `referencia` con el formato "Salmo N", "Salmo N:V" o "Salmo N:V-V" (N de 1 a 150, versículos desde 1 y el final mayor que el inicio). No se repite la misma referencia entre días.
+- **R10. Citas de los Salmos:** cada día de "Lectura de un Salmo" tiene `referencia` (si falta o está vacía es `REFERENCIA_FALTANTE`, una cita por completar) con el formato "Salmo N", "Salmo N:V" o "Salmo N:V-V" (N de 1 a 150, versículos desde 1 y el final mayor que el inicio; si está escrita pero no cumple el formato es `REFERENCIA_INVALIDA`). No se repite la misma referencia entre días.
 - **R11. Revisión:** todos los días están en estado `revisado`. Ese estado significa que la revisión pastoral comprobó los textos y, en los Salmos, la cita literal contra la edición indicada.
 
 ### Avisos (no bloquean)
@@ -28,7 +28,7 @@ Hoy la sesión usa un banco de muestra (14 temas por disciplina, en orden aleato
 - **R13. Mismo Salmo en varios días:** si dos días citan el mismo Salmo con versículos distintos, es un aviso (no un error).
 
 ### Informe y avance
-- **R14.** El validador devuelve los problemas (con disciplina, día y nivel cuando aplica) y el **avance** por disciplina: textos escritos de 66 por nivel y días revisados de 66. `npm run contenido:validar` imprime ese informe en español: el avance, los errores que no son simplemente "falta escribir o revisar" (con su día) y el conteo de lo pendiente. Con `--estricto` termina con error si hay errores.
+- **R14.** El validador devuelve los problemas (con disciplina, día y nivel cuando aplica) y el **avance** por disciplina: textos escritos de 66 por nivel y días revisados de 66. `npm run contenido:validar` imprime ese informe en español: el avance, los errores que no son simplemente "falta escribir, citar o revisar" (con su día) y el conteo de lo pendiente. Con `--estricto` termina con error si hay errores.
 
 ### Activación automática
 - **R15.** `crearContenidoActivo(habito)` usa el contenido real en **modo secuencial** solo si el validador no reporta errores. En cualquier otro caso usa el contenido de muestra en modo aleatorio, como hasta ahora. Nunca se mezclan: o se usa todo el real o todo el de muestra.
@@ -47,7 +47,7 @@ Hoy la sesión usa un banco de muestra (14 temas por disciplina, en orden aleato
 | avance | por disciplina | escritos por nivel y revisados, sobre 66 |
 
 `ProblemaDeContenido`: `{ codigo, mensaje, disciplina?, dia?, nivel? }`.
-Códigos de error: `ESTRUCTURA_INVALIDA`, `DISCIPLINA_FALTANTE`, `DISCIPLINA_REPETIDA`, `DIA_FALTANTE`, `DIA_REPETIDO`, `TEXTO_VACIO`, `NIVEL_NO_CRECE`, `TEXTO_REPETIDO`, `LENGUAJE_DE_CULPA`, `MARCADOR_PENDIENTE`, `REFERENCIA_INVALIDA`, `REFERENCIA_REPETIDA`, `NO_REVISADO`. Códigos de aviso: `LONGITUD_FUERA_DE_RANGO`, `SALMO_REPETIDO`.
+Códigos de error: `ESTRUCTURA_INVALIDA`, `DISCIPLINA_FALTANTE`, `DISCIPLINA_REPETIDA`, `DIA_FALTANTE`, `DIA_REPETIDO`, `TEXTO_VACIO`, `NIVEL_NO_CRECE`, `TEXTO_REPETIDO`, `LENGUAJE_DE_CULPA`, `MARCADOR_PENDIENTE`, `REFERENCIA_FALTANTE`, `REFERENCIA_INVALIDA`, `REFERENCIA_REPETIDA`, `NO_REVISADO`. Códigos de aviso: `LONGITUD_FUERA_DE_RANGO`, `SALMO_REPETIDO`.
 
 `bancoDeContenidoReal(entrada)`: devuelve un `BancoDeContenido` si no hay errores y `null` si los hay.
 
