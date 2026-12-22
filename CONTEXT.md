@@ -9,9 +9,9 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
 | Tarea en curso | — |
-| Última tarea cerrada | `feat/ui-hu-001-onboarding` (HU-001 completa: dominio, infraestructura e interfaz) |
-| Fecha | 2026-12-21 |
-| Siguiente paso | Fusionar el PR; probar HU-001 en un dispositivo real con Expo Go; hacer el spike de recordatorios (HU-004); elegir las siguientes historias en paralelo (`docs/guias/05-construccion-calidad.md`) |
+| Última tarea cerrada | `feat/hu-002a-dias-cumplidos` (HU-002 parte a: dominio y persistencia de días cumplidos) |
+| Fecha | 2026-12-22 |
+| Siguiente paso | Fusionar el PR de HU-002a y planificar HU-002 (b): pantalla de sesión y contenido de muestra. El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
 
 ---
 
@@ -43,6 +43,7 @@ Lo que apareció pero no es de la tarea actual.
 - Vigilar que `"types": ["jest"]` en `tsconfig.json` no excluya otros tipos globales al añadir módulos de Expo.
 - Revisar los 35 avisos de `npm audit` (16 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). No usar `npm audit fix --force`.
 - Definir `ios.bundleIdentifier` y `android.package` en `app.json` antes de la primera compilación para la beta.
+- **HU-002 (b):** la pantalla de sesión debe calcular `hoy` **al tocar "Terminé"**, no al abrir la sesión (R3 de la spec), y el día del ciclo que lee el contenido es días cumplidos + 1. Falta la interfaz `contenidoDelDia(disciplina, nivel, diaDelCiclo)` con textos de muestra, y decidir qué muestra la pantalla si el día ya estaba cumplido.
 - Definir qué ve el usuario en HU-004 si eligió "Ahora no" en el aviso previo al permiso y si se le vuelve a ofrecer el recordatorio.
 - Definir con precisión la métrica de recuperación (48 h): propuesta de fallo = día sin cumplir y retoma = día cumplido en los 2 días siguientes.
 - Definir el método de registro de las métricas y los eventos de RT-01 (sin datos sensibles ni creencias).
@@ -55,6 +56,21 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/hu-002a-dias-cumplidos · Dominio y persistencia de días cumplidos (HU-002, parte a) · 2026-12-22
+- Entregable: `registrarDiaCumplido` en `src/dominio/dias-cumplidos.ts` y `RepositorioDiasCumplidosAsyncStorage` en `src/infraestructura/`, con `specs/HU-002/spec.md` y dos escenarios nuevos en la historia. 67 tests en verde; `typecheck`, `lint` y `build` en 0.
+- Decisiones:
+  - Un día solo cuenta una vez y se conserva el nivel del primer registro.
+  - El repositorio expone `guardarSiNoExiste`, atómico, que devuelve el día, si lo creó y el total; se serializa con una cola compartida para que un doble toque no duplique el día ni pierda otros.
+  - Mensaje de error al guardar: "No pudimos guardar tu día. Inténtalo de nuevo". Sin tope de días en esta parte; el fin del ciclo es el Should #9.
+  - El día del ciclo que lee el contenido es días cumplidos + 1, no el calendario.
+  - La fecha la calcula quien llama al tocar "Terminé", así la sesión que cruza la medianoche cuenta en la fecha correcta sin lógica extra.
+  - Datos corruptos: se tratan como vacíos y se ignoran las entradas inválidas; un dato corrupto se pierde al siguiente guardado (aceptado en el MVP).
+- Aprendí:
+  - La prueba de fuego valida las pruebas de concurrencia: quitar la cola hizo fallar exactamente los dos tests de concurrencia.
+  - Un guardado atómico necesita una operación del repositorio ("guardar si no existe"), no una lectura seguida de una escritura desde el dominio.
+  - Devolver el total desde el propio guardado evita una segunda lectura y una inconsistencia si esa lectura falla.
+- Pendiente: HU-002 (b) con la pantalla de sesión, calcular `hoy` al tocar "Terminé" y el contenido de muestra (ver Pendientes).
 
 ### feat/ui-hu-001-onboarding · Interfaz e infraestructura de HU-001 · 2026-12-21
 - Entregable: HU-001 completa. Dominio con validación de hora y fallo al guardar; infraestructura con AsyncStorage, permiso de notificaciones y ayudantes de fecha; interfaz con Expo Router (onboarding de 3 pasos, aviso previo al permiso y pantalla inicial). 47 tests en verde; `typecheck`, `lint`, bundles de Android e iOS y `expo-doctor` (20 de 20) sin errores.

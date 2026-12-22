@@ -10,7 +10,10 @@
 ## Notas
 - Tres niveles por disciplina: 15 s, 1 min y 5 min. Solo texto, sin audio.
 - Cualquiera de los 3 niveles cuenta como día cumplido, incluido el de 15 segundos.
-- El nivel se elige cada día. Un día solo cuenta una vez, aunque se abra la sesión más de una vez.
+- El nivel se elige cada día. Un día solo cuenta una vez, aunque se abra la sesión más de una vez. Si el día ya está cumplido, **se conserva el nivel del primer registro** y los siguientes no cambian nada.
+- El día del ciclo que lee el contenido es **días cumplidos + 1**, no el calendario: quien falta una semana retoma donde se quedó, sin saltarse contenido.
+- Un doble toque en "Terminé" no duplica el día. Si el almacenamiento falla al guardar, el día no cuenta y se muestra un error.
+- La historia se construye en dos partes: **(a)** dominio y persistencia de días cumplidos y **(b)** pantalla de sesión con los 3 niveles y el contenido.
 - Hay contenido distinto para cada día del ciclo de 66 días. Es una dependencia previa a la construcción (ver PRD, sección 5).
 - El "día" cambia a las 00:00 hora local. Un día cumplido pertenece a la fecha en que se toca "Terminé".
 - La sesión se completa al tocar el botón "Terminé" al final del texto. No hay tiempo mínimo.
@@ -34,6 +37,7 @@ Escenario: Un día no se cuenta dos veces
   Cuando abre la sesión de nuevo el mismo día, elige el nivel de 5 minutos y toca "Terminé"
   Entonces Candil sigue mostrando 1 día cumplido para el 2027-01-06
   Y no suma un día extra al ciclo
+  Y el nivel registrado del día sigue siendo el de 15 segundos
 
 Escenario: Salir antes de terminar no cuenta el día
   Dado que Daniela inició la sesión de 1 minuto el 2027-01-07
@@ -46,6 +50,19 @@ Escenario: La sesión que cruza la medianoche cuenta en la fecha de "Terminé"
   Cuando toca "Terminé" a las 00:03 del 2027-01-11
   Entonces Candil registra el día 2027-01-11 como cumplido
   Y el día 2027-01-10 no queda como cumplido
+
+Escenario: Tocar "Terminé" dos veces seguidas no duplica el día
+  Dado que Daniela eligió el nivel de 1 minuto el 2027-01-08
+  Cuando toca "Terminé" dos veces seguidas en menos de un segundo
+  Entonces Candil registra un solo día cumplido para el 2027-01-08
+  Y el nivel registrado es el de 1 minuto
+
+Escenario: El dispositivo no puede guardar el día
+  Dado que Daniela eligió el nivel de 15 segundos el 2027-01-08
+  Y el almacenamiento del dispositivo falla al guardar
+  Cuando toca "Terminé"
+  Entonces el día 2027-01-08 no queda como cumplido
+  Y Candil muestra el mensaje "No pudimos guardar tu día. Inténtalo de nuevo"
 ```
 
 ## Revisión INVEST
