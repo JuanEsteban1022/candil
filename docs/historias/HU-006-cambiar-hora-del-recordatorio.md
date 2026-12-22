@@ -15,7 +15,7 @@
 - **Permiso:** la hora se guarda aunque no haya permiso de notificaciones. Sin permiso no se programa nada y el inicio muestra la tarjeta de HU-004; al concederlo, los avisos salen con la hora nueva.
 - **Errores:** si no se puede guardar, se muestra el mensaje "No pudimos guardar tu configuración. Inténtalo de nuevo" y se conserva la hora anterior, con sus avisos. Un fallo al reprogramar los avisos no se muestra ni bloquea: la hora ya quedó guardada y se reintenta al abrir la app (como en HU-004).
 - Sin tono de culpa: ningún texto habla de cambios "tardíos" ni de días perdidos.
-- **Contenido de muestra (cambio en HU-002 R16):** hoy el orden aleatorio del contenido se calcula con la fecha de onboarding, la disciplina, el ancla **y la hora**; cambiar la hora reordenaría los textos y podría repetir uno ya leído. Con esta historia la semilla usa solo la fecha de onboarding y la disciplina, así que editar la hora (o, más adelante, el ancla) no altera el contenido.
+- **Contenido de muestra (cambio en HU-002 R16):** hoy el orden aleatorio del contenido se calcula con la fecha de onboarding, la disciplina, el ancla **y la hora**; cambiar la hora reordenaría los textos y podría repetir uno ya leído. Con esta historia la semilla usa solo la fecha de onboarding y la disciplina (HU-007 quita después la disciplina: queda solo la fecha de onboarding), así que editar la hora (o, más adelante, el ancla) no altera el contenido.
 - Funciona sin conexión y sin cuenta.
 
 ## Criterios de aceptación

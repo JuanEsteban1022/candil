@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `docs/dias-6-a-10-oracion` abierto) |
-| Última tarea cerrada | `docs/dias-6-a-10-oracion` (borrador de los días 6 a 10 de Oración guiada, sin cargar en el JSON) |
+| Tarea en curso | (ninguna; PR de `docs/hu-007-disciplina-del-dia` abierto, pendiente de aprobación) |
+| Última tarea cerrada | `docs/hu-007-disciplina-del-dia` (historia HU-007: disciplina habitual y disciplina de hoy) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Tú: (1) revisar los días 2 a 5 de Oración guiada y pegar los versículos de los Salmos desde la Reina-Valera 1909; (2) avanzar con la revisión jurídica de RT-01 para montar el servicio en Supabase (guía en `docs/servicio/uso-anonimo.md`); (3) conseguir un dispositivo o emulador Android. Con el servicio desplegado se podrá probar el envío real |
+| Siguiente paso | Aprobar HU-007 (y sus puntos de propuesta) para empezar su spec y su construcción: parte (a) cambiar la habitual en Ajustes y parte (b) la disciplina de hoy en la sesión. Tú: leer los días 1 a 10 de Oración guiada (y aplicar los reemplazos neutros de género), los versículos de los Salmos, la revisión jurídica de RT-01 y un Android |
 
 ---
 
@@ -51,6 +51,7 @@ Lo que apareció pero no es de la tarea actual.
 - **Rediseño en Android:** falta ver los íconos, las tarjetas con textos largos y las fuentes de sistema grandes en un Android real.
 - **Android sin verificar:** HU-001 a HU-005 solo se han visto en un iPhone. Repetir la checklist en un Android real cuando haya uno. La ruta `src/app/sesion.tsx` no tiene test propio; se cubre con las pruebas de integración.
 - **Permiso de notificaciones en Android 13 o superior (sin verificar):** `solicitarPermisoNotificaciones` ahora crea el canal `recordatorios` (importancia por defecto) antes de pedir el permiso, con pruebas en rojo primero. Falta comprobar en un Android real que el aviso del sistema aparezca. La importancia de un canal ya creado no se puede subir desde la app; HU-004 programa sus avisos en ese mismo canal.
+- **HU-007 (disciplina de hoy y habitual), aprobada en lo esencial y sin construir:** cambia reglas de HU-001, HU-002 y HU-006 (la semilla del contenido de muestra pasa a depender solo de la fecha de onboarding). Requiere un campo opcional `disciplina` en el día cumplido (los días anteriores se leen como la habitual), un enlace "Hoy prefiero…" en la sesión y una sección "Disciplina habitual" en Ajustes. Propuestas por aprobar: los textos "Hoy: …" y "Disciplina habitual", y guardar el cambio de la habitual al instante, sin botón.
 - **Contenido real de 66 días (396 piezas):** la estructura, la validación y la activación automática ya están hechas (plantilla vacía, `npm run contenido:validar`, guía en `docs/contenido/guia-de-autoria.md`). Falta **escribirlo y revisarlo**: al estar todo completo, válido y revisado, la app lo usa sola en modo secuencial. Con el contenido real en orden, el escenario de no repetir texto de la muestra ya no aplica. Faltan decidir los rangos de extensión finales cuando haya autor. **Avance (2026-12-22):** los días 1 a 5 de Oración guiada están cargados en `oracion-guiada.json` en `borrador` (5/66 en cada nivel, 0 revisados); los Salmos siguen vacíos hasta pegar los versículos desde la Reina-Valera 1909. El resto (61 días de Oración y 66 de Salmos) y toda la revisión pastoral siguen pendientes. Los días 6 a 10 de Oración guiada están redactados en `docs/contenido/propuesta-dias-6-a-10.md` (validados junto con los días 1 a 5, sin cargar en el JSON todavía).
 - Si no se puede leer el historial al abrir la sesión, hoy se muestra como un día nuevo (podría ofrecer de nuevo el nivel a quien ya cumplió). Decidir si debe mostrar un error.
 - **Puntos jurídicos de RT-01 (Colombia, Ley 1581 de 2012), con asesoría jurídica antes de abrir la beta:** responsable del tratamiento y su canal de contacto, política de tratamiento y aviso de privacidad, registro de la base de datos y transferencia internacional si el servidor queda fuera de Colombia. Propuesta para la parte (b): mostrar el ID anónimo en Ajustes, con botón para copiarlo, y un canal para pedir su borrado.
@@ -61,6 +62,13 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### docs/hu-007-disciplina-del-dia · Historia HU-007: disciplina de hoy y habitual · 2026-12-22
+- Origen: al probar el onboarding, se vio que la disciplina se elige una sola vez y no se puede cambiar, y que un día sin ánimo de orar no tiene salida.
+- Entregable: historia HU-007 (16 escenarios) y las fuentes de verdad al día: ficha, PRD (nueva fila Should y reglas de disciplina), HU-001, HU-002, HU-006 y glosario.
+- Decisiones: disciplina habitual + enlace de un toque en la sesión ("Hoy prefiero leer un Salmo" / "Hoy prefiero orar") + cambio de la habitual en Ajustes; el onboarding pasa de "Solo una a la vez" a "Esta será tu habitual"; la elección de hoy no se guarda aparte pero el día cumplido sí guarda su disciplina; la disciplina nunca se envía en RT-01.
+- Aprendí: cambiar la disciplina obliga a revisar quién más la usa; la semilla del contenido de muestra la incluía y reordenaría los textos.
+- Pendiente: aprobar la historia, escribir su spec y construirla con TDD en dos partes.
 
 ### docs/dias-6-a-10-oracion · Borrador de los días 6 a 10 de Oración guiada · 2026-12-22
 - Entregable: `docs/contenido/propuesta-dias-6-a-10.md` con los 15 textos (5 días × 3 niveles): Claridad para decidir, Paciencia con las personas, Soltar el rencor, Fortaleza en el cansancio y Esperanza para lo que viene. Validados con las reglas reales junto con los días 1 a 5 (10/66 en cada nivel, sin errores, avisos ni textos repetidos). No se cargaron en el JSON para no pisar la edición de los primeros días.

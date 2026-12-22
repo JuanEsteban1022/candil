@@ -90,7 +90,7 @@ Escenario: Falla la reprogramación de los avisos
 - **R8.** Ajustes se abre con un botón en la cabecera del inicio. Muestra "Hora del recordatorio" con la hora guardada, el selector de hora de HU-001 y el botón "Guardar". Salir sin guardar no cambia nada.
 - **R9.** Tras guardar, la pantalla se queda en Ajustes mostrando la hora guardada, sin mensaje de éxito. Al volver al inicio se ve el ancla con la hora nueva: el inicio vuelve a leer el hábito cada vez que recupera el foco.
 - **R10.** Ningún texto habla de cambios "tardíos", atrasos ni días perdidos (sin culpa).
-- **R11 (cambia HU-002 R16).** La semilla del orden aleatorio del contenido de muestra sale de la **fecha de onboarding y la disciplina**. Cambiar la hora (o, más adelante, el ancla) no reordena los textos ni repite uno ya leído.
+- **R11 (cambia HU-002 R16).** La semilla del orden aleatorio del contenido de muestra sale de la **fecha de onboarding y la disciplina** (HU-007 la deja solo en la fecha de onboarding). Cambiar la hora (o, más adelante, el ancla) no reordena los textos ni repite uno ya leído.
 
 ## 4. Contrato
 | Entrada de `cambiarHoraDelRecordatorio` | Tipo | Obligatoria | Validación |
@@ -113,7 +113,7 @@ Escenario: Falla la reprogramación de los avisos
 | HORA_INVALIDA | La hora no cumple HH:MM | "Elige una hora válida" |
 | NO_SE_PUDO_GUARDAR | El repositorio lanza al guardar | "No pudimos guardar tu configuración. Inténtalo de nuevo" |
 
-`semillaDeHabito(habito)`: depende solo de `fechaOnboarding` y `disciplina` (R11).
+`semillaDeHabito(habito)`: depende solo de `fechaOnboarding` y `disciplina` (R11); desde HU-007, solo de `fechaOnboarding`.
 
 ## 5. Fuera de alcance
 - Cambiar el ancla o el nivel por defecto (historias aparte).

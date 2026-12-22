@@ -5,13 +5,14 @@ Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
 ## Glosario (lenguaje ubicuo)
 | Término | Definición | Ejemplo |
 |---|---|---|
-| Disciplina | Práctica espiritual que el usuario sostiene. En el MVP hay dos y solo una activa a la vez | "Oración guiada", "Lectura de un Salmo" |
+| Disciplina | Práctica espiritual que el usuario sostiene. En el MVP hay dos: una es la **habitual** (la del onboarding, que se cambia en Ajustes) y cada día se puede hacer la otra con un toque | "Oración guiada", "Lectura de un Salmo" |
 | Ancla | Rutina existente a la que se vincula el hábito, escrita como frase completa | "Después de preparar el café" |
 | Hora del ancla | Hora local a la que el usuario hace su rutina y recibe el recordatorio. Se elige en el onboarding y se puede cambiar en Ajustes sin tocar el progreso ni el contenido | 06:50 |
 | Ajustes *(nuevo)* | Pantalla a la que se llega desde el inicio para cambiar la hora del recordatorio. Al guardar, los avisos se recalculan al instante con la hora nueva; salir sin guardar no cambia nada | De 06:50 a 07:30 |
 | Nivel | Esfuerzo de la sesión del día | 15 segundos, 1 minuto o 5 minutos |
 | Sesión | Momento diario en que el usuario lee el texto del nivel elegido. Termina al tocar "Terminé" | Sesión de 1 minuto del 2027-01-07 |
-| Día cumplido | Día en que el usuario terminó una sesión, con cualquiera de los 3 niveles. Si ya estaba cumplido, se conserva el nivel del primer registro | 2027-01-06, nivel de 15 segundos |
+| Disciplina de hoy *(nuevo)* | La que se hace en la sesión de un día: la habitual o, si la persona lo elige con un toque, la otra. No se guarda aparte: queda registrada en el día cumplido y nunca se envía en RT-01 | Habitual "Oración guiada", hoy "Lectura de un Salmo" |
+| Día cumplido | Día en que el usuario terminó una sesión, con cualquiera de los 3 niveles y en la disciplina de ese día. Si ya estaba cumplido, se conserva el nivel (y la disciplina) del primer registro | 2027-01-06, nivel de 15 segundos |
 | Día | Va de 00:00 a 00:00 hora local y pertenece a la fecha en que se toca "Terminé" | 2027-01-11 |
 | Ciclo | Recorrido de 66 días cumplidos. No vence por calendario | 33 de 66 días |
 | Banco de contenido *(nuevo)* | Lista de temas de una disciplina; cada tema trae un texto para cada uno de los 3 niveles. El nivel solo cambia la extensión, no el tema | 14 temas de muestra por disciplina |
@@ -35,14 +36,14 @@ Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
 | Foto de uso *(nuevo)* | Lo único que se envía en RT-01: ID anónimo, fecha de onboarding, días cumplidos con su nivel y versión de la app. Nunca la disciplina, el ancla, la hora ni la emoción. Se reenvía completa al abrir la app y al cumplir un día | Onboarding 2027-01-04, días 2027-01-05 y 2027-01-06 |
 | Constancia de 9 semanas *(nuevo)* | Métrica principal: al menos 4 días cumplidos en cada una de las 9 semanas que empiezan el día siguiente al onboarding. Solo se evalúa cuando la semana 9 ya terminó | Semana 1: del 2027-01-05 al 2027-01-11 |
 | Fallo y recuperación *(nuevo)* | Métrica secundaria: un fallo empieza en el primer día sin cumplir tras el onboarding o tras un día cumplido (una racha es un solo fallo). Se recupera si se cumple un día en los 2 días siguientes. Solo cuentan los fallos con la ventana ya cerrada | Fallo el 2027-01-06, recuperado el 2027-01-08 |
-| Hábito *(nuevo)* | Configuración y progreso de una persona: disciplina, ancla, hora y días cumplidos. Es la raíz del dominio | El hábito de Daniela |
+| Hábito *(nuevo)* | Configuración y progreso de una persona: disciplina habitual, ancla, hora y días cumplidos. Es la raíz del dominio | El hábito de Daniela |
 | Día sin cumplir *(nuevo)* | Día transcurrido sin sesión terminada. Se deduce al abrir la app; no resta progreso | 2027-01-06 |
 
 ## Entidades y objetos de valor
 | Nombre | Tipo (entidad / valor) | Atributos |
 |---|---|---|
 | Hábito | entidad | disciplina, ancla, hora del ancla, fecha de onboarding, días cumplidos |
-| Día cumplido | entidad | fecha, nivel, emoción (opcional) |
+| Día cumplido | entidad | fecha, nivel, disciplina (opcional: los días anteriores a HU-007 no la tienen y se leen como la habitual), emoción (opcional) |
 | Disciplina | valor | "Oración guiada" o "Lectura de un Salmo" |
 | Ancla | valor | frase completa (de la lista o texto libre) |
 | Hora del ancla | valor | hora y minutos, hora local |
@@ -53,7 +54,7 @@ Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
 ## Agregados
 | Raíz | Contiene | Regla que protege |
 |---|---|---|
-| Hábito | Días cumplidos, disciplina, ancla, hora del ancla | Hay una sola disciplina activa. Un día solo se cuenta una vez y se conserva el nivel del primer registro. La emoción es opcional, se guarda una sola vez (la primera gana) y un error al guardarla nunca deshace el día. El progreso es días cumplidos sobre 66 y nunca baja. No hay racha ni días atrasados |
+| Hábito | Días cumplidos, disciplina, ancla, hora del ancla | Hay una sola disciplina habitual; la de cada día es la habitual o, por elección de ese día, la otra. Un día solo se cuenta una vez y se conserva el nivel del primer registro. La emoción es opcional, se guarda una sola vez (la primera gana) y un error al guardarla nunca deshace el día. El progreso es días cumplidos sobre 66 y nunca baja. No hay racha ni días atrasados |
 
 ## Eventos de dominio
 En pasado: `AlgoOcurrido`.

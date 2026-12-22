@@ -8,7 +8,7 @@
 | Depende de | ninguna |
 
 ## Notas
-- Disciplinas disponibles: Oración guiada o Lectura de un Salmo. Solo una activa a la vez.
+- Disciplinas disponibles: Oración guiada o Lectura de un Salmo. Se elige una como **habitual** (el onboarding dice "Esta será tu habitual"); se puede cambiar en Ajustes y cada día se puede hacer la otra (HU-007).
 - El ancla se elige de una lista cerrada de sugerencias, más la opción "Otro..." con texto libre. Lista: "Después de preparar el café", "Después de lavarme los dientes", "Antes de salir de casa" y "Antes de dormir". Cada ancla es una frase completa, porque la preposición cambia ("después de" / "antes de").
 - El ancla tiene una hora asociada.
 - No hay cuenta ni login: la configuración se guarda solo en el dispositivo.

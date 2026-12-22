@@ -59,7 +59,7 @@ Escenario: El dispositivo no puede guardar la configuración
 ```
 
 ## 3. Reglas de negocio
-- **R1.** Hay dos disciplinas: "Oración guiada" y "Lectura de un Salmo". Se elige una sola y queda activa una a la vez.
+- **R1.** Hay dos disciplinas: "Oración guiada" y "Lectura de un Salmo". Se elige una como **habitual**; el onboarding lo indica con el texto "Esta será tu habitual". Cambiarla después y hacer la otra un día se define en HU-007.
 - **R2.** El ancla es una frase completa. Se elige de la lista cerrada ("Después de preparar el café", "Después de lavarme los dientes", "Antes de salir de casa", "Antes de dormir") o se escribe con "Otro...".
 - **R3.** La hora del ancla es una hora local. El selector empieza en 07:00 y respeta el formato 12 h o 24 h del sistema del dispositivo. Internamente se guarda como HH:MM. El dominio valida en ejecución que sea una hora real entre 00:00 y 23:59; la disciplina y el ancla de la lista las protegen los tipos y la interfaz.
 - **R3b.** El orden de validación es disciplina, ancla y hora. Se muestra solo el primer error.
@@ -97,7 +97,7 @@ Escenario: El dispositivo no puede guardar la configuración
 - Cambiar después la hora, el ancla o el nivel (Should, no es del MVP mínimo).
 - El recordatorio en sí (HU-004) y la sesión diaria (HU-002).
 - Cuenta, login y sincronización.
-- Más de una disciplina activa.
+- Más de una disciplina habitual o un plan paralelo. Elegir la disciplina de cada día y cambiar la habitual: HU-007.
 
 ## 6. Preguntas abiertas
 - **Aviso previo ("Ahora no"):** falta definir qué ve el usuario en HU-004 si eligió "Ahora no" en lugar de rechazar el permiso nativo, y si se le vuelve a ofrecer el recordatorio.
