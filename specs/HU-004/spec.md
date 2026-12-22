@@ -107,7 +107,7 @@ Escenario: Un fallo al programar los avisos no bloquea la app
 |---|---|---|
 | `textoDelRecordatorio(ancla)` | frase del ancla | `"<ancla>, abre Candil"` |
 | `planDeAvisos({ hoy, horaActual, habito, fechasCumplidas, dias = 30 })` | fechas AAAA-MM-DD y horas HH:MM | lista de avisos `{ id, fecha, hora, titulo, texto, tipo }`, con `tipo` `diario` o `reactivacion` (R1 a R4) |
-| `sincronizarRecordatorios({ habito, dias, ahora }, { programador })` | los días cumplidos y la fecha y hora de ahora | `{ ok: true, programados }`, o `{ ok: false }` si falló (R5, R8 y R11); nunca lanza |
+| `sincronizarRecordatorios({ habito, dias, ahora }, { programador })` | los días cumplidos y la fecha y hora de ahora | `{ ok: true, programados, permiso }`, o `{ ok: false }` si falló (R5, R8 y R11); nunca lanza. Devuelve el estado del permiso para que el inicio sepa qué tarjeta mostrar sin consultarlo otra vez |
 | `cancelarRecordatorioDelDia(fecha, { programador })` | fecha del día cumplido | cancela `recordatorio-<fecha>` (R6); nunca lanza |
 
 **`ProgramadorDeAvisos`** (interfaz del dominio): `estadoDelPermiso()` (`concedido`, `sin-preguntar` o `denegado`), `cancelarTodos()`, `cancelar(id)` y `programar(aviso)`.
