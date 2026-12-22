@@ -8,8 +8,8 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `feat/contenido-oracion-dias-1-a-5` abierto) |
-| Última tarea cerrada | `feat/contenido-oracion-dias-1-a-5` (días 1 a 5 de Oración guiada cargados en `borrador`) |
+| Tarea en curso | (ninguna; PR de `docs/dias-6-a-10-oracion` abierto) |
+| Última tarea cerrada | `docs/dias-6-a-10-oracion` (borrador de los días 6 a 10 de Oración guiada, sin cargar en el JSON) |
 | Fecha | 2026-12-22 |
 | Siguiente paso | Tú: (1) revisar los días 2 a 5 de Oración guiada y pegar los versículos de los Salmos desde la Reina-Valera 1909; (2) avanzar con la revisión jurídica de RT-01 para montar el servicio en Supabase (guía en `docs/servicio/uso-anonimo.md`); (3) conseguir un dispositivo o emulador Android. Con el servicio desplegado se podrá probar el envío real |
 
@@ -51,7 +51,7 @@ Lo que apareció pero no es de la tarea actual.
 - **Rediseño en Android:** falta ver los íconos, las tarjetas con textos largos y las fuentes de sistema grandes en un Android real.
 - **Android sin verificar:** HU-001 a HU-005 solo se han visto en un iPhone. Repetir la checklist en un Android real cuando haya uno. La ruta `src/app/sesion.tsx` no tiene test propio; se cubre con las pruebas de integración.
 - **Permiso de notificaciones en Android 13 o superior (sin verificar):** `solicitarPermisoNotificaciones` ahora crea el canal `recordatorios` (importancia por defecto) antes de pedir el permiso, con pruebas en rojo primero. Falta comprobar en un Android real que el aviso del sistema aparezca. La importancia de un canal ya creado no se puede subir desde la app; HU-004 programa sus avisos en ese mismo canal.
-- **Contenido real de 66 días (396 piezas):** la estructura, la validación y la activación automática ya están hechas (plantilla vacía, `npm run contenido:validar`, guía en `docs/contenido/guia-de-autoria.md`). Falta **escribirlo y revisarlo**: al estar todo completo, válido y revisado, la app lo usa sola en modo secuencial. Con el contenido real en orden, el escenario de no repetir texto de la muestra ya no aplica. Faltan decidir los rangos de extensión finales cuando haya autor. **Avance (2026-12-22):** los días 1 a 5 de Oración guiada están cargados en `oracion-guiada.json` en `borrador` (5/66 en cada nivel, 0 revisados); los Salmos siguen vacíos hasta pegar los versículos desde la Reina-Valera 1909. El resto (61 días de Oración y 66 de Salmos) y toda la revisión pastoral siguen pendientes.
+- **Contenido real de 66 días (396 piezas):** la estructura, la validación y la activación automática ya están hechas (plantilla vacía, `npm run contenido:validar`, guía en `docs/contenido/guia-de-autoria.md`). Falta **escribirlo y revisarlo**: al estar todo completo, válido y revisado, la app lo usa sola en modo secuencial. Con el contenido real en orden, el escenario de no repetir texto de la muestra ya no aplica. Faltan decidir los rangos de extensión finales cuando haya autor. **Avance (2026-12-22):** los días 1 a 5 de Oración guiada están cargados en `oracion-guiada.json` en `borrador` (5/66 en cada nivel, 0 revisados); los Salmos siguen vacíos hasta pegar los versículos desde la Reina-Valera 1909. El resto (61 días de Oración y 66 de Salmos) y toda la revisión pastoral siguen pendientes. Los días 6 a 10 de Oración guiada están redactados en `docs/contenido/propuesta-dias-6-a-10.md` (validados junto con los días 1 a 5, sin cargar en el JSON todavía).
 - Si no se puede leer el historial al abrir la sesión, hoy se muestra como un día nuevo (podría ofrecer de nuevo el nivel a quien ya cumplió). Decidir si debe mostrar un error.
 - **Puntos jurídicos de RT-01 (Colombia, Ley 1581 de 2012), con asesoría jurídica antes de abrir la beta:** responsable del tratamiento y su canal de contacto, política de tratamiento y aviso de privacidad, registro de la base de datos y transferencia internacional si el servidor queda fuera de Colombia. Propuesta para la parte (b): mostrar el ID anónimo en Ajustes, con botón para copiarlo, y un canal para pedir su borrado.
 - Definir autor, revisión pastoral y plazo del contenido de los 66 días (396 piezas). Es la decisión de producto que más pesa para la beta; la estructura ya está lista.
@@ -61,6 +61,12 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### docs/dias-6-a-10-oracion · Borrador de los días 6 a 10 de Oración guiada · 2026-12-22
+- Entregable: `docs/contenido/propuesta-dias-6-a-10.md` con los 15 textos (5 días × 3 niveles): Claridad para decidir, Paciencia con las personas, Soltar el rencor, Fortaleza en el cansancio y Esperanza para lo que viene. Validados con las reglas reales junto con los días 1 a 5 (10/66 en cada nivel, sin errores, avisos ni textos repetidos). No se cargaron en el JSON para no pisar la edición de los primeros días.
+- Decisiones: se redactan primero en un documento y se cargan con script cuando el autor los aprueba; se evitan adjetivos con género en los textos nuevos.
+- Aprendí: validar el bloque nuevo junto con lo ya cargado detecta repetidos entre días, que un bloque aislado no vería.
+- Pendiente: la lectura del autor, cargar el bloque en el JSON y seguir con los días 11 en adelante.
 
 ### feat/contenido-oracion-dias-1-a-5 · Días 1 a 5 de Oración guiada cargados · 2026-12-22
 - Entregable: los 15 textos (5 días × 3 niveles) pasados de `docs/contenido/propuesta-dias-1-a-5.md` a `oracion-guiada.json` con un script (sin copiar a mano), en `borrador` y con su tema. `npm run contenido:validar` pasó de 0/66 a 5/66 escritos en cada nivel de Oración guiada, con 0/66 revisados y sin errores ni avisos en lo cargado. La app sigue con el contenido de muestra: nada se activa hasta que todo esté completo y revisado.
