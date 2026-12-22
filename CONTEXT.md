@@ -8,7 +8,7 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | — |
+| Tarea en curso | `feat/hu-005-anillo-y-gracia`: anillo de constancia y mensaje de gracia (HU-005) |
 | Última tarea cerrada | `feat/hu-003-micro-cierre` (HU-003 completa: emoción opcional al terminar la sesión) |
 | Fecha | 2026-12-22 |
 | Siguiente paso | Fusionar el PR de HU-003 y planificar HU-005 (anillo y mensaje de gracia). Probar HU-001 a HU-003 en un dispositivo con Expo Go. El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
