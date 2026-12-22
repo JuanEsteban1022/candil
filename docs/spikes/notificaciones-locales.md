@@ -55,6 +55,8 @@ Empieza con Expo Go. Si el resultado es bueno, se confirma con una compilación 
 | H | Cierre forzado (Android) | Botón 7, "Forzar detención" en Ajustes, botón 11 | ¿Siguen pendientes? |
 | I | Una noche | Botón 7 (aviso de las 07:00 del día siguiente) | Hora real de llegada por la mañana |
 
+**Nota sobre las ventanas (botones 7, 8 y 9):** programan los avisos a la hora actual más 3 minutos, para que el aviso de hoy siempre exista. Así, E debe dar exactamente los días pedidos (30, 64 y 70 si el límite no actúa) y F cancela de verdad el aviso de hoy. El registro de la pantalla indica a qué hora quedó el aviso y si hoy está incluido. **Al terminar, pulsa el botón 12 (Cancelar todas):** si no, esos avisos de prueba seguirán sonando cada día a esa hora.
+
 ## 4. Resultados
 **Ronda 2 parcial · iPhone con Expo Go · 2026-12-22.** No hay dispositivo Android, así que esa columna queda sin verificar. No se anotaron la versión de iOS ni la de Expo Go.
 

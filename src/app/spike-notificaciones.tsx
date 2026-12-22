@@ -124,10 +124,13 @@ export default function SpikeNotificaciones() {
     ejecutar(`Ventana de ${dias} días`, async () => {
       await Notifications.cancelAllScheduledNotificationsAsync();
       const ahora = new Date();
+      // La hora de los avisos es dentro de 3 minutos: así el aviso de hoy siempre se programa y
+      // E (cuántos quedan) y F (cancelar el de hoy) se pueden leer sin importar la hora del día.
+      const horaAviso = horaDeFecha(new Date(ahora.getTime() + 3 * 60 * 1000));
       const plan = planificarRecordatorios({
         hoy: fechaLocal(ahora),
         horaActual: horaDeFecha(ahora),
-        hora: '07:00',
+        hora: horaAviso,
         diasCumplidos: [],
         dias,
       });
@@ -144,7 +147,8 @@ export default function SpikeNotificaciones() {
           },
         });
       }
-      return `pedidos ${plan.length}, quedaron pendientes ${await contar()}`;
+      const incluyeHoy = plan.some((r) => r.fecha === fechaLocal(ahora));
+      return `pedidos ${plan.length} (aviso a las ${horaAviso}, hoy incluido: ${incluyeHoy ? 'sí' : 'no'}), quedaron pendientes ${await contar()}`;
     });
 
   const cancelarHoy = () =>
