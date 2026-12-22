@@ -2,6 +2,8 @@
 // Dominio puro: no depende de React, React Native ni Expo.
 // Reglas: specs/HU-001/spec.md. Términos: docs/dominio.md.
 
+import { TOTAL_DIAS_CICLO } from './ciclo';
+
 export type Disciplina = 'Oración guiada' | 'Lectura de un Salmo';
 
 export type AnclaElegida =
@@ -60,7 +62,6 @@ export const MENSAJES: Record<ErrorConfiguracion, string> = {
     'No pudimos guardar tu configuración. Inténtalo de nuevo',
 };
 
-const TOTAL_DIAS_CICLO = 66;
 const FORMATO_HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 function fallo(error: ErrorConfiguracion): {

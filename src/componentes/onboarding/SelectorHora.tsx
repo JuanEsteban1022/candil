@@ -7,7 +7,7 @@ import DateTimePicker, {
 import { Platform, Pressable, StyleSheet, Text } from 'react-native';
 
 import { fechaDeHora, horaDeFecha } from '../../infraestructura/fecha';
-import { estilos } from './estilos';
+import { estilos } from '../estilos';
 
 type Props = {
   hora: string; // HH:MM

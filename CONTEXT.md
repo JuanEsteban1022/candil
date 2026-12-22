@@ -9,9 +9,9 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
 | Tarea en curso | — |
-| Última tarea cerrada | `feat/hu-002a-dias-cumplidos` (HU-002 parte a: dominio y persistencia de días cumplidos) |
+| Última tarea cerrada | `feat/hu-002b-sesion-diaria` (HU-002 completa: días cumplidos, sesión con 3 niveles y contenido de muestra) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Fusionar el PR de HU-002a y planificar HU-002 (b): pantalla de sesión y contenido de muestra. El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
+| Siguiente paso | Fusionar el PR de HU-002 (b); probar HU-001 y HU-002 en un dispositivo con Expo Go y planificar HU-003 (micro-cierre) y HU-005 (anillo y mensaje de gracia). El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
 
 ---
 
@@ -43,7 +43,11 @@ Lo que apareció pero no es de la tarea actual.
 - Vigilar que `"types": ["jest"]` en `tsconfig.json` no excluya otros tipos globales al añadir módulos de Expo.
 - Revisar los 35 avisos de `npm audit` (16 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). No usar `npm audit fix --force`.
 - Definir `ios.bundleIdentifier` y `android.package` en `app.json` antes de la primera compilación para la beta.
-- **HU-002 (b):** la pantalla de sesión debe calcular `hoy` **al tocar "Terminé"**, no al abrir la sesión (R3 de la spec), y el día del ciclo que lee el contenido es días cumplidos + 1. Falta la interfaz `contenidoDelDia(disciplina, nivel, diaDelCiclo)` con textos de muestra, y decidir qué muestra la pantalla si el día ya estaba cumplido.
+- **Verificar las citas bíblicas antes de publicar:** los 14 Salmos del banco de muestra (23, 121, 46, 91, 27, 34, 139, 42, 62, 103, 100, 63, 16 y 90) están escritos de memoria en la Reina-Valera 1909 (dominio público, ortografía actual). Comprobarlos literalmente contra una edición, en especial 34, 139 y 103. Algunos pasajes se recortaron (90:12, 14 y 16; 139:1-5, 23-24; 42:1, 2 y 5).
+- **Probar la sesión (HU-002 b) en un dispositivo real** con `npm start` y Expo Go: elegir nivel, leer, "Terminé", volver a entrar el mismo día ("Ya cumpliste hoy"), cambiar de nivel y el inicio con los días cumplidos. Las pruebas usan el almacenamiento y el contenido reales pero simulan el dispositivo; la ruta `src/app/sesion.tsx` no tiene test propio.
+- **Contenido real de 66 días** (396 piezas) y paso del contenido de muestra a `modo: 'secuencial'` en `src/app/sesion.tsx`. Si el contenido real se sirve en orden, el escenario de no repetir texto ya no aplica.
+- **El inicio muestra "N de 66 días cumplidos" y su porcentaje, y el círculo sigue siendo provisional:** el anillo real y el mensaje de gracia son de HU-005.
+- Si no se puede leer el historial al abrir la sesión, hoy se muestra como un día nuevo (podría ofrecer de nuevo el nivel a quien ya cumplió). Decidir si debe mostrar un error.
 - Definir qué ve el usuario en HU-004 si eligió "Ahora no" en el aviso previo al permiso y si se le vuelve a ofrecer el recordatorio.
 - Definir con precisión la métrica de recuperación (48 h): propuesta de fallo = día sin cumplir y retoma = día cumplido en los 2 días siguientes.
 - Definir el método de registro de las métricas y los eventos de RT-01 (sin datos sensibles ni creencias).
@@ -56,6 +60,22 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/hu-002b-sesion-diaria · Pantalla de sesión diaria y contenido de muestra (HU-002, parte b) · 2026-12-22
+- Entregable: pantalla de sesión (`Sesion`, `SelectorNivel`, `LecturaSesion`, `DiaCompletado`, `YaCumplido`), ruta `src/app/sesion.tsx`, inicio con días cumplidos y botón "Hacer mi sesión de hoy", ciclo de 66 días (`diaDelCiclo`, `porcentajeDelCiclo`), orden aleatorio del contenido y banco de muestra de 14 temas × 3 niveles × 2 disciplinas. 153 tests en 14 suites; `typecheck`, `lint`, bundles de Android e iOS y `expo-doctor` (20 de 20) sin errores.
+- Decisiones:
+  - La fecha del día se calcula al tocar "Terminé", no al abrir la sesión. Si el día ya está cumplido se muestra "Ya cumpliste hoy" con el texto del nivel del primer registro, sin botón "Terminé" y con "Volver al inicio".
+  - Se puede cambiar de nivel antes de terminar sin que quede nada registrado.
+  - El día del ciclo que lee el contenido es días cumplidos + 1, con máximo 66.
+  - Contenido de muestra en modo aleatorio: cada persona tiene su orden propio, por rondas de 14 temas con semilla derivada del hábito. Sin repetir dentro de una ronda ni entre rondas; volver a entrar el mismo día da el mismo texto. Los tres niveles de un tema comparten tema. El contenido real se servirá en modo secuencial cambiando un argumento.
+  - Textos de Salmos en la Reina-Valera 1909 (dominio público) y oraciones guiadas originales, con tono de gracia; los versículos dudosos se recortaron.
+  - El inicio muestra "Día 1 de 66" con 0 días y "N de 66 días cumplidos" con su porcentaje; el círculo sigue siendo provisional hasta HU-005.
+- Aprendí:
+  - Un orden por rondas con semilla determinista da variedad sin guardar estado y se prueba con propiedades, sin azar real.
+  - Una prueba de tono ("sin culpa ni exigencias") encontró una frase amable que no cumplía la regla; se corrigió el texto, no la prueba.
+  - La prueba de fuego volvió a validar los tests: fecha fija y día del ciclo roto hicieron fallar 6 tests de pantalla; quitar el ajuste entre rondas hizo fallar los 2 del borde.
+  - Las rutas finas se cubren con una prueba de integración con almacenamiento y contenido reales, en lugar de probar la ruta en sí.
+- Pendiente: verificar las citas de los 14 Salmos, probar en un dispositivo, paso a modo secuencial con el contenido real, error si falla la lectura del historial y los de HU-003, HU-004 y HU-005 (ver Pendientes).
 
 ### feat/hu-002a-dias-cumplidos · Dominio y persistencia de días cumplidos (HU-002, parte a) · 2026-12-22
 - Entregable: `registrarDiaCumplido` en `src/dominio/dias-cumplidos.ts` y `RepositorioDiasCumplidosAsyncStorage` en `src/infraestructura/`, con `specs/HU-002/spec.md` y dos escenarios nuevos en la historia. 67 tests en verde; `typecheck`, `lint` y `build` en 0.

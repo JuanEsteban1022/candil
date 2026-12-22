@@ -35,4 +35,6 @@ export const estilos = StyleSheet.create({
   },
   textoBotonSecundario: { color: '#1a5fb4', fontSize: 16 },
   error: { color: '#b3261e', fontSize: 15 },
+  lectura: { fontSize: 18, lineHeight: 28 },
+  pie: { gap: 8, paddingTop: 8 },
 });
