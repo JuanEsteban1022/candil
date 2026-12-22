@@ -8,8 +8,8 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | `fix/canal-android-permiso`: crear el canal de Android antes de pedir el permiso de notificaciones |
-| Última tarea cerrada | `feat/hu-005-anillo-y-gracia` (HU-005 completa: anillo de constancia y mensaje de gracia) |
+| Tarea en curso | — |
+| Última tarea cerrada | `fix/canal-android-permiso` (canal de Android antes de pedir el permiso de notificaciones) |
 | Fecha | 2026-12-22 |
 | Siguiente paso | Fusionar este PR; correr la ronda 2 del spike en un iPhone (rama `chore/spike-notificaciones`, PR #6, ya actualizada con `main`) y decidir el ADR-0002; después construir HU-004. Android sigue sin verificar |
 
@@ -61,6 +61,19 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### fix/canal-android-permiso · Canal de Android antes de pedir el permiso de notificaciones · 2026-12-22
+- Entregable: `solicitarPermisoNotificaciones` crea el canal `recordatorios` en Android antes de pedir el permiso; `CANAL_RECORDATORIOS` queda exportado para que HU-004 programe en él. 262 tests en 20 suites; `typecheck`, `lint` y `build` sin errores. `CONTEXT.md` registra HU-001, HU-002, HU-003 y HU-005 como verificadas en un iPhone con Expo Go.
+- Decisiones:
+  - Importancia por defecto del canal (suena y aparece en la bandeja, sin ventana emergente), por el tono sereno del producto. En Android la importancia de un canal ya creado no se puede subir desde la app.
+  - Si falla crear el canal, igual se pide el permiso: no se bloquea el onboarding por eso. En iOS no se hace nada.
+  - No hay un Android disponible: la corrección queda **sin verificar** en un dispositivo real, junto con el formato de hora de 12 h o 24 h.
+  - La rama del spike se actualizó con `main` por `rebase` (el hook deniega `git merge`) y se subió con `--force-with-lease`.
+- Aprendí:
+  - Cuando el hook deniega una operación, la vía permitida (`rebase`) tiene un coste que hay que explicar: reescribe el historial de la rama y pide confirmación al subirla.
+  - Una protección defensiva se puede escribir con pruebas aunque no haya dispositivo, pero hay que dejar dicho qué sigue sin verificar y por qué.
+  - Un falso positivo conocido de ESLint (`AndroidImportance` reexportado con `export *`) se desactiva solo en esa línea y con su motivo.
+- Pendiente: probar en un Android real (permiso, formato de hora y checklist), la ronda 2 del spike en iPhone y decidir el ADR-0002 (ver Pendientes).
 
 ### feat/hu-005-anillo-y-gracia · Anillo de constancia y mensaje de gracia (HU-005) · 2026-12-22
 - Entregable: `fechas.ts` (`diasEntre`, `sumarDias`), `situacion-del-ciclo.ts` (`situacionDelCiclo`, `resumenDelInicio`), `AnilloConstancia` con arco continuo en `react-native-svg`, `ContenedorInicio` y el inicio con anillo y mensaje de gracia; `specs/HU-005/spec.md` y cuatro escenarios nuevos en la historia. 256 tests en 20 suites; `typecheck`, `lint`, bundles de Android e iOS (que ahora incluyen `react-native-svg`) y `expo-doctor` (20 de 20) sin errores.
