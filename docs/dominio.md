@@ -10,9 +10,10 @@ Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
 | Hora del ancla | Hora local a la que el usuario hace su rutina y recibe el recordatorio | 06:50 |
 | Nivel | Esfuerzo de la sesión del día | 15 segundos, 1 minuto o 5 minutos |
 | Sesión | Momento diario en que el usuario lee el texto del nivel elegido. Termina al tocar "Terminé" | Sesión de 1 minuto del 2027-01-07 |
-| Día cumplido | Día en que el usuario terminó una sesión, con cualquiera de los 3 niveles | 2027-01-06, nivel de 15 segundos |
+| Día cumplido | Día en que el usuario terminó una sesión, con cualquiera de los 3 niveles. Si ya estaba cumplido, se conserva el nivel del primer registro | 2027-01-06, nivel de 15 segundos |
 | Día | Va de 00:00 a 00:00 hora local y pertenece a la fecha en que se toca "Terminé" | 2027-01-11 |
 | Ciclo | Recorrido de 66 días cumplidos. No vence por calendario | 33 de 66 días |
+| Día del ciclo *(nuevo)* | Posición que lee el contenido: días cumplidos + 1, no el calendario. Quien falta una semana retoma donde se quedó | Con 2 días cumplidos, el siguiente es el día 3 |
 | Anillo de constancia | Progreso visual del ciclo: días cumplidos sobre 66, en porcentaje entero | 50 % |
 | Micro-cierre emocional | Toque opcional al terminar la sesión para marcar cómo se siente el usuario | "Agradecido" |
 | Emoción | Una de tres opciones del micro-cierre | En paz, Agradecido, Fortalecido |
@@ -39,7 +40,7 @@ Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
 ## Agregados
 | Raíz | Contiene | Regla que protege |
 |---|---|---|
-| Hábito | Días cumplidos, disciplina, ancla, hora del ancla | Hay una sola disciplina activa. Un día solo se cuenta una vez. El progreso es días cumplidos sobre 66 y nunca baja. No hay racha ni días atrasados |
+| Hábito | Días cumplidos, disciplina, ancla, hora del ancla | Hay una sola disciplina activa. Un día solo se cuenta una vez y se conserva el nivel del primer registro. El progreso es días cumplidos sobre 66 y nunca baja. No hay racha ni días atrasados |
 
 ## Eventos de dominio
 En pasado: `AlgoOcurrido`.

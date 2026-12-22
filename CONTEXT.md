@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | — |
+| Tarea en curso | `feat/hu-002a-dias-cumplidos`: dominio y persistencia de días cumplidos (HU-002, parte a) |
 | Última tarea cerrada | `feat/ui-hu-001-onboarding` (HU-001 completa: dominio, infraestructura e interfaz) |
-| Fecha | 2026-12-21 |
-| Siguiente paso | Fusionar el PR; probar HU-001 en un dispositivo real con Expo Go; hacer el spike de recordatorios (HU-004); elegir las siguientes historias en paralelo (`docs/guias/05-construccion-calidad.md`) |
+| Fecha | 2026-12-22 |
+| Siguiente paso | Cerrar HU-002a con `/cerrar-tarea`; después planificar HU-002b (pantalla de sesión y contenido de muestra). El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) |
 
 ---
 
@@ -43,6 +43,7 @@ Lo que apareció pero no es de la tarea actual.
 - Vigilar que `"types": ["jest"]` en `tsconfig.json` no excluya otros tipos globales al añadir módulos de Expo.
 - Revisar los 35 avisos de `npm audit` (16 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). No usar `npm audit fix --force`.
 - Definir `ios.bundleIdentifier` y `android.package` en `app.json` antes de la primera compilación para la beta.
+- **HU-002 (b):** la pantalla de sesión debe calcular `hoy` **al tocar "Terminé"**, no al abrir la sesión (R3 de la spec), y el día del ciclo que lee el contenido es días cumplidos + 1. Falta la interfaz `contenidoDelDia(disciplina, nivel, diaDelCiclo)` con textos de muestra, y decidir qué muestra la pantalla si el día ya estaba cumplido.
 - Definir qué ve el usuario en HU-004 si eligió "Ahora no" en el aviso previo al permiso y si se le vuelve a ofrecer el recordatorio.
 - Definir con precisión la métrica de recuperación (48 h): propuesta de fallo = día sin cumplir y retoma = día cumplido en los 2 días siguientes.
 - Definir el método de registro de las métricas y los eventos de RT-01 (sin datos sensibles ni creencias).
