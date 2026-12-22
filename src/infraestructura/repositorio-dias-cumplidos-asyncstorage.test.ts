@@ -167,6 +167,152 @@ describe('RepositorioDiasCumplidosAsyncStorage', () => {
     expect(resultado.creado).toBe(true);
   });
 
+  // ───────────── HU-003 · emoción opcional (specs/HU-003/spec.md, R3, R5, R7 y R8) ─────────────
+
+  test('HU-003: guarda la emoción en un día cumplido y la devuelve al leer', async () => {
+    const repositorio = new RepositorioDiasCumplidosAsyncStorage();
+    await repositorio.guardarSiNoExiste({ fecha: '2027-01-07', nivel: '1 minuto' });
+
+    const resultado = await repositorio.guardarEmocionSiNoHay('2027-01-07', 'Agradecido');
+
+    expect(resultado).toEqual({
+      dia: { fecha: '2027-01-07', nivel: '1 minuto', emocion: 'Agradecido' },
+      aplicada: true,
+    });
+    expect(await new RepositorioDiasCumplidosAsyncStorage().obtenerTodos()).toEqual([
+      { fecha: '2027-01-07', nivel: '1 minuto', emocion: 'Agradecido' },
+    ]);
+  });
+
+  test('HU-003 R3: la primera emoción gana y no se cambia', async () => {
+    const repositorio = new RepositorioDiasCumplidosAsyncStorage();
+    await repositorio.guardarSiNoExiste({ fecha: '2027-01-08', nivel: '15 segundos' });
+    await repositorio.guardarEmocionSiNoHay('2027-01-08', 'En paz');
+
+    const resultado = await repositorio.guardarEmocionSiNoHay('2027-01-08', 'Fortalecido');
+
+    expect(resultado).toEqual({
+      dia: { fecha: '2027-01-08', nivel: '15 segundos', emocion: 'En paz' },
+      aplicada: false,
+    });
+  });
+
+  test('HU-003: devuelve null y no crea ningún día si ese día no existe', async () => {
+    const repositorio = new RepositorioDiasCumplidosAsyncStorage();
+
+    expect(await repositorio.guardarEmocionSiNoHay('2027-01-08', 'En paz')).toBeNull();
+    expect(await repositorio.obtenerTodos()).toEqual([]);
+  });
+
+  test('HU-003 R3: dos emociones simultáneas dejan una sola, la del primero', async () => {
+    const repositorio = new RepositorioDiasCumplidosAsyncStorage();
+    await repositorio.guardarSiNoExiste({ fecha: '2027-01-08', nivel: '15 segundos' });
+
+    const [primero, segundo] = await Promise.all([
+      repositorio.guardarEmocionSiNoHay('2027-01-08', 'En paz'),
+      repositorio.guardarEmocionSiNoHay('2027-01-08', 'Fortalecido'),
+    ]);
+
+    expect(primero?.aplicada).toBe(true);
+    expect(segundo?.aplicada).toBe(false);
+    expect((await repositorio.obtenerTodos())[0].emocion).toBe('En paz');
+  });
+
+  test('HU-003 R8: emoción y día nuevo simultáneos no se pierden entre sí', async () => {
+    const repositorio = new RepositorioDiasCumplidosAsyncStorage();
+    await repositorio.guardarSiNoExiste({ fecha: '2027-01-06', nivel: '15 segundos' });
+
+    await Promise.all([
+      repositorio.guardarEmocionSiNoHay('2027-01-06', 'En paz'),
+      repositorio.guardarSiNoExiste({ fecha: '2027-01-07', nivel: '1 minuto' }),
+    ]);
+
+    expect(await repositorio.obtenerTodos()).toEqual([
+      { fecha: '2027-01-06', nivel: '15 segundos', emocion: 'En paz' },
+      { fecha: '2027-01-07', nivel: '1 minuto' },
+    ]);
+  });
+
+  test('HU-003: guardar un día nuevo no borra las emociones de los demás', async () => {
+    const repositorio = new RepositorioDiasCumplidosAsyncStorage();
+    await repositorio.guardarSiNoExiste({ fecha: '2027-01-06', nivel: '15 segundos' });
+    await repositorio.guardarEmocionSiNoHay('2027-01-06', 'Agradecido');
+
+    await repositorio.guardarSiNoExiste({ fecha: '2027-01-07', nivel: '5 minutos' });
+
+    expect((await repositorio.obtenerTodos())[0].emocion).toBe('Agradecido');
+  });
+
+  test('HU-003: registrar de nuevo un día con emoción devuelve el día con su emoción', async () => {
+    const repositorio = new RepositorioDiasCumplidosAsyncStorage();
+    await repositorio.guardarSiNoExiste({ fecha: '2027-01-08', nivel: '1 minuto' });
+    await repositorio.guardarEmocionSiNoHay('2027-01-08', 'En paz');
+
+    const resultado = await repositorio.guardarSiNoExiste({
+      fecha: '2027-01-08',
+      nivel: '5 minutos',
+    });
+
+    expect(resultado.creado).toBe(false);
+    expect(resultado.dia).toEqual({
+      fecha: '2027-01-08',
+      nivel: '1 minuto',
+      emocion: 'En paz',
+    });
+  });
+
+  test('Escenario: los días anteriores sin emoción siguen siendo válidos (R7)', async () => {
+    await AsyncStorage.setItem(
+      CLAVE,
+      JSON.stringify({
+        '2027-01-06': { nivel: '15 segundos' },
+        '2027-01-07': { nivel: '1 minuto' },
+      }),
+    );
+    const repositorio = new RepositorioDiasCumplidosAsyncStorage();
+
+    const dias = await repositorio.obtenerTodos();
+
+    expect(dias).toEqual([
+      { fecha: '2027-01-06', nivel: '15 segundos' },
+      { fecha: '2027-01-07', nivel: '1 minuto' },
+    ]);
+    expect(dias[0]).not.toHaveProperty('emocion');
+  });
+
+  test('R7: una emoción inválida guardada se ignora pero el día se conserva', async () => {
+    await AsyncStorage.setItem(
+      CLAVE,
+      JSON.stringify({ '2027-01-06': { nivel: '15 segundos', emocion: 'Furioso' } }),
+    );
+    const repositorio = new RepositorioDiasCumplidosAsyncStorage();
+
+    expect(await repositorio.obtenerTodos()).toEqual([
+      { fecha: '2027-01-06', nivel: '15 segundos' },
+    ]);
+    // Al no contar como emoción, una válida sí se puede guardar.
+    const resultado = await repositorio.guardarEmocionSiNoHay('2027-01-06', 'En paz');
+    expect(resultado?.aplicada).toBe(true);
+  });
+
+  test('R5: si falla el guardado de la emoción, el día sigue sin emoción y los siguientes guardados funcionan', async () => {
+    const repositorio = new RepositorioDiasCumplidosAsyncStorage();
+    await repositorio.guardarSiNoExiste({ fecha: '2027-01-08', nivel: '15 segundos' });
+    jest
+      .spyOn(AsyncStorage, 'setItem')
+      .mockRejectedValueOnce(new Error('almacenamiento lleno'));
+
+    await expect(
+      repositorio.guardarEmocionSiNoHay('2027-01-08', 'Fortalecido'),
+    ).rejects.toThrow('almacenamiento lleno');
+    expect(await repositorio.obtenerTodos()).toEqual([
+      { fecha: '2027-01-08', nivel: '15 segundos' },
+    ]);
+
+    const reintento = await repositorio.guardarEmocionSiNoHay('2027-01-08', 'Fortalecido');
+    expect(reintento?.aplicada).toBe(true);
+  });
+
   test('integración: registrarDiaCumplido con este repositorio cuenta el día una sola vez', async () => {
     const repositorio = new RepositorioDiasCumplidosAsyncStorage();
     const contexto = { repositorio, hoy: '2027-01-08' };

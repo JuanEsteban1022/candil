@@ -9,9 +9,9 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
 | Tarea en curso | — |
-| Última tarea cerrada | `feat/hu-002b-sesion-diaria` (HU-002 completa: días cumplidos, sesión con 3 niveles y contenido de muestra) |
+| Última tarea cerrada | `feat/hu-003-micro-cierre` (HU-003 completa: emoción opcional al terminar la sesión) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Fusionar el PR de HU-002 (b); probar HU-001 y HU-002 en un dispositivo con Expo Go y planificar HU-003 (micro-cierre) y HU-005 (anillo y mensaje de gracia). El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
+| Siguiente paso | Fusionar el PR de HU-003 y planificar HU-005 (anillo y mensaje de gracia). Probar HU-001 a HU-003 en un dispositivo con Expo Go. El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
 
 ---
 
@@ -44,7 +44,7 @@ Lo que apareció pero no es de la tarea actual.
 - Revisar los 35 avisos de `npm audit` (16 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). No usar `npm audit fix --force`.
 - Definir `ios.bundleIdentifier` y `android.package` en `app.json` antes de la primera compilación para la beta.
 - **Verificar las citas bíblicas antes de publicar:** los 14 Salmos del banco de muestra (23, 121, 46, 91, 27, 34, 139, 42, 62, 103, 100, 63, 16 y 90) están escritos de memoria en la Reina-Valera 1909 (dominio público, ortografía actual). Comprobarlos literalmente contra una edición, en especial 34, 139 y 103. Algunos pasajes se recortaron (90:12, 14 y 16; 139:1-5, 23-24; 42:1, 2 y 5).
-- **Probar la sesión (HU-002 b) en un dispositivo real** con `npm start` y Expo Go: elegir nivel, leer, "Terminé", volver a entrar el mismo día ("Ya cumpliste hoy"), cambiar de nivel y el inicio con los días cumplidos. Las pruebas usan el almacenamiento y el contenido reales pero simulan el dispositivo; la ruta `src/app/sesion.tsx` no tiene test propio.
+- **Probar la sesión (HU-002 b) y el micro-cierre emocional (HU-003) en un dispositivo real** con `npm start` y Expo Go: elegir nivel, leer, "Terminé", volver a entrar el mismo día ("Ya cumpliste hoy"), cambiar de nivel y el inicio con los días cumplidos. Las pruebas usan el almacenamiento y el contenido reales pero simulan el dispositivo; la ruta `src/app/sesion.tsx` no tiene test propio.
 - **Contenido real de 66 días** (396 piezas) y paso del contenido de muestra a `modo: 'secuencial'` en `src/app/sesion.tsx`. Si el contenido real se sirve en orden, el escenario de no repetir texto ya no aplica.
 - **El inicio muestra "N de 66 días cumplidos" y su porcentaje, y el círculo sigue siendo provisional:** el anillo real y el mensaje de gracia son de HU-005.
 - Si no se puede leer el historial al abrir la sesión, hoy se muestra como un día nuevo (podría ofrecer de nuevo el nivel a quien ya cumplió). Decidir si debe mostrar un error.
@@ -60,6 +60,22 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/hu-003-micro-cierre · Micro-cierre emocional opcional (HU-003) · 2026-12-22
+- Entregable: `registrarEmocion` y `guardarEmocionSiNoHay` (dominio y repositorio con AsyncStorage), micro-cierre en `DiaCompletado` ("¿Cómo te sientes?" con En paz, Agradecido y Fortalecido) y `specs/HU-003/spec.md` con tres escenarios nuevos en la historia. 181 tests en 15 suites; `typecheck`, `lint`, bundles de Android e iOS y `expo-doctor` (20 de 20) sin errores.
+- Decisiones:
+  - `DiaCumplido` gana `emocion?` opcional: los días guardados antes no necesitan migración, y una emoción inválida se ignora conservando el día.
+  - La primera emoción gana y no se cambia; al elegir una desaparecen las opciones y se muestra "Gracias por este momento.".
+  - La emoción se guarda en el día que se cumplió (la fecha que devolvió el registro), no en la fecha del toque, para que cruzar la medianoche no la mueva de día.
+  - Un error al guardar la emoción no deshace el día cumplido y permite reintentar ("No pudimos guardar cómo te sientes. Inténtalo de nuevo").
+  - El micro-cierre no se vuelve a ofrecer en "Ya cumpliste hoy" ni se muestra allí la emoción elegida; la emoción nunca se envía en RT-01.
+  - Los pasos de dominio e infraestructura se commitearon juntos para que cada commit compile (la interfaz del repositorio ganó una operación).
+- Aprendí:
+  - Añadir una operación a una interfaz del dominio obliga a actualizar todos los repositorios de prueba: el typecheck lo detecta, pero el test runner no.
+  - Un campo opcional con lectura tolerante evita migrar datos y no arriesga los días ya guardados.
+  - Pasar al caso de uso la fecha del día cumplido, en lugar de recalcularla, resuelve el cruce de medianoche sin lógica de reloj.
+  - Una aserción con `getAllByText` falla cuando no hay nada; para comprobar ausencia hay que usar `queryAllByText`.
+- Pendiente: probar el micro-cierre en un dispositivo, y la verificación física de HU-001 y HU-002 (ver Pendientes).
 
 ### feat/hu-002b-sesion-diaria · Pantalla de sesión diaria y contenido de muestra (HU-002, parte b) · 2026-12-22
 - Entregable: pantalla de sesión (`Sesion`, `SelectorNivel`, `LecturaSesion`, `DiaCompletado`, `YaCumplido`), ruta `src/app/sesion.tsx`, inicio con días cumplidos y botón "Hacer mi sesión de hoy", ciclo de 66 días (`diaDelCiclo`, `porcentajeDelCiclo`), orden aleatorio del contenido y banco de muestra de 14 temas × 3 niveles × 2 disciplinas. 153 tests en 14 suites; `typecheck`, `lint`, bundles de Android e iOS y `expo-doctor` (20 de 20) sin errores.

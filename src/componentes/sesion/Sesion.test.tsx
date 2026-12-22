@@ -9,6 +9,7 @@ import type { Habito } from '../../dominio/configurar-habito';
 import type { ContenidoDelDia } from '../../dominio/contenido';
 import type {
   DiaCumplido,
+  Emocion,
   RepositorioDiasCumplidos,
 } from '../../dominio/dias-cumplidos';
 import { Sesion } from './Sesion';
@@ -31,6 +32,19 @@ class RepositorioEnMemoria implements RepositorioDiasCumplidos {
     }
     this.dias.set(dia.fecha, dia);
     return { dia, creado: true, total: this.dias.size };
+  }
+
+  async guardarEmocionSiNoHay(fecha: string, emocion: Emocion) {
+    const existente = this.dias.get(fecha);
+    if (!existente) {
+      return null;
+    }
+    if (existente.emocion) {
+      return { dia: existente, aplicada: false };
+    }
+    const dia = { ...existente, emocion };
+    this.dias.set(fecha, dia);
+    return { dia, aplicada: true };
   }
 }
 
@@ -175,6 +189,7 @@ describe('HU-002 (b) · Sesión diaria', () => {
       guardarSiNoExiste: async () => {
         throw new Error('almacenamiento lleno');
       },
+      guardarEmocionSiNoHay: async () => null,
     };
     await render(preparar({ repositorio, hoy: () => '2027-01-08' }).elemento);
 
@@ -258,5 +273,152 @@ describe('HU-002 (b) · Sesión diaria', () => {
     await user.press(await screen.findByText('Volver al inicio'));
 
     expect(alVolver).toHaveBeenCalledTimes(1);
+  });
+});
+
+// ───────────── HU-003 · Micro-cierre emocional (specs/HU-003/spec.md) ─────────────
+
+describe('HU-003 · Micro-cierre emocional en la sesión', () => {
+  const user = userEvent.setup();
+  const MENSAJE_ERROR = 'No pudimos guardar cómo te sientes. Inténtalo de nuevo';
+
+  async function terminarSesion(
+    opciones: Parameters<typeof preparar>[0],
+    nivel: '15 segundos' | '1 minuto' | '5 minutos' = '1 minuto',
+  ) {
+    const preparada = preparar(opciones);
+    const renderizado = await render(preparada.elemento);
+    await user.press(await screen.findByText(nivel));
+    await user.press(screen.getByText('Terminé'));
+    await screen.findByText('Día cumplido');
+    return { ...preparada, ...renderizado };
+  }
+
+  test('Escenario: Daniela cierra con "Agradecido"', async () => {
+    const { repositorio } = await terminarSesion({ hoy: () => '2027-01-07' });
+
+    expect(screen.getByText('¿Cómo te sientes?')).toBeTruthy();
+    expect(screen.getByText('En paz')).toBeTruthy();
+    expect(screen.getByText('Agradecido')).toBeTruthy();
+    expect(screen.getByText('Fortalecido')).toBeTruthy();
+
+    await user.press(screen.getByText('Agradecido'));
+
+    expect(await screen.findByText('Gracias por este momento.')).toBeTruthy();
+    expect(screen.getByText('Día cumplido')).toBeTruthy();
+    expect(await repositorio.obtenerTodos()).toEqual([
+      { fecha: '2027-01-07', nivel: '1 minuto', emocion: 'Agradecido' },
+    ]);
+  });
+
+  test('Escenario: Daniela omite el micro-cierre cerrando la app', async () => {
+    const { repositorio, unmount } = await terminarSesion(
+      { hoy: () => '2027-01-08' },
+      '15 segundos',
+    );
+
+    await unmount();
+
+    expect(await repositorio.obtenerTodos()).toEqual([
+      { fecha: '2027-01-08', nivel: '15 segundos' },
+    ]);
+  });
+
+  test('Regla R2: se puede volver al inicio sin elegir ninguna emoción', async () => {
+    const { alVolver, repositorio } = await terminarSesion({ hoy: () => '2027-01-08' });
+
+    await user.press(screen.getByText('Volver al inicio'));
+
+    expect(alVolver).toHaveBeenCalledTimes(1);
+    expect((await repositorio.obtenerTodos())[0]).not.toHaveProperty('emocion');
+  });
+
+  test('Escenario: Solo se permite una emoción por sesión', async () => {
+    const { repositorio } = await terminarSesion({ hoy: () => '2027-01-08' }, '15 segundos');
+
+    await user.press(screen.getByText('En paz'));
+    await screen.findByText('Gracias por este momento.');
+
+    // Las opciones desaparecen: no hay forma de tocar "Fortalecido".
+    expect(screen.queryByText('Fortalecido')).toBeNull();
+    expect(screen.queryByText('¿Cómo te sientes?')).toBeNull();
+    expect((await repositorio.obtenerTodos())[0].emocion).toBe('En paz');
+  });
+
+  test('Regla R3: dos toques seguidos guardan una sola emoción', async () => {
+    const { repositorio } = await terminarSesion({ hoy: () => '2027-01-08' });
+    const boton = screen.getByText('En paz');
+
+    await Promise.all([user.press(boton), user.press(boton)]);
+
+    expect(await screen.findByText('Gracias por este momento.')).toBeTruthy();
+    expect(await repositorio.obtenerTodos()).toEqual([
+      { fecha: '2027-01-08', nivel: '1 minuto', emocion: 'En paz' },
+    ]);
+  });
+
+  test('Escenario: No se pudo guardar la emoción', async () => {
+    const base = new RepositorioEnMemoria();
+    let fallos = 1; // falla la primera vez y la segunda funciona
+    const repositorio: RepositorioDiasCumplidos = {
+      obtenerTodos: () => base.obtenerTodos(),
+      guardarSiNoExiste: (dia) => base.guardarSiNoExiste(dia),
+      guardarEmocionSiNoHay: async (fecha, emocion) => {
+        if (fallos-- > 0) {
+          throw new Error('almacenamiento lleno');
+        }
+        return base.guardarEmocionSiNoHay(fecha, emocion);
+      },
+    };
+    await terminarSesion({ repositorio, hoy: () => '2027-01-08' }, '15 segundos');
+
+    await user.press(screen.getByText('Fortalecido'));
+
+    expect(await screen.findByText(MENSAJE_ERROR)).toBeTruthy();
+    expect(screen.getByText('Día cumplido')).toBeTruthy(); // el día sigue cumplido
+    expect(screen.getByText('Fortalecido')).toBeTruthy(); // y se puede reintentar
+    expect(await base.obtenerTodos()).toEqual([
+      { fecha: '2027-01-08', nivel: '15 segundos' },
+    ]);
+
+    await user.press(screen.getByText('Fortalecido'));
+
+    expect(await screen.findByText('Gracias por este momento.')).toBeTruthy();
+    expect(screen.queryByText(MENSAJE_ERROR)).toBeNull();
+    expect((await base.obtenerTodos())[0].emocion).toBe('Fortalecido');
+  });
+
+  test('Escenario: La emoción se guarda en el día que se cumplió', async () => {
+    let fecha = '2027-01-10'; // 23:59, cuando se toca "Terminé"
+    const { repositorio } = await terminarSesion({ hoy: () => fecha }, '5 minutos');
+
+    fecha = '2027-01-11'; // 00:01, cuando se toca la emoción
+    await user.press(screen.getByText('Agradecido'));
+
+    expect(await screen.findByText('Gracias por este momento.')).toBeTruthy();
+    expect(await repositorio.obtenerTodos()).toEqual([
+      { fecha: '2027-01-10', nivel: '5 minutos', emocion: 'Agradecido' },
+    ]);
+  });
+
+  test('Regla R10: "Ya cumpliste hoy" no vuelve a ofrecer el micro-cierre ni muestra la emoción', async () => {
+    const { elemento } = preparar({
+      repositorio: new RepositorioEnMemoria([
+        { fecha: '2027-01-06', nivel: '1 minuto', emocion: 'En paz' },
+      ]),
+      hoy: () => '2027-01-06',
+    });
+    await render(elemento);
+
+    expect(await screen.findByText('Ya cumpliste hoy')).toBeTruthy();
+    expect(screen.queryByText('¿Cómo te sientes?')).toBeNull();
+    expect(screen.queryByText('En paz')).toBeNull();
+    expect(screen.queryByText('Gracias por este momento.')).toBeNull();
+  });
+
+  test('la pregunta no trae lenguaje de culpa ni de exigencia', async () => {
+    await terminarSesion({ hoy: () => '2027-01-08' });
+
+    expect(screen.queryByText(/debes|tienes que|culpa|fallo/i)).toBeNull();
   });
 });

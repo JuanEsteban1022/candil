@@ -4,7 +4,11 @@
 // Los tests salen de la spec: no se cambian para que pasen.
 
 import { registrarDiaCumplido } from './dias-cumplidos';
-import type { DiaCumplido, RepositorioDiasCumplidos } from './dias-cumplidos';
+import type {
+  DiaCumplido,
+  Emocion,
+  RepositorioDiasCumplidos,
+} from './dias-cumplidos';
 
 // Repositorio en memoria con la semántica que exige la spec: guardar solo si no existe.
 class RepositorioEnMemoria implements RepositorioDiasCumplidos {
@@ -25,6 +29,19 @@ class RepositorioEnMemoria implements RepositorioDiasCumplidos {
     }
     this.dias.set(dia.fecha, dia);
     return { dia, creado: true, total: this.dias.size };
+  }
+
+  async guardarEmocionSiNoHay(fecha: string, emocion: Emocion) {
+    const existente = this.dias.get(fecha);
+    if (!existente) {
+      return null;
+    }
+    if (existente.emocion) {
+      return { dia: existente, aplicada: false };
+    }
+    const dia = { ...existente, emocion };
+    this.dias.set(fecha, dia);
+    return { dia, aplicada: true };
   }
 }
 
@@ -126,6 +143,7 @@ describe('HU-002 (a) · Registrar un día cumplido', () => {
       guardarSiNoExiste: async () => {
         throw new Error('almacenamiento lleno');
       },
+      guardarEmocionSiNoHay: async () => null,
     };
 
     const resultado = await registrarDiaCumplido(
