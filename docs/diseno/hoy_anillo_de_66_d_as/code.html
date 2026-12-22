@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoy · Anillo de 66 días</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#120084',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#281EA8',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#006B5A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#90F5DC',
+        'on-secondary-container': '#00382E',
+        'tertiary': '#AE3200',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBD0',
+        'on-tertiary-container': '#3A0B00',
+        'flame': '#F2541B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#111B33',
+        'surface': '#FAF8FF',
+        'surface-dim': '#D0D9FA',
+        'surface-bright': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F3FF',
+        'surface-container': '#EAEDFF',
+        'surface-container-high': '#E2E7FF',
+        'surface-container-highest': '#DAE2FF',
+        'on-surface': '#111B33',
+        'surface-variant': '#E3E0F3',
+        'on-surface-variant': '#464554',
+        'outline': '#777585',
+        'outline-variant': '#C7C4D6',
+        'inverse-surface': '#263049',
+        'inverse-on-surface': '#EEF0FF',
+        'inverse-primary': '#C2C1FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Yrsa"', 'sans-serif'],
+        'headline': ['"Yrsa"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Yrsa:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Cabecera mínima con ancla discreta (Minimalist Focus) -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg text-flame" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">candle</span>
+        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Hoy</span>
+      </div>
+
+      <!-- COMPONENT: chip-with-icon -->
+      <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">
+        <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">coffee</span>
+        <span data-design-text-token="label-md">Con el café</span>
+      </span>
+    </header>
+
+    <!-- Anillo de constancia de 66 días (sin rachas punitivas) -->
+    <section class="flex flex-col items-center text-center gap-gutter-md" aria-label="Anillo de constancia de 66 días">
+      <div class="relative w-48 h-48 flex items-center justify-center">
+        <svg class="w-48 h-48 -rotate-90" viewBox="0 0 180 180" aria-hidden="true">
+          <circle cx="90" cy="90" r="76" fill="none" class="stroke-surface-container-high" stroke-width="12"></circle>
+          <circle cx="90" cy="90" r="76" fill="none" class="stroke-secondary" stroke-width="12" stroke-linecap="round" stroke-dasharray="477.52" stroke-dashoffset="391.57"></circle>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-gutter-xs">
+          <span class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">
+            18 %
+          </span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+            12 / 66 días
+          </span>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-xs max-w-xs">
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+          Oración guiada
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Tu avance sigue intacto. Retoma hoy a tu ritmo, sin prisa ni culpa.
+        </p>
+      </div>
+    </section>
+
+    <!-- Selector de 3 niveles de esfuerzo diario -->
+    <section class="flex flex-col gap-gutter-md" aria-labelledby="niveles-heading">
+      <h2 id="niveles-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+        ¿Cuánto tiempo tienes hoy?
+      </h2>
+
+      <div class="grid grid-cols-1 gap-gutter-sm">
+        <!-- COMPONENT: card-interactive (15 segundos) -->
+        <a href="../sesion-cierre/SesionYCierre.html?nivel=15s" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+              15s
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Un respiro breve</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Una frase para entregar el día.</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <!-- COMPONENT: card-interactive (1 minuto) -->
+        <a href="../sesion-cierre/SesionYCierre.html?nivel=1m" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-variant text-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+              1m
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pausa serena</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Oración guiada en tres momentos.</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <!-- COMPONENT: card-interactive (5 minutos) -->
+        <a href="../sesion-cierre/SesionYCierre.html?nivel=5m" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container text-on-surface font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+              5m
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Tiempo profundo</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Silencio, gratitud y lectura pausada.</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+
+</body></html>
