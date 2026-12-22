@@ -38,7 +38,7 @@ Pasan las reglas del validador del contenido real **junto con los días 1 a 5 ya
 > Amén.
 
 **5 minutos** (89 palabras)
-> Busca un lugar donde puedas estar quieto unos minutos.
+> Busca un lugar donde puedas detenerte unos minutos.
 >
 > 1. Respira hondo tres veces, despacio.
 > 2. Nombra la decisión en una sola frase, tan sencilla como puedas.
@@ -62,7 +62,7 @@ Pasan las reglas del validador del contenido real **junto con los días 1 a 5 ya
 > Amén.
 
 **5 minutos** (90 palabras)
-> Busca un lugar donde puedas estar quieto unos minutos.
+> Busca un lugar donde puedas detenerte unos minutos.
 >
 > 1. Respira hondo tres veces, despacio.
 > 2. Piensa en una persona con la que hoy te puede costar la paciencia.
@@ -86,7 +86,7 @@ Pasan las reglas del validador del contenido real **junto con los días 1 a 5 ya
 > Amén.
 
 **5 minutos** (93 palabras)
-> Busca un lugar donde puedas estar quieto unos minutos.
+> Busca un lugar donde puedas detenerte unos minutos.
 >
 > 1. Respira hondo tres veces, despacio.
 > 2. Trae a tu mente una ofensa o una herida. No hace falta repasarla: basta con nombrarla.
@@ -110,7 +110,7 @@ Pasan las reglas del validador del contenido real **junto con los días 1 a 5 ya
 > Amén.
 
 **5 minutos** (88 palabras)
-> Busca un lugar donde puedas estar quieto unos minutos.
+> Busca un lugar donde puedas detenerte unos minutos.
 >
 > 1. Respira hondo tres veces y suelta los hombros.
 > 2. Recorre tu cuerpo de los pies a la cabeza y nota dónde se siente el cansancio.
@@ -134,7 +134,7 @@ Pasan las reglas del validador del contenido real **junto con los días 1 a 5 ya
 > Amén.
 
 **5 minutos** (93 palabras)
-> Busca un lugar donde puedas estar quieto unos minutos.
+> Busca un lugar donde puedas detenerte unos minutos.
 >
 > 1. Respira hondo tres veces, despacio.
 > 2. Piensa en algo que esperas o que te inquieta de lo que viene.
@@ -146,7 +146,7 @@ Pasan las reglas del validador del contenido real **junto con los días 1 a 5 ya
 > Amén.
 
 ## 4. Dos cosas para tu lectura
-- **Género:** evité adjetivos con género ("cansado", "apurado") en estos días. Los días 2 y 3 ya cargados sí los usan (día 2: "no la enfrentas solo"; día 3: "Cuando me sienta apurado, recuérdame que no estoy solo"): si quieres, los dejo neutros también.
+- **Género:** los diez primeros días están en lenguaje neutro (sin "quieto", "solo" ni "apurado"); los textos nuevos de aquí en adelante parten de ese criterio.
 - **Día 8 (perdón):** es el tema más delicado del bloque. Lo escribí sin mencionar a nadie concreto y diciendo que soltar puede llevar tiempo, para no presionar. Conviene que lo lea con calma quien haga la revisión pastoral.
 
 ## 5. Siguiente paso
