@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Propuesto (pasa a Aceptado al confirmar los supuestos de la sección "Supuestos por confirmar") |
+| Estado | Aceptado (confirmado en el spike en iOS; quedan pendientes Android y la compilación propia, ver "Verificación y supuestos") |
 | Fecha | 2026-12-22 |
 
 ## Contexto
@@ -10,14 +10,16 @@ HU-004 pide que Candil avise a la hora del ancla y que **no avise si el día ya 
 
 Las fuerzas que condicionan la decisión:
 - Un aviso diario repetido ocupa un solo lugar pendiente, pero **no se puede saltar un día concreto**: no cumple la regla de "no avisar si ya cumplió".
-- iOS limita los avisos locales pendientes (límite documentado: 64).
+- iOS limita los avisos locales pendientes a 64 (confirmado en el spike).
 - Quien más necesita el recordatorio es quien más puede dejar de abrir la app: si los avisos dependen de abrirla, se acaban justo en el caso que importa.
 - En Android 13 o superior el aviso del sistema solo aparece si ya existe un canal de notificaciones (PR #11).
 
-Evidencia del spike (`docs/spikes/notificaciones-locales.md`, ronda 2 parcial en iPhone con Expo Go, 2026-12-22):
+Evidencia del spike (`docs/spikes/notificaciones-locales.md`, iPhone con iOS 18.2 y Expo Go 58.0.0, 2026-12-22):
 - Los avisos locales programados **llegan con la app abierta, con el teléfono bloqueado y con la app cerrada** (prueba C).
 - Un aviso con fecha exacta a 2 minutos, con la pantalla apagada, **llegó** (prueba D).
-- **No se han anotado** el límite de pendientes (E) ni la cancelación de un solo aviso (F), ni la versión de iOS y de Expo Go. **Android no se ha verificado.**
+- **iOS conserva como máximo 64 avisos pendientes:** al pedir 30 quedaron 30, al pedir 64 quedaron 64 y al pedir 70 quedaron 64 (prueba E).
+- **Cancelar un aviso por su identificador quita exactamente uno:** de 30 pendientes pasó a 29 (prueba F).
+- **Android no se ha verificado:** no hay dispositivo disponible.
 
 ## Decisión
 Usar **notificaciones locales de `expo-notifications`**, sin servidor, con **un aviso individual por día** en una **ventana de 30 días**:
@@ -36,7 +38,7 @@ Usar **notificaciones locales de `expo-notifications`**, sin servidor, con **un 
 | Alternativa | Por qué no |
 |---|---|
 | Un aviso diario repetido (un solo aviso pendiente) | No puede saltarse el día ya cumplido: incumple la regla de HU-004 |
-| Ventana de 64 días (el límite documentado de iOS) | Sin margen si algún día se añade otro tipo de aviso, y el límite real aún no está confirmado |
+| Ventana de 64 días (el límite de iOS) | Con el aviso de reactivación serían 65, por encima del límite confirmado de 64, y no quedaría margen para otro tipo de aviso |
 | Avisos remotos (*push*) desde un servidor | Exige backend, cuenta y datos de la persona; fuera del MVP (sin cuenta, datos solo en local) |
 | `alarmClock` y alarmas exactas en Android | Exige un permiso especial que Android 14 niega por defecto y que Google Play reserva a relojes y calendarios; para un recordatorio amable no compensa |
 | Sin aviso de reactivación | Quien deja de abrir la app se queda sin avisos a los 30 días, que es exactamente quien más los necesita |
@@ -52,10 +54,15 @@ Usar **notificaciones locales de `expo-notifications`**, sin servidor, con **un 
   - En Android la entrega puede retrasarse por el ahorro de batería de algunos fabricantes: **no medido**.
   - Los modos de concentración o "no molestar" del teléfono pueden silenciar los avisos; no es controlable desde la app.
   - La importancia de un canal de Android ya creado no se puede subir desde la app.
+  - Si se piden más de 64 avisos, iOS conserva 64 (no se anotó cuáles descarta). No afecta: la ventana usa como máximo 31 (30 diarios y el de reactivación).
 
-## Supuestos por confirmar
-1. **Límite de 64 pendientes en iOS** (prueba E del spike). La ventana de 30 días funciona aunque el límite real sea mayor.
-2. **Cancelar un aviso por su identificador** quita exactamente uno (prueba F). Si no fuera así, bastaría con cancelar todo y reprogramar, que ya es lo que se hace al recalcular.
-3. **Versión de iOS y de Expo Go** de la prueba: sin anotar.
-4. **Android:** entrega, retraso, permiso (con el canal creado) y supervivencia a reinicios y cierres forzados. Sin dispositivo disponible.
-5. **Compilación propia:** que los avisos locales se comporten igual fuera de Expo Go.
+## Verificación y supuestos
+**Confirmado en el spike (iPhone):**
+1. El límite de 64 avisos pendientes de iOS (prueba E). La ventana de 31 avisos queda muy por debajo.
+2. Cancelar un aviso por su identificador quita exactamente uno (prueba F).
+3. Versión de iOS y de Expo Go de la prueba: iOS 18.2 y Expo Go 58.0.0.
+
+**Pendiente de verificar:**
+1. **Android:** entrega, retraso, permiso (con el canal creado) y supervivencia a reinicios y cierres forzados. Sin dispositivo disponible.
+2. **Compilación propia:** que los avisos locales se comporten igual fuera de Expo Go, antes de la beta.
+3. **Una noche completa** (prueba I): que el aviso del día siguiente llegue a su hora. No se ha corrido.

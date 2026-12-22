@@ -1,6 +1,8 @@
 # Spike · Notificaciones locales (HU-004)
 
 > Spike desechable. Objetivo: saber, con dispositivos reales, si los recordatorios locales de HU-004 son fiables con Expo SDK 58 antes de construirla. Código: `src/app/spike-notificaciones.tsx` (solo en desarrollo) y `src/dominio/ventana-recordatorios.ts` (este sí es definitivo).
+>
+> **Estado: terminado en iOS (2026-12-22).** La pantalla del spike se retiró; los pasos de la sección 3 se conservan como registro y se pueden repetir recuperando esa pantalla del historial de git (commit "chore: pantalla del spike de notificaciones, solo en desarrollo"). Android sigue sin verificar. Las decisiones están en `docs/adr/0002-recordatorios-locales.md`.
 
 ## 1. Preguntas que debe responder
 1. ¿Las notificaciones locales programadas funcionan en **Expo Go** o hace falta una compilación de desarrollo propia?
@@ -58,11 +60,11 @@ Empieza con Expo Go. Si el resultado es bueno, se confirma con una compilación 
 **Nota sobre las ventanas (botones 7, 8 y 9):** programan los avisos a la hora actual más 3 minutos, para que el aviso de hoy siempre exista. Así, E debe dar exactamente los días pedidos (30, 64 y 70 si el límite no actúa) y F cancela de verdad el aviso de hoy. El registro de la pantalla indica a qué hora quedó el aviso y si hoy está incluido. **Al terminar, pulsa el botón 12 (Cancelar todas):** si no, esos avisos de prueba seguirán sonando cada día a esa hora.
 
 ## 4. Resultados
-**Ronda 2 parcial · iPhone con Expo Go · 2026-12-22.** No hay dispositivo Android, así que esa columna queda sin verificar. No se anotaron la versión de iOS ni la de Expo Go.
+**Ronda 2 · iPhone con iOS 18.2 y Expo Go 58.0.0 · 2026-12-22.** No hay dispositivo Android, así que esa columna queda sin verificar.
 
 | Prueba | Android (modelo y versión) | iOS (modelo y versión) | Notas |
 |---|---|---|---|
-| A · Estado | Sin dispositivo | Permiso ya concedido (de la ronda 1) | **Pendiente anotar** versión de iOS y de Expo Go |
+| A · Estado | Sin dispositivo | iOS 18.2, Expo Go 58.0.0; permiso ya concedido (de la ronda 1) | |
 | B1 · Permiso sin canal | Sin dispositivo | No se pudo probar | El permiso ya estaba concedido; en iOS no hay canales |
 | B2 · Permiso con canal | Sin dispositivo | No aplica | Solo Android |
 | C1 · App abierta | Sin dispositivo | **Sí llegó** | |
@@ -71,16 +73,17 @@ Empieza con Expo Go. Si el resultado es bueno, se confirma con una compilación 
 | D1 · Fecha exacta | Sin dispositivo | **Sí llegó** | Con la pantalla apagada; no se anotó la hora exacta, así que no se midió el retraso |
 | D2 · Ahorro de batería | Sin dispositivo | — | Solo Android |
 | D3 · alarmClock | Sin dispositivo | — | Solo Android |
-| E · Pendientes con 30 / 64 / 70 | Sin dispositivo | **Pendiente** | Falta anotar los números. Confirma o no el límite de 64 de iOS |
-| F · Cancelar el de hoy | Sin dispositivo | **Pendiente** | Falta anotar los números de antes y después |
+| E · Pendientes con 30 / 64 / 70 | Sin dispositivo | **30 → 30 · 64 → 64 · 70 → 64** | Confirma el límite de 64 de iOS: al pedir 70 solo quedan 64. No se anotó cuáles descarta |
+| F · Cancelar el de hoy | Sin dispositivo | **30 → 29** | Cancelar por identificador quita exactamente un aviso |
 | G · Reinicio | Sin dispositivo | — | Solo Android |
 | H · Cierre forzado | Sin dispositivo | — | Solo Android |
 | I · Una noche | Sin dispositivo | No se ha corrido | |
 
-**Conclusiones provisionales**
+**Conclusiones**
 - En iOS con Expo Go, las notificaciones locales programadas **llegan con la app abierta, con el teléfono bloqueado y con la app cerrada** (C), y también un aviso con fecha exacta a 2 minutos con la pantalla apagada (D). Basta con avisos locales: no hace falta un servidor.
-- **Sigue sin confirmarse** el límite de avisos pendientes de iOS (E) y la cancelación de uno solo por su identificador (F). La ventana de 30 días del ADR-0002 es una decisión conservadora que funciona aunque el límite real sea mayor que 30.
+- **iOS conserva como máximo 64 avisos pendientes** (E) y **cancelar uno por su identificador quita exactamente uno** (F). La ventana de 30 días y el aviso de reactivación (31 avisos) caben con mucho margen.
 - **Android no se ha verificado:** ni la entrega, ni el retraso, ni el permiso, ni lo que sobrevive a un reinicio.
+- **No se corrió** la prueba de una noche completa (I).
 
 ## 5. Estrategia de ventana de días (propuesta)
 
@@ -92,14 +95,14 @@ Empieza con Expo Go. Si el resultado es bueno, se confirma con una compilación 
 3. **Hoy:** solo se programa si la hora del ancla aún no llegó.
 4. **Si el usuario no abre la app en 30 días,** los avisos se acaban. Es un riesgo real: es justo el usuario que abandona. Opción a decidir: un último aviso de reactivación al terminar la ventana, con un texto sin culpa (el texto lo debes aprobar tú).
 
-**Por qué 30 y no 64:** deja margen si más adelante se añade otro tipo de aviso, y un usuario que no abre la app en 30 días ya abandonó. El límite de 64 es el documentado por iOS y sigue siendo un **supuesto por confirmar** con la prueba E. Si el spike muestra que iOS y Android admiten más, se puede ampliar.
+**Por qué 30 y no 64:** deja margen si más adelante se añade otro tipo de aviso, y un usuario que no abre la app en 30 días ya abandonó. El límite de 64 quedó **confirmado** con la prueba E. Si el spike muestra que iOS y Android admiten más, se puede ampliar.
 
 ## 6. Decisiones que saldrán del spike
 - ¿Alcanza con Expo Go para construir HU-004, o se trabaja con una compilación de desarrollo desde ya? **En iOS, Expo Go basta para desarrollar y probar** (C y D). Antes de la beta hay que confirmarlo con una compilación propia, sobre todo en Android.
 - ¿Qué retraso máximo es aceptable en Android? (Propuesta: unos 5 minutos con `bestEffort`; más que eso, se evalúa `alarmClock` o el permiso de alarmas exactas.)
-- Tamaño de la ventana y si hay aviso de reactivación.
+- Tamaño de la ventana y si hay aviso de reactivación. **Decidido en el ADR-0002:** 30 días y aviso de reactivación.
 - Si `bestEffort` basta, no se pide ningún permiso de alarmas exactas. Si hace falta, revisar la política de Google Play antes de declarar el permiso.
-- Si en Android 13 o superior hace falta un canal para ver el aviso de permiso, **arreglar `src/infraestructura/permiso-notificaciones.ts` de HU-001** (crear el canal antes de pedir el permiso).
+- Si en Android 13 o superior hace falta un canal para ver el aviso de permiso: **hecho de forma defensiva** (PR #11, `solicitarPermisoNotificaciones` crea el canal `recordatorios` antes de pedir el permiso). Falta verificarlo en un Android real.
 
 ## 7. Al terminar
-Las decisiones de la sección 6 están en `docs/adr/0002-recordatorios-locales.md` (estado: propuesto, con supuestos por confirmar). Cuando se anoten E y F, **eliminar** `src/app/spike-notificaciones.tsx` y el enlace de `src/app/index.tsx`. Hasta entonces la pantalla del spike se mantiene, porque E y F se hacen con ella.
+Resultados de iOS anotados, decisiones en `docs/adr/0002-recordatorios-locales.md` (estado: aceptado) y pantalla del spike retirada junto con su enlace en `src/app/index.tsx`. Queda el planificador `src/dominio/ventana-recordatorios.ts`, que es código definitivo y lo usa HU-004. Pendiente: verificar Android y la compilación propia.
