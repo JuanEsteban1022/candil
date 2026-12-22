@@ -9,7 +9,7 @@ La parte (a) define cómo se registra, cómo se evita contar un día dos veces y
 
 ## 2. Criterios de aceptación
 
-**Parte (a), en el dominio:** escenarios 1, 2, 3, 5, 6 y 7. **Parte (b), en pantalla:** escenarios 1, 2, 4, 5, 6, 7, 8, 9 y 10 (el 4, "salir antes de terminar", es de interfaz porque el día solo se registra al tocar "Terminé"). El escenario 3 se cubre en pantalla con el 8: una sesión ya cumplida no permite volver a elegir nivel.
+**Parte (a), en el dominio:** escenarios 1, 2, 3, 5, 6 y 7. **Parte (b), en pantalla:** escenarios 1, 2, 4, 5, 6, 7, 8, 9 y 10 (el 4, "salir antes de terminar", es de interfaz porque el día solo se registra al tocar "Terminé"). El escenario 3 se cubre en pantalla con el 8: una sesión ya cumplida no permite volver a elegir nivel. **El escenario 11** ("el texto de hoy no repite el de ayer") se prueba con propiedades sobre el orden del contenido (dominio) y sobre el proveedor de contenido (infraestructura); la pantalla lo recibe ya resuelto.
 
 ```gherkin
 Escenario: Daniela hace la sesión corta en un día pesado
@@ -75,6 +75,12 @@ Escenario: Cambiar de nivel antes de terminar
   Cuando toca "Cambiar nivel" y elige el nivel de 15 segundos
   Entonces ve el texto del nivel de 15 segundos
   Y el día 2027-01-06 todavía no queda como cumplido
+
+Escenario: El texto de hoy no repite el de ayer
+  Dado que Daniela cumplió ayer, el 2027-01-06, y vio un texto de su banco de contenido
+  Cuando abre la sesión hoy, el 2027-01-07, y elige el mismo nivel
+  Entonces ve un texto distinto del que vio ayer
+  Y si vuelve a entrar hoy después de cumplir, ve el mismo texto que hizo
 ```
 
 ## 3. Reglas de negocio
@@ -86,7 +92,7 @@ Escenario: Cambiar de nivel antes de terminar
 - **R6.** Si el almacenamiento falla al guardar, el día no cuenta y se devuelve un error; la app no se cierra.
 - **R7.** En la parte (a) no hay tope de días cumplidos. Qué ocurre al completar el ciclo de 66 días es el Should #9, fuera de esta spec.
 - **R8.** Los datos solo se guardan en el dispositivo. Si los datos guardados están corruptos, se tratan como vacíos y las entradas inválidas se ignoran.
-- **R9.** El día del ciclo que lee el contenido es **días cumplidos + 1**, no el calendario, con un máximo de 66 (pasado ese punto se repite el texto del día 66; qué ocurre al completar el ciclo es el Should #9).
+- **R9.** El día del ciclo que lee el contenido es **días cumplidos + 1**, no el calendario, con un máximo de 66 (pasado ese punto se repite el texto del día 66; qué ocurre al completar el ciclo es el Should #9). Ese número es una **posición**: qué texto le corresponde lo decide el modo del contenido (R16).
 
 **Parte (b), pantalla de sesión**
 - **R10.** La sesión tiene cuatro estados: elegir nivel ("¿Cómo está tu día?"), leer el texto con el botón "Terminé", día completado ("Día cumplido" y "Llevas N de 66 días") y ya cumplido.
@@ -95,7 +101,8 @@ Escenario: Cambiar de nivel antes de terminar
 - **R13.** Antes de tocar "Terminé" se puede tocar "Cambiar nivel" y elegir otro. Cambiar de nivel no registra nada.
 - **R14.** Salir de la sesión sin tocar "Terminé" no registra nada y no muestra ningún mensaje de culpa ni de fallo.
 - **R15.** El texto de cada sesión sale de `contenidoDelDia(disciplina, nivel, diaDelCiclo)`. La disciplina es la del hábito configurado en HU-001.
-- **R16.** El contenido de esta parte es **de muestra**: 3 días × 3 niveles × 2 disciplinas. Pasado el día 3 se repite en ciclo (el día 4 usa el texto del día 1). El contenido real lo reemplaza sin tocar la pantalla.
+- **R16.** El contenido de esta parte es **de muestra**: 14 días × 3 niveles × 2 disciplinas, servido en **modo aleatorio**. El orden es una permutación por rondas de 14 textos con una semilla derivada del hábito (fecha del onboarding, disciplina, ancla y hora): dentro de una ronda no se repite ningún texto, y el último de una ronda tampoco coincide con el primero de la siguiente. El orden es fijo para cada persona, así que volver a entrar el mismo día da el mismo texto, pero no se puede adivinar el del día siguiente. El contenido real (66 días) se servirá en **modo secuencial** (la posición n es la pieza n). Cambiar de modo es un ajuste de configuración y no afecta a la pantalla ni a sus tests.
+- **R16b.** Los tres niveles de un mismo día comparten tema: el nivel solo cambia la extensión, no el texto elegido.
 - **R17.** El inicio ofrece "Hacer mi sesión de hoy". Con 0 días cumplidos muestra "Día 1 de 66"; con N ≥ 1, "N de 66 días cumplidos". El porcentaje del círculo es días cumplidos sobre 66, redondeado al entero más cercano (el anillo real es de HU-005).
 
 ## 4. Contrato
@@ -123,7 +130,7 @@ Escenario: Cambiar de nivel antes de terminar
 |---|---|---|
 | `diaDelCiclo(diasCumplidos)` | número ≥ 0 | `diasCumplidos + 1`, con máximo 66 |
 | `porcentajeDelCiclo(diasCumplidos)` | número ≥ 0 | `diasCumplidos / 66` redondeado al entero más cercano, entre 0 y 100 |
-| `contenidoDelDia(disciplina, nivel, diaDelCiclo)` | disciplina, nivel y día del ciclo (1 a 66) | `{ texto }` del nivel; el contenido real y el de muestra devuelven siempre un texto (R16) |
+| `contenidoDelDia(disciplina, nivel, diaDelCiclo)` | disciplina, nivel y día del ciclo (1 a 66) | `{ texto }` del nivel; siempre devuelve un texto (R16). En modo aleatorio la posición se traduce con `indiceDelTexto(posicion, total, semilla)`: permutación por rondas, sin repetir dentro de la ronda ni en el límite entre rondas (exige 3 o más textos por disciplina) |
 
 **`RepositorioDiasCumplidos`** (interfaz del dominio)
 - `obtenerTodos()`: devuelve todos los días cumplidos. También lo usa el planificador de recordatorios de HU-004.

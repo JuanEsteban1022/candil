@@ -12,6 +12,7 @@
 - Cualquiera de los 3 niveles cuenta como día cumplido, incluido el de 15 segundos.
 - El nivel se elige cada día. Un día solo cuenta una vez, aunque se abra la sesión más de una vez. Si el día ya está cumplido, **se conserva el nivel del primer registro** y los siguientes no cambian nada.
 - El día del ciclo que lee el contenido es **días cumplidos + 1**, no el calendario: quien falta una semana retoma donde se quedó, sin saltarse contenido.
+- El contenido de muestra (14 días por disciplina) se sirve en **orden aleatorio**: cada persona tiene su propio orden, fijo y sin repeticiones dentro de una ronda de 14 textos, ni entre el último de una ronda y el primero de la siguiente. El contenido real de 66 días se servirá en orden secuencial; cambiar de modo no afecta a la pantalla. Quien vuelve a entrar el mismo día ve siempre el mismo texto.
 - Un doble toque en "Terminé" no duplica el día. Si el almacenamiento falla al guardar, el día no cuenta y se muestra un error.
 - Si el día ya está cumplido, la sesión muestra "Ya cumpliste hoy" con el texto del nivel que hizo, sin botón "Terminé" y con "Volver al inicio". Antes de tocar "Terminé" se puede cambiar de nivel sin que quede nada registrado.
 - Textos de la interfaz: "¿Cómo está tu día?", "Hacer mi sesión de hoy", "Terminé", "Día cumplido", "Llevas N de 66 días", "Ya cumpliste hoy" y "Volver al inicio".
@@ -86,6 +87,12 @@ Escenario: Cambiar de nivel antes de terminar
   Cuando toca "Cambiar nivel" y elige el nivel de 15 segundos
   Entonces ve el texto del nivel de 15 segundos
   Y el día 2027-01-06 todavía no queda como cumplido
+
+Escenario: El texto de hoy no repite el de ayer
+  Dado que Daniela cumplió ayer, el 2027-01-06, y vio un texto de su banco de contenido
+  Cuando abre la sesión hoy, el 2027-01-07, y elige el mismo nivel
+  Entonces ve un texto distinto del que vio ayer
+  Y si vuelve a entrar hoy después de cumplir, ve el mismo texto que hizo
 ```
 
 ## Revisión INVEST
