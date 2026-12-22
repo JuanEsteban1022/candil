@@ -12,7 +12,7 @@ Escenario: El anillo refleja los días cumplidos
   Dado que Daniela inició su ciclo el 2027-01-04 y ha cumplido 33 días de los 66
   Cuando abre la pantalla de progreso
   Entonces ve el anillo al 50 %
-  Y ve el texto "33 de 66 días cumplidos"
+  Y ve el texto "33 / 66 días"
 
 Escenario: Tras fallar tres días, el mensaje es de gracia
   Dado que Daniela cumplió los días 2027-01-04 y 2027-01-05
@@ -31,13 +31,13 @@ Escenario: Cumplir de nuevo suma sin recuperar días perdidos
 Escenario: El anillo no se cierra incompleto aunque pasen más de 66 días calendario
   Dado que Daniela inició su ciclo el 2027-01-04 y el 2027-03-11 (día calendario 67) tiene 50 días cumplidos
   Cuando abre la pantalla de progreso
-  Entonces ve el anillo al 76 % y el texto "50 de 66 días cumplidos"
+  Entonces ve el anillo al 76 % y el texto "50 / 66 días"
   Y no ve ningún mensaje de ciclo vencido ni de fracaso
 
 Escenario: El día 66 cumplido completa el anillo
   Dado que Daniela tiene 65 de 66 días cumplidos
   Cuando cumple un día más
-  Entonces el anillo muestra 100 % y el texto "66 de 66 días cumplidos"
+  Entonces el anillo muestra 100 % y el texto "66 / 66 días"
 
 Escenario: Un día sin cumplir no reduce el progreso
   Dado que Daniela tiene 10 de 66 días cumplidos el 2027-01-20
@@ -61,7 +61,7 @@ Escenario: Quien nunca hizo una sesión también recibe el mensaje de gracia
   Dado que Daniela configuró su hábito el 2027-01-04 y no ha cumplido ningún día
   Cuando abre Candil el 2027-01-09
   Entonces ve el mensaje "Cada día cuenta. Empieza hoy con 15 segundos."
-  Y ve "Día 1 de 66" con el anillo al 0 %
+  Y ve "0 / 66 días" con el anillo al 0 %
 
 Escenario: La pantalla nunca muestra cuántos días faltaron
   Dado que Daniela cumplió los días 2027-01-04 y 2027-01-05 y abre Candil el 2027-01-20
@@ -81,8 +81,8 @@ Escenario: La pantalla nunca muestra cuántos días faltaron
 - **R4.** Hay **un solo mensaje de gracia**, "Cada día cuenta. Empieza hoy con 15 segundos.", para todos los casos de retorno. No varía con los días de ausencia.
 - **R5.** **Sin culpa por construcción:** el número de días que faltaron no sale del dominio hacia la interfaz. La pantalla recibe el texto del mensaje o nada. Nunca se muestran rachas, contadores de pausa ni palabras como "atrasado", "racha", "perdiste" o "fallaste".
 - **R6.** Una fecha cumplida posterior a hoy (por ejemplo, el reloj del teléfono cambiado) cuenta como 0 días de pausa, no como un número negativo.
-- **R7.** El anillo es un **arco continuo** (sin huecos que parezcan una racha rota). Es accesible: rol de barra de progreso con valores de 0 a 66 y la etiqueta "N de 66 días cumplidos". El centro muestra "N %".
-- **R8.** El inicio dice "Día 1 de 66" con 0 días cumplidos y "N de 66 días cumplidos" con N ≥ 1 (HU-002, R17).
+- **R7.** El anillo es un **arco continuo** (sin huecos que parezcan una racha rota). Es accesible: rol de barra de progreso con valores de 0 a 66 y la etiqueta "N / 66 días". El centro muestra "N %".
+- **R8.** El inicio dice "0 / 66 días" con 0 días cumplidos y "N / 66 días" con N ≥ 1 (HU-002, R17). El texto va dentro del anillo, en tipografía monoespaciada; el lector de pantalla sigue anunciando "N de 66 días cumplidos" (R7).
 - **R9.** Con 66 días cumplidos solo se muestra el anillo al 100 %. Qué ocurre después es el Should #9.
 - **R10.** La situación se calcula con la fecha de hoy **al enfocar el inicio**, para no quedarse vieja si la app se mantiene abierta pasada la medianoche.
 
@@ -93,7 +93,7 @@ Escenario: La pantalla nunca muestra cuántos días faltaron
 | `diasEntre(desde, hasta)` | dos fechas AAAA-MM-DD | número de días entre ellas, sin depender de la zona horaria (negativo si `hasta` es anterior) |
 | `situacionDelCiclo({ hoy, fechaOnboarding, fechasCumplidas })` | fechas AAAA-MM-DD | `{ cumplidoHoy, retomando }` (R3 y R6) |
 | `resumenDelInicio({ hoy, fechaOnboarding, dias })` | los días cumplidos del repositorio | `{ diasCumplidos, mensajeDeGracia }`, donde `mensajeDeGracia` es el texto de R4 o `null` |
-| `AnilloConstancia({ diasCumplidos })` | número de 0 a 66 | arco continuo, texto central "N %" y etiqueta de accesibilidad "N de 66 días cumplidos" |
+| `AnilloConstancia({ diasCumplidos })` | número de 0 a 66 | arco continuo, texto central "N %" y etiqueta de accesibilidad "N / 66 días" |
 
 `PantallaInicio` recibe `diasCumplidos` y `mensajeDeGracia` (texto o `null`); no recibe ningún dato de cuántos días faltaron.
 
@@ -105,4 +105,4 @@ Escenario: La pantalla nunca muestra cuántos días faltaron
 
 ## 6. Preguntas abiertas
 - **Cambio de zona horaria o de reloj:** las fechas se calculan con la fecha local; un cambio fuerte del reloj puede mostrar o esconder el mensaje de gracia por un día. Se acepta en el MVP.
-- **Texto del anillo cuando hay 0 días:** el inicio dice "Día 1 de 66"; el anillo muestra "0 %".
+- **Texto del anillo cuando hay 0 días:** el inicio dice "0 / 66 días"; el anillo muestra "0 %".

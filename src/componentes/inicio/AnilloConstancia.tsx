@@ -1,7 +1,9 @@
 // Anillo de constancia de HU-005: arco continuo con react-native-svg (R7).
 // Muestra solo lo acumulado: sin marcas por día ni huecos que parezcan una racha rota.
+// Dentro del anillo: el porcentaje (serif) y el conteo "N / 66 días" (monoespaciada). El lector
+// de pantalla anuncia la barra como "N de 66 días cumplidos".
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
 import {
@@ -9,11 +11,11 @@ import {
   fraccionDelCiclo,
   porcentajeDelCiclo,
 } from '../../dominio/ciclo';
+import { colores } from '../../tema';
+import { Texto } from '../ui/Texto';
 import { desplazamientoDelArco, geometriaDelAnillo } from './geometria-anillo';
 
 const GROSOR = 12;
-const COLOR_PISTA = '#d2e3fc';
-const COLOR_ARCO = '#1a5fb4';
 
 type Props = {
   diasCumplidos: number;
@@ -42,7 +44,7 @@ export function AnilloConstancia({ diasCumplidos, tamano = 160 }: Props) {
           cx={centro}
           cy={centro}
           r={radio}
-          stroke={COLOR_PISTA}
+          stroke={colores.surfaceContainerHighest}
           strokeWidth={GROSOR}
           fill="none"
         />
@@ -51,7 +53,7 @@ export function AnilloConstancia({ diasCumplidos, tamano = 160 }: Props) {
           cx={centro}
           cy={centro}
           r={radio}
-          stroke={COLOR_ARCO}
+          stroke={colores.secondary}
           strokeWidth={GROSOR}
           strokeLinecap="round"
           fill="none"
@@ -62,7 +64,10 @@ export function AnilloConstancia({ diasCumplidos, tamano = 160 }: Props) {
         />
       </Svg>
       <View style={[StyleSheet.absoluteFill, estilos.centro]} pointerEvents="none">
-        <Text style={estilos.porcentaje}>{`${porcentajeDelCiclo(diasCumplidos)} %`}</Text>
+        <Texto variante="displayGrande">{`${porcentajeDelCiclo(diasCumplidos)} %`}</Texto>
+        <Texto variante="mono" color="onSurfaceVariant">
+          {`${valor} / ${TOTAL_DIAS_CICLO} días`}
+        </Texto>
       </View>
     </View>
   );
@@ -73,5 +78,4 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  porcentaje: { fontSize: 32, fontWeight: '600' },
 });

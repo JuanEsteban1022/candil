@@ -16,6 +16,7 @@ import { solicitarPermisoNotificaciones } from '../infraestructura/permiso-notif
 import { programadorDeAvisos } from '../infraestructura/programador-compartido';
 import { RepositorioDiasCumplidosAsyncStorage } from '../infraestructura/repositorio-dias-cumplidos-asyncstorage';
 import { RepositorioHabitoAsyncStorage } from '../infraestructura/repositorio-habito-asyncstorage';
+import { colores } from '../tema';
 
 const repositorio = new RepositorioHabitoAsyncStorage();
 const repositorioDias = new RepositorioDiasCumplidosAsyncStorage();
@@ -63,7 +64,7 @@ export default function Inicio() {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#ffffff' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colores.background }}>
       {habito ? (
         <ContenedorInicio
           habito={habito}

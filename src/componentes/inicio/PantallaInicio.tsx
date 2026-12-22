@@ -1,13 +1,16 @@
-// Pantalla inicial (R10 de HU-001, R17 de HU-002 y R4 a R8 de HU-005).
+// Pantalla inicial (R10 de HU-001, R17 de HU-002 y R4 a R8 de HU-005), con el diseño del
+// rediseño: cabecera con la vela, anillo, disciplina en serif y el ancla con su hora.
 // Recibe ya resuelto el texto del mensaje de gracia: nunca sabe cuántos días faltaron, así
 // que no puede mostrarlo (sin culpa por construcción, R5).
 
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { TOTAL_DIAS_CICLO } from '../../dominio/ciclo';
 import type { Habito } from '../../dominio/configurar-habito';
-import { estilos as estilosComunes } from '../estilos';
+import { colores, espaciado, radios } from '../../tema';
+import { Boton } from '../ui/Boton';
+import { Icono } from '../ui/Icono';
+import { Texto } from '../ui/Texto';
 import { AnilloConstancia } from './AnilloConstancia';
 
 type Props = {
@@ -27,32 +30,47 @@ export function PantallaInicio({
 }: Props) {
   return (
     <View style={estilos.contenedor}>
-      <AnilloConstancia diasCumplidos={diasCumplidos} />
-      <Text style={estilos.dia}>
-        {diasCumplidos === 0
-          ? `Día 1 de ${TOTAL_DIAS_CICLO}`
-          : `${diasCumplidos} de ${TOTAL_DIAS_CICLO} días cumplidos`}
-      </Text>
-      <Text style={estilos.disciplina}>{habito.disciplina}</Text>
-      <Text style={estilos.ancla}>{`${habito.ancla} · ${habito.hora}`}</Text>
-      {mensajeDeGracia !== null && <Text style={estilos.gracia}>{mensajeDeGracia}</Text>}
-      {avisoRecordatorios}
-      <Pressable
-        accessibilityRole="button"
-        style={[estilosComunes.boton, estilos.boton]}
-        onPress={alEmpezarSesion}
-      >
-        <Text style={estilosComunes.textoBoton}>Hacer mi sesión de hoy</Text>
-      </Pressable>
+      <View style={estilos.cabecera}>
+        <Icono nombre="vela" color="flame" tamano={28} testID="icono-vela" />
+        <Texto variante="tituloGrande">Hoy</Texto>
+      </View>
+
+      <View style={estilos.centro}>
+        <AnilloConstancia diasCumplidos={diasCumplidos} tamano={176} />
+        <Texto variante="titularGrande" style={estilos.centrado}>
+          {habito.disciplina}
+        </Texto>
+        <View style={estilos.pildora}>
+          <Icono nombre="campana" tamano={16} color="onSecondaryContainer" />
+          <Texto variante="etiquetaMedia" color="onSecondaryContainer">
+            {`${habito.ancla} · ${habito.hora}`}
+          </Texto>
+        </View>
+        {mensajeDeGracia !== null && (
+          <Texto variante="cuerpoGrande" color="onSurfaceVariant" style={estilos.centrado}>
+            {mensajeDeGracia}
+          </Texto>
+        )}
+        {avisoRecordatorios}
+      </View>
+
+      <Boton texto="Hacer mi sesión de hoy" alPresionar={alEmpezarSesion} />
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
-  contenedor: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
-  dia: { fontSize: 20, fontWeight: '600' },
-  disciplina: { fontSize: 18 },
-  ancla: { fontSize: 15, color: '#5f6368', textAlign: 'center' },
-  gracia: { fontSize: 17, textAlign: 'center', color: '#1a5fb4', paddingHorizontal: 8 },
-  boton: { alignSelf: 'stretch', marginTop: 12 },
+  contenedor: { flex: 1, padding: espaciado.margenPagina, gap: espaciado.md },
+  cabecera: { flexDirection: 'row', alignItems: 'center', gap: espaciado.sm },
+  centro: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: espaciado.md },
+  centrado: { textAlign: 'center' },
+  pildora: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: espaciado.sm,
+    paddingHorizontal: espaciado.md,
+    paddingVertical: espaciado.sm,
+    borderRadius: radios.completo,
+    backgroundColor: colores.secondaryContainer,
+  },
 });

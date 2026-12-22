@@ -103,7 +103,7 @@ Escenario: El texto de hoy no repite el de ayer
 - **R15.** El texto de cada sesión sale de `contenidoDelDia(disciplina, nivel, diaDelCiclo)`. La disciplina es la del hábito configurado en HU-001.
 - **R16.** El contenido de esta parte es **de muestra**: 14 días × 3 niveles × 2 disciplinas, servido en **modo aleatorio**. El orden es una permutación por rondas de 14 textos con una semilla derivada del hábito (fecha del onboarding, disciplina, ancla y hora): dentro de una ronda no se repite ningún texto, y el último de una ronda tampoco coincide con el primero de la siguiente. El orden es fijo para cada persona, así que volver a entrar el mismo día da el mismo texto, pero no se puede adivinar el del día siguiente. El contenido real (66 días) se servirá en **modo secuencial** (la posición n es la pieza n). Cambiar de modo es un ajuste de configuración y no afecta a la pantalla ni a sus tests.
 - **R16b.** Los tres niveles de un mismo día comparten tema: el nivel solo cambia la extensión, no el texto elegido.
-- **R17.** El inicio ofrece "Hacer mi sesión de hoy". Con 0 días cumplidos muestra "Día 1 de 66"; con N ≥ 1, "N de 66 días cumplidos". El porcentaje del círculo es días cumplidos sobre 66, redondeado al entero más cercano (el anillo real es de HU-005).
+- **R17.** El inicio ofrece "Hacer mi sesión de hoy". Con 0 días cumplidos muestra "0 / 66 días"; con N ≥ 1, "N / 66 días". El porcentaje del círculo es días cumplidos sobre 66, redondeado al entero más cercano (el anillo real es de HU-005).
 
 ## 4. Contrato
 
