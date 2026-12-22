@@ -11,7 +11,7 @@ export const CANAL_RECORDATORIOS = 'recordatorios';
 
 // En Android 13 o superior el aviso del sistema solo aparece si ya existe un canal de
 // notificaciones (por verificar en un Android real), así que se crea antes de pedir el permiso.
-async function crearCanalDeAndroid(): Promise<void> {
+export async function crearCanalDeRecordatorios(): Promise<void> {
   if (Platform.OS !== 'android') {
     return;
   }
@@ -30,7 +30,7 @@ async function crearCanalDeAndroid(): Promise<void> {
 // Nunca lanza: si falla, el onboarding continúa igual (R6 de la spec).
 export async function solicitarPermisoNotificaciones(): Promise<boolean> {
   try {
-    await crearCanalDeAndroid();
+    await crearCanalDeRecordatorios();
     const respuesta = await Notifications.requestPermissionsAsync();
     return respuesta.granted;
   } catch {

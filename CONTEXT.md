@@ -11,7 +11,7 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 | Tarea en curso | feat/hu-004-recordatorio: recordatorios locales (HU-004), pasos B a E |
 | Última tarea cerrada | `chore/spike-notificaciones` (spike de recordatorios locales: resultados en iPhone, ADR-0002 aceptado y planificador de la ventana) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | HU-004, paso C: adaptador de expo-notifications que implementa ProgramadorDeAvisos (infraestructura); después la pantalla (paso D) y la conexión (paso E). Luego el rediseño de las pantallas (R3 y R4). Android sigue sin verificar |
+| Siguiente paso | HU-004, paso D: tarjeta de recordatorio en el inicio (oferta o ajustes) y cancelar el aviso de hoy al tocar Terminé; después la conexión en las rutas (paso E). Luego el rediseño de las pantallas (R3 y R4). Android sigue sin verificar |
 
 ---
 
