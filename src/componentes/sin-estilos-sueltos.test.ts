@@ -1,8 +1,17 @@
 // Las pantallas usan el tema: ni colores escritos a mano ni fontWeight (el peso ya viene en la
 // familia de la fuente). Revisa el código de src/componentes y src/app, sin los tests.
 
-import { readdirSync, readFileSync, statSync } from 'fs';
-import { join, sep } from 'path';
+// El proyecto no declara los tipos de Node (tsconfig usa solo los de jest), así que se tipa a mano
+// lo mínimo de `fs` y `path` que usa esta prueba.
+const { readdirSync, readFileSync, statSync } = jest.requireActual<{
+  readdirSync: (ruta: string) => string[];
+  readFileSync: (ruta: string, codificacion: 'utf8') => string;
+  statSync: (ruta: string) => { isDirectory: () => boolean };
+}>('fs');
+const { join, sep } = jest.requireActual<{
+  join: (...partes: string[]) => string;
+  sep: string;
+}>('path');
 
 function archivos(carpeta: string): string[] {
   return readdirSync(carpeta).flatMap((nombre) => {
@@ -14,7 +23,7 @@ function archivos(carpeta: string): string[] {
   });
 }
 
-const RAIZ = join(__dirname, '..');
+const RAIZ = join(process.cwd(), 'src'); // Jest corre desde la raíz del proyecto
 const CODIGO = [...archivos(join(RAIZ, 'componentes')), ...archivos(join(RAIZ, 'app'))];
 
 describe('estilos de las pantallas', () => {
