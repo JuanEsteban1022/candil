@@ -2,6 +2,7 @@
 // Recibe ya resuelto el texto del mensaje de gracia: nunca sabe cuántos días faltaron, así
 // que no puede mostrarlo (sin culpa por construcción, R5).
 
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { TOTAL_DIAS_CICLO } from '../../dominio/ciclo';
@@ -14,6 +15,7 @@ type Props = {
   diasCumplidos: number;
   mensajeDeGracia: string | null;
   alEmpezarSesion: () => void;
+  avisoRecordatorios?: ReactNode; // tarjeta de HU-004 (oferta o ajustes), si corresponde
 };
 
 export function PantallaInicio({
@@ -21,6 +23,7 @@ export function PantallaInicio({
   diasCumplidos,
   mensajeDeGracia,
   alEmpezarSesion,
+  avisoRecordatorios,
 }: Props) {
   return (
     <View style={estilos.contenedor}>
@@ -33,6 +36,7 @@ export function PantallaInicio({
       <Text style={estilos.disciplina}>{habito.disciplina}</Text>
       <Text style={estilos.ancla}>{`${habito.ancla} · ${habito.hora}`}</Text>
       {mensajeDeGracia !== null && <Text style={estilos.gracia}>{mensajeDeGracia}</Text>}
+      {avisoRecordatorios}
       <Pressable
         accessibilityRole="button"
         style={[estilosComunes.boton, estilos.boton]}

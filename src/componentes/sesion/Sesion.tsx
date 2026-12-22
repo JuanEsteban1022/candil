@@ -42,9 +42,19 @@ type Props = {
   contenido: ContenidoDelDia;
   hoy: () => string; // fecha local AAAA-MM-DD, evaluada en el momento de llamarla
   alVolver: () => void;
+  // HU-004 R6: se llama en cuanto el día queda registrado, con su fecha, para cancelar el aviso de
+  // ese día. No se espera ni puede romper la pantalla: un fallo aquí se ignora.
+  alCumplirDia?: (fecha: string) => void | Promise<void>;
 };
 
-export function Sesion({ habito, repositorio, contenido, hoy, alVolver }: Props) {
+export function Sesion({
+  habito,
+  repositorio,
+  contenido,
+  hoy,
+  alVolver,
+  alCumplirDia,
+}: Props) {
   const [estado, setEstado] = useState<Estado>({ tipo: 'cargando' });
   // Días cumplidos al abrir la sesión: de ahí sale el día del ciclo que lee el contenido (R9).
   const [diasAlAbrir, setDiasAlAbrir] = useState(0);
@@ -79,6 +89,17 @@ export function Sesion({ habito, repositorio, contenido, hoy, alVolver }: Props)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  function avisarDiaCumplido(fecha: string) {
+    if (!alCumplirDia) {
+      return;
+    }
+    try {
+      Promise.resolve(alCumplirDia(fecha)).catch(() => undefined);
+    } catch {
+      // Un fallo al cancelar el aviso no debe afectar al día ya registrado.
+    }
+  }
+
   async function terminar(nivel: Nivel) {
     if (guardandoRef.current) {
       return; // un doble toque no vuelve a guardar
@@ -96,6 +117,7 @@ export function Sesion({ habito, repositorio, contenido, hoy, alVolver }: Props)
       setError(resultado.mensaje);
       return;
     }
+    avisarDiaCumplido(resultado.dia.fecha);
     setEstado(
       resultado.nuevo
         ? {

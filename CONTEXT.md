@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | — |
-| Última tarea cerrada | `chore/spike-notificaciones` (spike de recordatorios locales: resultados en iPhone, ADR-0002 aceptado y planificador de la ventana) |
+| Tarea en curso | (ninguna; PR de `feat/hu-004-recordatorio` abierto, pendiente de prueba en iPhone y fusión) |
+| Última tarea cerrada | `feat/hu-004-recordatorio` (HU-004: recordatorios locales, tarjeta del inicio y cancelación al terminar) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Fusionar el PR #6; construir HU-004 (la spec está en `feat/hu-004-recordatorio`: rehacer esa rama sobre el nuevo `main`); después aplicar el rediseño a las pantallas (R3 y R4). Android sigue sin verificar |
+| Siguiente paso | Probar HU-004 en el iPhone y fusionar su PR; después el rediseño de las pantallas (R3 y R4). Android y la prueba de una noche siguen sin verificar |
 
 ---
 
@@ -46,22 +46,35 @@ Lo que apareció pero no es de la tarea actual.
 - Revisar los 39 avisos de `npm audit` (17 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). Incluyen un aviso moderado de `css-what`, que llega con `react-native-svg` (solo usamos `Svg` y `Circle`, no su análisis de CSS). No usar `npm audit fix --force`.
 - Definir `ios.bundleIdentifier` y `android.package` en `app.json` antes de la primera compilación para la beta.
 - **Verificar las citas bíblicas antes de publicar:** los 14 Salmos del banco de muestra (23, 121, 46, 91, 27, 34, 139, 42, 62, 103, 100, 63, 16 y 90) están escritos de memoria en la Reina-Valera 1909 (dominio público, ortografía actual). Comprobarlos literalmente contra una edición, en especial 34, 139 y 103. Algunos pasajes se recortaron (90:12, 14 y 16; 139:1-5, 23-24; 42:1, 2 y 5).
+- **HU-004 sin verificar en dispositivo:** prueba física completa en iPhone (oferta, permiso, banner con la app abierta, cancelación al tocar "Terminé" y regreso desde Ajustes). Android y la prueba de una noche completa (I del spike) también siguen pendientes.
+- **Cableado de las rutas de HU-004 sin test automático:** `_layout.tsx`, `index.tsx` y `sesion.tsx` solo pasan typecheck y bundle; los componentes, el hook y el dominio sí tienen pruebas.
 - **Android sin verificar:** HU-001 a HU-005 solo se han visto en un iPhone. Repetir la checklist en un Android real cuando haya uno. La ruta `src/app/sesion.tsx` no tiene test propio; se cubre con las pruebas de integración.
 - **Permiso de notificaciones en Android 13 o superior (sin verificar):** `solicitarPermisoNotificaciones` ahora crea el canal `recordatorios` (importancia por defecto) antes de pedir el permiso, con pruebas en rojo primero. Falta comprobar en un Android real que el aviso del sistema aparezca. La importancia de un canal ya creado no se puede subir desde la app; HU-004 programa sus avisos en ese mismo canal.
 - **Contenido real de 66 días** (396 piezas) y paso del contenido de muestra a `modo: 'secuencial'` en `src/app/sesion.tsx`. Si el contenido real se sirve en orden, el escenario de no repetir texto ya no aplica.
 - Si no se puede leer el historial al abrir la sesión, hoy se muestra como un día nuevo (podría ofrecer de nuevo el nivel a quien ya cumplió). Decidir si debe mostrar un error.
-- Definir qué ve el usuario en HU-004 si eligió "Ahora no" en el aviso previo al permiso y si se le vuelve a ofrecer el recordatorio.
 - Definir con precisión la métrica de recuperación (48 h): propuesta de fallo = día sin cumplir y retoma = día cumplido en los 2 días siguientes.
 - Definir el método de registro de las métricas y los eventos de RT-01 (sin datos sensibles ni creencias).
 - Definir la jurisdicción y el consentimiento para el registro anónimo de uso, y si el evento de la disciplina elegida debe enviarse.
 - Definir autor y plazo del contenido de los 66 días: 396 piezas (66 días × 3 niveles × 2 disciplinas). Bloquea HU-002.
-- Definir cuántos recordatorios máximos hay por día (HU-004).
 - Decidir si se parten HU-001 y HU-002 (INVEST: no son pequeñas) y si se estima HU-002 cuando el contenido esté definido.
 - Validar los supuestos de la ficha (una sola disciplina, ciclo de 66 días sin rachas punitivas, valor del nivel de 15 segundos).
 
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/hu-004-recordatorio · Recordatorios locales (HU-004) · 2026-12-22
+- Entregable: dominio de los recordatorios (`recordatorios.ts`: texto, plan de avisos, sincronización y cancelación), adaptador de `expo-notifications`, tarjeta del inicio (`AvisoRecordatorios`), cancelación del aviso al tocar "Terminé", resincronización al volver al primer plano (`useAlVolverAlPrimerPlano`), manejador de avisos al arrancar y términos nuevos en `docs/dominio.md`. 429 tests en 33 suites, typecheck, lint, build de Android, bundle de iOS y `expo-doctor` en verde.
+- Decisiones:
+  - Un rechazo del permiso que aún permite preguntar se trata como "denegado"; los errores del sistema se propagan desde el adaptador y el dominio los captura devolviendo `{ ok: false }`.
+  - La tarjeta del inicio no se puede descartar y no usa lenguaje de culpa; un fallo al programar no muestra errores y se reintenta al volver.
+  - Sin leer los días cumplidos no se programa nada, para no avisar de un día ya cumplido.
+  - La cancelación desde la sesión no se espera ni puede romper la pantalla; los PR del proyecto los fusiona la persona dueña.
+- Aprendí:
+  - Las pruebas de fuego (mutaciones) cazaron 11 + 2 tests sensibles; restaurar desde copias de seguridad evita dejar mutaciones en el código.
+  - En Jest 30 `restoreAllMocks` ya no reinicia los contadores de los espías: hace falta `clearAllMocks`.
+  - Adelantar el cableado mínimo de `index.tsx` en el paso D mantuvo cada commit compilando.
+- Pendiente: prueba física en iPhone, Android y prueba de una noche (ver Pendientes); cableado de rutas sin test automático.
 
 ### chore/spike-notificaciones · Spike de recordatorios locales y ADR-0002 · 2026-12-22
 - Entregable: `src/dominio/ventana-recordatorios.ts` (planificador puro de la ventana de avisos, con 9 tests), la guía y los resultados en `docs/spikes/notificaciones-locales.md` y `docs/adr/0002-recordatorios-locales.md` (aceptado). La pantalla de pruebas se usó y se retiró, junto con su enlace en `index.tsx`. `typecheck`, `lint`, bundles y `expo-doctor` sin errores.

@@ -20,3 +20,11 @@ export function fechaDeHora(hora: string): Date {
   fecha.setHours(horas, minutos, 0, 0);
   return fecha;
 }
+
+// Fecha AAAA-MM-DD y hora HH:MM, ambas locales, convertidas en el instante exacto (para programar
+// un aviso). Usa los componentes locales, no UTC.
+export function fechaYHoraADate(fecha: string, hora: string): Date {
+  const [anio, mes, dia] = fecha.split('-').map(Number);
+  const [horas, minutos] = hora.split(':').map(Number);
+  return new Date(anio, mes - 1, dia, horas, minutos, 0, 0);
+}

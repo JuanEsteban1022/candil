@@ -20,7 +20,10 @@ Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
 | Retomando *(nuevo)* | Situación en que hoy no está cumplido y pasó al menos un día completo sin sesión desde el último día cumplido (o desde el onboarding si nunca cumplió). Se calcula dentro del dominio y la interfaz nunca ve cuántos días fueron | Cumplió el 2027-01-05 y hoy es el 2027-01-09 |
 | Micro-cierre emocional | Toque opcional al terminar la sesión para marcar cómo se siente el usuario. Se guarda en el día que se cumplió, la primera emoción gana y solo vive en el dispositivo | "Agradecido" |
 | Emoción | Una de tres opciones del micro-cierre | En paz, Agradecido, Fortalecido |
-| Recordatorio | Notificación local a la hora del ancla, que no se envía si el día ya está cumplido | "Antes de dormir, abre Candil" |
+| Recordatorio | Notificación local a la hora del ancla, con el título "Candil" y la frase del ancla seguida de ", abre Candil". Hay uno por día y nunca un segundo aviso; no se envía si el día ya está cumplido y se cancela en cuanto se toca "Terminé" | "Antes de dormir, abre Candil" |
+| Ventana de avisos *(nuevo)* | Los recordatorios de los próximos 30 días, contando hoy, cada uno con identificador `recordatorio-AAAA-MM-DD`. Se cancela todo y se reprograma al abrir la app, al volver al primer plano y al cumplir un día; no depende de lo que quedó programado antes | Del 2027-01-05 al 2027-02-03 |
+| Aviso de reactivación *(nuevo)* | Un último aviso, 30 días después de hoy y a la hora del ancla, para quien no abre la app durante la ventana. Su texto es "Aquí sigues tú. Abre Candil cuando quieras: tu progreso te espera." | `reactivacion-2027-02-04` |
+| Estado del permiso *(nuevo)* | Situación del permiso de notificaciones: concedido (se programan los avisos), sin preguntar o tras "Ahora no" (el inicio ofrece activarlo) o denegado (el inicio lleva a los ajustes). Un rechazo que aún permite preguntar cuenta como denegado | "denegado" |
 | Mensaje de gracia | Texto de retorno tras días sin cumplir, sin culpa ni contadores | "Cada día cuenta. Empieza hoy con 15 segundos." |
 | Onboarding | Configuración inicial: disciplina, ancla y hora | Daniela, 2027-01-04 |
 | Registro anónimo de uso (RT-01) | Eventos básicos de uso y retención con un ID anónimo, sin datos sensibles | `DiaCumplido` |

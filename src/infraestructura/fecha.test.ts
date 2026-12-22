@@ -1,6 +1,6 @@
 // Ayudantes de fecha y hora locales (el dominio recibe fechas como texto).
 
-import { fechaDeHora, fechaLocal, horaDeFecha } from './fecha';
+import { fechaDeHora, fechaLocal, fechaYHoraADate, horaDeFecha } from './fecha';
 
 describe('fechaLocal', () => {
   test('da la fecha local como AAAA-MM-DD', () => {
@@ -26,5 +26,31 @@ describe('fechaDeHora', () => {
 
     expect(fecha.getHours()).toBe(6);
     expect(fecha.getMinutes()).toBe(50);
+  });
+});
+
+describe('fechaYHoraADate', () => {
+  test('convierte una fecha AAAA-MM-DD y una hora HH:MM en una fecha local exacta', () => {
+    const fecha = fechaYHoraADate('2027-01-05', '06:50');
+
+    expect(fecha.getTime()).toBe(new Date(2027, 0, 5, 6, 50, 0, 0).getTime());
+  });
+
+  test('usa los componentes locales, no UTC', () => {
+    const fecha = fechaYHoraADate('2027-02-04', '22:30');
+
+    expect(fecha.getFullYear()).toBe(2027);
+    expect(fecha.getMonth()).toBe(1);
+    expect(fecha.getDate()).toBe(4);
+    expect(fecha.getHours()).toBe(22);
+    expect(fecha.getMinutes()).toBe(30);
+    expect(fecha.getSeconds()).toBe(0);
+  });
+
+  test('es la inversa de fechaLocal y horaDeFecha', () => {
+    const fecha = fechaYHoraADate('2027-12-31', '00:05');
+
+    expect(fechaLocal(fecha)).toBe('2027-12-31');
+    expect(horaDeFecha(fecha)).toBe('00:05');
   });
 });
