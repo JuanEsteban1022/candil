@@ -9,10 +9,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Sesion } from '../componentes/sesion/Sesion';
 import type { Habito } from '../dominio/configurar-habito';
 import type { ContenidoDelDia } from '../dominio/contenido';
-import { semillaDeHabito } from '../dominio/orden-del-contenido';
 import { cancelarRecordatorioDelDia } from '../dominio/recordatorios';
-import { crearContenidoDelDia } from '../infraestructura/contenido';
-import { BANCO_DE_MUESTRA } from '../infraestructura/contenido-de-muestra';
+import { crearContenidoActivo } from '../infraestructura/contenido-activo';
 import { fechaLocal } from '../infraestructura/fecha';
 import { programadorDeAvisos } from '../infraestructura/programador-compartido';
 import { RepositorioDiasCumplidosAsyncStorage } from '../infraestructura/repositorio-dias-cumplidos-asyncstorage';
@@ -22,13 +20,11 @@ import { colores } from '../tema';
 const repositorioHabito = new RepositorioHabitoAsyncStorage();
 const repositorioDias = new RepositorioDiasCumplidosAsyncStorage();
 
-// Contenido de muestra en orden propio de cada persona. Con el contenido real de 66 días
-// se cambia a `modo: 'secuencial'`; la pantalla no se entera (spec R16).
+// Contenido de las sesiones (specs/contenido-real): el real de 66 días, en modo secuencial, cuando
+// está completo y revisado; mientras tanto, el de muestra en orden propio de cada persona. La
+// pantalla no se entera (HU-002 R15).
 function contenidoDe(habito: Habito): ContenidoDelDia {
-  return crearContenidoDelDia(BANCO_DE_MUESTRA, {
-    modo: 'aleatorio',
-    semilla: semillaDeHabito(habito),
-  });
+  return crearContenidoActivo(habito);
 }
 
 export default function RutaSesion() {

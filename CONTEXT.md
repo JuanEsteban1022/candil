@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `feat/hu-006-cambiar-hora` abierto, pendiente de revisión y fusión) |
-| Última tarea cerrada | `feat/hu-006-cambiar-hora` (HU-006: cambiar la hora del recordatorio desde Ajustes) |
+| Tarea en curso | (ninguna; PR de `feat/contenido-real-estructura` abierto, pendiente de revisión y fusión) |
+| Última tarea cerrada | `feat/contenido-real-estructura` (estructura, validación y activación automática del contenido real de 66 días) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Probar en el iPhone el rediseño, HU-004 y HU-006, y fusionar el PR. Luego, según tus decisiones: contenido real de 66 días (autor, revisión y plazo), RT-01 (destino, consentimiento y métrica de 48 h) y un Android para probar. Android sigue sin verificar |
+| Siguiente paso | Fusionar el PR. En paralelo, tus decisiones: autor, revisión pastoral y plazo del contenido (396 piezas, con la guía de `docs/contenido/`), RT-01 y un Android para probar. Cuando haya textos: escribirlos, marcarlos `revisado` y correr `npm run contenido:validar`. Android sigue sin verificar |
 
 ---
 
@@ -51,18 +51,32 @@ Lo que apareció pero no es de la tarea actual.
 - **Rediseño sin verificar a ojo:** las pantallas nuevas solo se probaron con tests; falta verlas en un iPhone (espaciados, fuentes, el tamaño del anillo) y en Android (íconos, tarjetas con textos largos y fuentes de sistema grandes). La tarjeta de lectura con el texto de 5 minutos hace scroll: confirmar que se lee bien.
 - **Android sin verificar:** HU-001 a HU-005 solo se han visto en un iPhone. Repetir la checklist en un Android real cuando haya uno. La ruta `src/app/sesion.tsx` no tiene test propio; se cubre con las pruebas de integración.
 - **Permiso de notificaciones en Android 13 o superior (sin verificar):** `solicitarPermisoNotificaciones` ahora crea el canal `recordatorios` (importancia por defecto) antes de pedir el permiso, con pruebas en rojo primero. Falta comprobar en un Android real que el aviso del sistema aparezca. La importancia de un canal ya creado no se puede subir desde la app; HU-004 programa sus avisos en ese mismo canal.
-- **Contenido real de 66 días** (396 piezas) y paso del contenido de muestra a `modo: 'secuencial'` en `src/app/sesion.tsx`. Si el contenido real se sirve en orden, el escenario de no repetir texto ya no aplica.
+- **Contenido real de 66 días (396 piezas):** la estructura, la validación y la activación automática ya están hechas (plantilla vacía, `npm run contenido:validar`, guía en `docs/contenido/guia-de-autoria.md`). Falta **escribirlo y revisarlo**: al estar todo completo, válido y revisado, la app lo usa sola en modo secuencial. Con el contenido real en orden, el escenario de no repetir texto de la muestra ya no aplica. Faltan decidir los rangos de extensión finales cuando haya autor.
 - Si no se puede leer el historial al abrir la sesión, hoy se muestra como un día nuevo (podría ofrecer de nuevo el nivel a quien ya cumplió). Decidir si debe mostrar un error.
 - Definir con precisión la métrica de recuperación (48 h): propuesta de fallo = día sin cumplir y retoma = día cumplido en los 2 días siguientes.
 - Definir el método de registro de las métricas y los eventos de RT-01 (sin datos sensibles ni creencias).
 - Definir la jurisdicción y el consentimiento para el registro anónimo de uso, y si el evento de la disciplina elegida debe enviarse.
-- Definir autor y plazo del contenido de los 66 días: 396 piezas (66 días × 3 niveles × 2 disciplinas). Bloquea HU-002.
+- Definir autor, revisión pastoral y plazo del contenido de los 66 días (396 piezas). Es la decisión de producto que más pesa para la beta; la estructura ya está lista.
 - Decidir si se parten HU-001 y HU-002 (INVEST: no son pequeñas) y si se estima HU-002 cuando el contenido esté definido.
 - Validar los supuestos de la ficha (una sola disciplina, ciclo de 66 días sin rachas punitivas, valor del nivel de 15 segundos).
 
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/contenido-real-estructura · Estructura del contenido real de 66 días · 2026-12-22
+- Entregable: spec `specs/contenido-real/spec.md`; validador del dominio (`contenido-real.ts`: estructura, textos completos, extensión creciente, repetidos, lenguaje de culpa, marcadores, citas de los Salmos y revisión como errores; longitud por nivel y Salmo repetido como avisos); plantilla JSON vacía de los 66 días por disciplina; `crearContenidoActivo` (real en modo secuencial solo si está completo y revisado, si no la muestra); `npm run contenido:validar` y `npm run contenido:plantilla`; guía de autoría en `docs/contenido/`. 660 tests en 47 suites, typecheck, lint, build de Android, bundle de iOS y `expo-doctor` en verde.
+- Decisiones:
+  - JSON en el repositorio como fuente única; el CSV de apoyo se hará solo si quien escribe no usa JSON.
+  - Longitud por nivel como aviso con rangos amplios (15 s: 8 a 40; 1 min: 30 a 160; 5 min: 60 a 700 palabras), para ajustar cuando haya autor.
+  - Salmos en Reina-Valera 1909 y la misma referencia no se repite entre días; el mismo Salmo con otros versículos es solo un aviso.
+  - Activación automática, todo o nada: nunca se mezcla el contenido real con el de muestra.
+  - Una cita ausente es `REFERENCIA_FALTANTE` (pendiente, como un texto vacío) y una mal escrita es `REFERENCIA_INVALIDA`: así el informe no lista 66 errores con la plantilla vacía.
+  - "culpa" y "castig…" se rechazan salvo en la expresión de gracia "sin culpa" o "sin castigo".
+- Aprendí:
+  - Un validador que solo importa tipos puede ejecutarse directamente con Node (22.18 o superior) sin compilar ni añadir dependencias.
+  - Prettier no está configurado en el proyecto: se reformatea solo lo propio, con comillas simples y 100 columnas.
+- Pendiente: escribir y revisar los 396 textos y las 66 citas (decisión de producto); verificar las citas literalmente contra la Reina-Valera 1909 al marcar `revisado`; ajustar los rangos de extensión.
 
 ### feat/hu-006-cambiar-hora · Cambiar la hora del recordatorio (HU-006) · 2026-12-22
 - Entregable: dominio `cambiarHoraDelRecordatorio`, pantalla Ajustes con el selector de hora y "Guardar", botón de ajustes en el inicio, hook `useHabitoVigente` (el inicio relee el hábito al recuperar el foco), botón de ícono reutilizable, spec `specs/HU-006/spec.md` y la historia con 11 escenarios. 533 tests en 43 suites, typecheck, lint, build de Android, bundle de iOS y `expo-doctor` en verde.

@@ -10,6 +10,8 @@
     "test": "jest --passWithNoTests",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
+    "contenido:validar": "node scripts/validar-contenido.mjs",
+    "contenido:plantilla": "node scripts/generar-plantilla-contenido.mjs",
     "build": "tsc --noEmit && expo export --platform android"
   },
   "dependencies": {
