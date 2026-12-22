@@ -138,6 +138,7 @@ Escenario: Una racha de días sin cumplir es un solo fallo
 - Montar el servicio y la tabla (decisión y trabajo fuera del código de la app).
 - Borrar datos ya enviados (pendiente de la jurisdicción).
 - Medir si alguien abandona "por culpa" (solo se mide si vuelve).
+- Qué ocurre con los fallos después de completar el ciclo de 66 días cumplidos (Should #9 del PRD).
 
 ## 6. Preguntas abiertas
 - Confirmar el destino (ADR-0003), las definiciones de las métricas y el opt-in.
