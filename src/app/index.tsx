@@ -2,7 +2,7 @@
 // gracia; si no, el onboarding. Los componentes viven en src/componentes: en Expo Router cada
 // archivo de src/app es una ruta.
 
-import { Link, useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -73,15 +73,6 @@ export default function Inicio() {
           solicitarPermiso={solicitarPermisoNotificaciones}
           alCompletar={setHabito}
         />
-      )}
-      {/* Solo en desarrollo; se elimina al terminar el spike de notificaciones. */}
-      {__DEV__ && (
-        <Link
-          href="/spike-notificaciones"
-          style={{ padding: 16, textAlign: 'center', color: '#5f6368' }}
-        >
-          Spike de notificaciones (solo desarrollo)
-        </Link>
       )}
     </SafeAreaView>
   );
