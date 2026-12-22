@@ -1,6 +1,8 @@
 // Días cumplidos de HU-002 (parte a). Dominio puro: no depende de React, React Native ni Expo.
 // Reglas: specs/HU-002/spec.md. Términos: docs/dominio.md.
 
+import type { Disciplina } from './configurar-habito';
+
 export type Nivel = '15 segundos' | '1 minuto' | '5 minutos';
 
 // Micro-cierre emocional de HU-003. Vive solo en el dispositivo y nunca se envía en RT-01.
@@ -9,6 +11,9 @@ export type Emocion = 'En paz' | 'Agradecido' | 'Fortalecido';
 export type DiaCumplido = {
   fecha: string; // AAAA-MM-DD, fecha local del momento de "Terminé"
   nivel: Nivel;
+  // HU-007: la disciplina con la que se hizo el día. Opcional: los días guardados antes de HU-007
+  // no la tienen y se leen como la habitual. Nunca se envía en RT-01.
+  disciplina?: Disciplina;
   emocion?: Emocion; // opcional: los días guardados antes de HU-003 no la tienen
 };
 
@@ -48,13 +53,14 @@ export const MENSAJES_REGISTRO: Record<ErrorRegistro, string> = {
 
 // `hoy` es la fecha local del momento en que se toca "Terminé" (R3): lo calcula quien llama.
 export async function registrarDiaCumplido(
-  entrada: { nivel: Nivel },
+  entrada: { nivel: Nivel; disciplina?: Disciplina },
   contexto: { repositorio: RepositorioDiasCumplidos; hoy: string },
 ): Promise<ResultadoRegistro> {
   try {
     const guardado = await contexto.repositorio.guardarSiNoExiste({
       fecha: contexto.hoy,
       nivel: entrada.nivel,
+      ...(entrada.disciplina ? { disciplina: entrada.disciplina } : {}),
     });
     return {
       ok: true,

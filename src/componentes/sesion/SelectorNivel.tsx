@@ -3,8 +3,11 @@
 
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import type { Disciplina } from '../../dominio/configurar-habito';
 import type { Nivel } from '../../dominio/dias-cumplidos';
+import { otraDisciplina } from '../../dominio/disciplina-de-hoy';
 import { AREA_TACTIL_MINIMA, colores, espaciado, radios } from '../../tema';
+import { Boton } from '../ui/Boton';
 import { Icono } from '../ui/Icono';
 import { Texto } from '../ui/Texto';
 
@@ -14,10 +17,28 @@ const NIVELES: { nivel: Nivel; insignia: string; subtitulo: string }[] = [
   { nivel: '5 minutos', insignia: '5m', subtitulo: 'Tiempo profundo' },
 ];
 
-export function SelectorNivel({ alElegir }: { alElegir: (nivel: Nivel) => void }) {
+// HU-007 R6: el texto del enlace nombra la disciplina que se ofrece, que es la otra de la de hoy.
+const TEXTO_PARA_CAMBIAR: Record<Disciplina, string> = {
+  'Lectura de un Salmo': 'Hoy prefiero leer un Salmo',
+  'Oración guiada': 'Hoy prefiero orar',
+};
+
+type Props = {
+  alElegir: (nivel: Nivel) => void;
+  disciplinaDeHoy: Disciplina;
+  habitual: Disciplina;
+  alCambiarDisciplina: () => void;
+};
+
+export function SelectorNivel({ alElegir, disciplinaDeHoy, habitual, alCambiarDisciplina }: Props) {
   return (
     <View style={estilos.contenedor}>
       <Texto variante="titularGrande">¿Cómo está tu día?</Texto>
+      {disciplinaDeHoy !== habitual && (
+        <Texto variante="etiquetaGrande" color="secondary">
+          {`Hoy: ${disciplinaDeHoy}`}
+        </Texto>
+      )}
       {NIVELES.map(({ nivel, insignia, subtitulo }) => (
         <Pressable
           key={nivel}
@@ -37,6 +58,11 @@ export function SelectorNivel({ alElegir }: { alElegir: (nivel: Nivel) => void }
           <Icono nombre="flecha" color="primary" />
         </Pressable>
       ))}
+      <Boton
+        texto={TEXTO_PARA_CAMBIAR[otraDisciplina(disciplinaDeHoy)]}
+        variante="texto"
+        alPresionar={alCambiarDisciplina}
+      />
     </View>
   );
 }

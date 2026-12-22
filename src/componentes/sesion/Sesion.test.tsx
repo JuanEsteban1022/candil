@@ -111,6 +111,7 @@ describe('HU-002 (b) · Sesión diaria', () => {
     expect((await repositorio.obtenerTodos()).pop()).toEqual({
       fecha: '2027-01-06',
       nivel: '15 segundos',
+      disciplina: 'Oración guiada',
     });
   });
 
@@ -132,6 +133,7 @@ describe('HU-002 (b) · Sesión diaria', () => {
     expect((await repositorio.obtenerTodos()).pop()).toEqual({
       fecha: '2027-01-09',
       nivel: '5 minutos',
+      disciplina: 'Lectura de un Salmo',
     });
   });
 
@@ -165,7 +167,7 @@ describe('HU-002 (b) · Sesión diaria', () => {
 
     expect(await screen.findByText('Día cumplido')).toBeTruthy();
     expect(await repositorio.obtenerTodos()).toEqual([
-      { fecha: '2027-01-11', nivel: '5 minutos' },
+      { fecha: '2027-01-11', nivel: '5 minutos', disciplina: 'Oración guiada' },
     ]);
   });
 
@@ -179,7 +181,7 @@ describe('HU-002 (b) · Sesión diaria', () => {
 
     expect(await screen.findByText('Llevas 1 de 66 días')).toBeTruthy();
     expect(await repositorio.obtenerTodos()).toEqual([
-      { fecha: '2027-01-08', nivel: '1 minuto' },
+      { fecha: '2027-01-08', nivel: '1 minuto', disciplina: 'Oración guiada' },
     ]);
   });
 
@@ -307,7 +309,7 @@ describe('HU-003 · Micro-cierre emocional en la sesión', () => {
     expect(await screen.findByText('Gracias por este momento.')).toBeTruthy();
     expect(screen.getByText('Día cumplido')).toBeTruthy();
     expect(await repositorio.obtenerTodos()).toEqual([
-      { fecha: '2027-01-07', nivel: '1 minuto', emocion: 'Agradecido' },
+      { fecha: '2027-01-07', nivel: '1 minuto', disciplina: 'Oración guiada', emocion: 'Agradecido' },
     ]);
   });
 
@@ -320,7 +322,7 @@ describe('HU-003 · Micro-cierre emocional en la sesión', () => {
     await unmount();
 
     expect(await repositorio.obtenerTodos()).toEqual([
-      { fecha: '2027-01-08', nivel: '15 segundos' },
+      { fecha: '2027-01-08', nivel: '15 segundos', disciplina: 'Oración guiada' },
     ]);
   });
 
@@ -353,7 +355,7 @@ describe('HU-003 · Micro-cierre emocional en la sesión', () => {
 
     expect(await screen.findByText('Gracias por este momento.')).toBeTruthy();
     expect(await repositorio.obtenerTodos()).toEqual([
-      { fecha: '2027-01-08', nivel: '1 minuto', emocion: 'En paz' },
+      { fecha: '2027-01-08', nivel: '1 minuto', disciplina: 'Oración guiada', emocion: 'En paz' },
     ]);
   });
 
@@ -378,7 +380,7 @@ describe('HU-003 · Micro-cierre emocional en la sesión', () => {
     expect(screen.getByText('Día cumplido')).toBeTruthy(); // el día sigue cumplido
     expect(screen.getByText('Fortalecido')).toBeTruthy(); // y se puede reintentar
     expect(await base.obtenerTodos()).toEqual([
-      { fecha: '2027-01-08', nivel: '15 segundos' },
+      { fecha: '2027-01-08', nivel: '15 segundos', disciplina: 'Oración guiada' },
     ]);
 
     await user.press(screen.getByText('Fortalecido'));
@@ -397,7 +399,7 @@ describe('HU-003 · Micro-cierre emocional en la sesión', () => {
 
     expect(await screen.findByText('Gracias por este momento.')).toBeTruthy();
     expect(await repositorio.obtenerTodos()).toEqual([
-      { fecha: '2027-01-10', nivel: '5 minutos', emocion: 'Agradecido' },
+      { fecha: '2027-01-10', nivel: '5 minutos', disciplina: 'Oración guiada', emocion: 'Agradecido' },
     ]);
   });
 

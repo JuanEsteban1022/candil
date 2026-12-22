@@ -7,8 +7,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
 import { diaDelCiclo } from '../../dominio/ciclo';
-import type { Habito } from '../../dominio/configurar-habito';
+import type { Disciplina, Habito } from '../../dominio/configurar-habito';
 import type { ContenidoDelDia } from '../../dominio/contenido';
+import { disciplinaDelDia, otraDisciplina } from '../../dominio/disciplina-de-hoy';
 import {
   registrarDiaCumplido,
   registrarEmocion,
@@ -58,6 +59,9 @@ export function Sesion({
   const [estado, setEstado] = useState<Estado>({ tipo: 'cargando' });
   // Días cumplidos al abrir la sesión: de ahí sale el día del ciclo que lee el contenido (R9).
   const [diasAlAbrir, setDiasAlAbrir] = useState(0);
+  // HU-007: la disciplina de esta sesión. Empieza en la habitual y solo vive mientras la sesión
+  // está abierta: no se guarda, y salir sin "Terminé" no deja rastro (R8).
+  const [disciplinaDeHoy, setDisciplinaDeHoy] = useState<Disciplina>(habito.disciplina);
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const guardandoRef = useRef(false);
@@ -108,7 +112,7 @@ export function Sesion({
     setGuardando(true);
     setError(null);
     const resultado = await registrarDiaCumplido(
-      { nivel },
+      { nivel, disciplina: disciplinaDeHoy },
       { repositorio, hoy: hoy() },
     );
     guardandoRef.current = false;
@@ -165,6 +169,9 @@ export function Sesion({
     case 'eligiendo':
       return (
         <SelectorNivel
+          disciplinaDeHoy={disciplinaDeHoy}
+          habitual={habito.disciplina}
+          alCambiarDisciplina={() => setDisciplinaDeHoy(otraDisciplina(disciplinaDeHoy))}
           alElegir={(nivel) => {
             setError(null);
             setEstado({ tipo: 'leyendo', nivel });
@@ -174,11 +181,11 @@ export function Sesion({
     case 'leyendo':
       return (
         <LecturaSesion
-          cabecera={`${habito.disciplina} · ${estado.nivel}`}
+          cabecera={`${disciplinaDeHoy} · ${estado.nivel}`}
           etiqueta={`Día ${diaDelCiclo(diasAlAbrir)} · ${habito.ancla}`}
           alVolver={alVolver}
           texto={
-            contenido(habito.disciplina, estado.nivel, diaDelCiclo(diasAlAbrir)).texto
+            contenido(disciplinaDeHoy, estado.nivel, diaDelCiclo(diasAlAbrir)).texto
           }
           guardando={guardando}
           error={error}
@@ -207,7 +214,7 @@ export function Sesion({
           // El texto que leyó hoy es el del día del ciclo anterior a contar hoy.
           texto={
             contenido(
-              habito.disciplina,
+              disciplinaDelDia(estado.dia, habito),
               estado.dia.nivel,
               diaDelCiclo(estado.diasCumplidos - 1),
             ).texto

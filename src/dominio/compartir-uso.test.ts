@@ -175,6 +175,23 @@ describe('enviarUsoSiCorresponde', () => {
     }
   });
 
+  test('HU-007 R13: la disciplina de cada día tampoco viaja en la foto', async () => {
+    const c = contexto();
+    c.almacen.consentimiento = 'aceptado';
+    const dias: DiaCumplido[] = [
+      { fecha: '2027-01-05', nivel: '1 minuto', disciplina: 'Oración guiada' },
+      { fecha: '2027-01-06', nivel: '5 minutos', disciplina: 'Lectura de un Salmo' },
+    ];
+
+    await enviarUsoSiCorresponde(entrada(dias), c.contexto);
+
+    expect(JSON.stringify(c.enviador.enviadas)).not.toMatch(/Oración guiada|Lectura de un Salmo|disciplina/);
+    expect(c.enviador.enviadas[0].dias).toEqual([
+      { fecha: '2027-01-05', nivel: '1 minuto' },
+      { fecha: '2027-01-06', nivel: '5 minutos' },
+    ]);
+  });
+
   test.each([null, 'rechazado'] as const)(
     'Escenario: con el consentimiento %p no envía nada ni crea un ID',
     async (consentimiento) => {
