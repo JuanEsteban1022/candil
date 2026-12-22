@@ -48,13 +48,19 @@ describe('semillaDeHabito', () => {
 
   test.each([
     ['disciplina', { disciplina: 'Lectura de un Salmo' as const }],
-    ['ancla', { ancla: 'Antes de dormir' }],
-    ['hora', { hora: '07:00' }],
     ['fecha de onboarding', { fechaOnboarding: '2027-01-05' }],
   ])('cambia si cambia la %s', (_nombre, cambio) => {
     expect(semillaDeHabito({ ...habito, ...cambio })).not.toBe(
       semillaDeHabito(habito),
     );
+  });
+
+  // HU-006 R11: editar la hora (o, más adelante, el ancla) no reordena el contenido.
+  test.each([
+    ['hora', { hora: '07:30' }],
+    ['ancla', { ancla: 'Antes de dormir' }],
+  ])('no cambia si cambia la %s', (_nombre, cambio) => {
+    expect(semillaDeHabito({ ...habito, ...cambio })).toBe(semillaDeHabito(habito));
   });
 });
 
