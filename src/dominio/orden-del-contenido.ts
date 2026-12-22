@@ -20,10 +20,10 @@ export function semillaDe(texto: string): number {
 }
 
 // La semilla de una persona sale de su hábito (HU-002 R16): no hace falta guardar nada más.
-// Solo usa la fecha de onboarding y la disciplina: editar la hora o el ancla no reordena los
-// textos ni repite uno ya leído (HU-006 R11).
+// Solo usa la fecha de onboarding: editar la hora, el ancla o la disciplina habitual no reordena
+// los textos ni repite uno ya leído (HU-006 R11 y HU-007 R12).
 export function semillaDeHabito(habito: Habito): number {
-  return semillaDe([habito.fechaOnboarding, habito.disciplina].join('|'));
+  return semillaDe(habito.fechaOnboarding);
 }
 
 // Generador pseudoaleatorio determinista (mulberry32): devuelve números en [0, 1).

@@ -57,7 +57,8 @@ describe('Onboarding · rediseño', () => {
         'Sin cuentas ni rachas que castigan. Todo se guarda solo en tu teléfono.',
       ),
     ).toBeTruthy();
-    expect(screen.getByText('Solo una a la vez')).toBeTruthy();
+    expect(screen.getByText('Esta será tu habitual')).toBeTruthy();
+    expect(screen.queryByText('Solo una a la vez')).toBeNull();
   });
 
   test('las disciplinas son tarjetas con ícono y descripción, y marcan la elegida', async () => {

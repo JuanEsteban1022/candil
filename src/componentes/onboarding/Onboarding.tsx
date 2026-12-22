@@ -131,7 +131,7 @@ export function Onboarding({
             <View style={estilos.fila}>
               <Texto variante="tituloMedio">¿Qué quieres cultivar?</Texto>
               <Texto variante="etiquetaMedia" color="onSurfaceVariant">
-                Solo una a la vez
+                Esta será tu habitual
               </Texto>
             </View>
             {DISCIPLINAS.map((d) => (
