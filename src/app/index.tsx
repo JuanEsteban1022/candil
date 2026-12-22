@@ -4,7 +4,7 @@
 
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, Linking, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ContenedorInicio } from '../componentes/inicio/ContenedorInicio';
@@ -12,11 +12,13 @@ import { Onboarding } from '../componentes/onboarding/Onboarding';
 import type { Habito } from '../dominio/configurar-habito';
 import { fechaLocal } from '../infraestructura/fecha';
 import { solicitarPermisoNotificaciones } from '../infraestructura/permiso-notificaciones';
+import { ProgramadorDeAvisosExpo } from '../infraestructura/programador-de-avisos-expo';
 import { RepositorioDiasCumplidosAsyncStorage } from '../infraestructura/repositorio-dias-cumplidos-asyncstorage';
 import { RepositorioHabitoAsyncStorage } from '../infraestructura/repositorio-habito-asyncstorage';
 
 const repositorio = new RepositorioHabitoAsyncStorage();
 const repositorioDias = new RepositorioDiasCumplidosAsyncStorage();
+const programador = new ProgramadorDeAvisosExpo();
 
 export default function Inicio() {
   const router = useRouter();
@@ -65,6 +67,11 @@ export default function Inicio() {
           hoy={fechaLocal}
           version={version}
           alEmpezarSesion={() => router.push('/sesion')}
+          programador={programador}
+          solicitarPermiso={solicitarPermisoNotificaciones}
+          abrirAjustes={() => {
+            Linking.openSettings().catch(() => undefined);
+          }}
         />
       ) : (
         <Onboarding

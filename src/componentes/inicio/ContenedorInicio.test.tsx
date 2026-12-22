@@ -5,6 +5,7 @@ import { render, screen, userEvent } from '@testing-library/react-native';
 
 import type { Habito } from '../../dominio/configurar-habito';
 import type { DiaCumplido, RepositorioDiasCumplidos } from '../../dominio/dias-cumplidos';
+import { ProgramadorEnMemoria } from '../../pruebas/programador-en-memoria';
 import { ContenedorInicio } from './ContenedorInicio';
 
 const GRACIA = 'Cada día cuenta. Empieza hoy con 15 segundos.';
@@ -38,6 +39,9 @@ function inicio(opciones: {
       hoy={() => opciones.hoy}
       version={opciones.version ?? 0}
       alEmpezarSesion={opciones.alEmpezarSesion ?? jest.fn()}
+      programador={new ProgramadorEnMemoria('concedido')}
+      solicitarPermiso={async () => true}
+      abrirAjustes={jest.fn()}
     />
   );
 }
