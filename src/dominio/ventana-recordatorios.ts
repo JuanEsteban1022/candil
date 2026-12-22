@@ -5,6 +5,8 @@
 // individuales, uno por día, y se cancela el de hoy al cumplir. La ventana se recalcula al abrir
 // la app y al cumplir un día.
 
+import { sumarDias } from './fechas';
+
 export type RecordatorioPlanificado = {
   id: string; // determinista por fecha: permite cancelarlo sin guardar nada más
   fecha: string; // AAAA-MM-DD, fecha local
@@ -13,14 +15,6 @@ export type RecordatorioPlanificado = {
 
 export function idRecordatorio(fecha: string): string {
   return `recordatorio-${fecha}`;
-}
-
-// Suma días a una fecha AAAA-MM-DD sin depender de la zona horaria del dispositivo.
-export function sumarDias(fecha: string, dias: number): string {
-  const [anio, mes, dia] = fecha.split('-').map(Number);
-  const resultado = new Date(Date.UTC(anio, mes - 1, dia + dias));
-  const dos = (n: number) => String(n).padStart(2, '0');
-  return `${resultado.getUTCFullYear()}-${dos(resultado.getUTCMonth() + 1)}-${dos(resultado.getUTCDate())}`;
 }
 
 export function planificarRecordatorios(entrada: {

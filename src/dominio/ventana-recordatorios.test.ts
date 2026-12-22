@@ -2,23 +2,9 @@
 // Regla de HU-004: no se envía recordatorio si el día ya está cumplido.
 // Se programan avisos individuales por día (no uno repetido), para poder cancelar el de hoy.
 
-import { idRecordatorio, planificarRecordatorios, sumarDias } from './ventana-recordatorios';
+import { idRecordatorio, planificarRecordatorios } from './ventana-recordatorios';
 
-describe('sumarDias', () => {
-  test('suma días dentro del mes', () => {
-    expect(sumarDias('2027-01-05', 2)).toBe('2027-01-07');
-  });
-
-  test('cruza el fin de mes y de año', () => {
-    expect(sumarDias('2027-01-30', 3)).toBe('2027-02-02');
-    expect(sumarDias('2027-12-31', 1)).toBe('2028-01-01');
-  });
-
-  test('respeta los años bisiestos', () => {
-    expect(sumarDias('2028-02-28', 1)).toBe('2028-02-29');
-    expect(sumarDias('2027-02-28', 1)).toBe('2027-03-01');
-  });
-});
+// `sumarDias` vive en fechas.ts y se prueba en fechas.test.ts.
 
 describe('idRecordatorio', () => {
   test('es determinista por fecha, para poder cancelarlo sin guardar nada', () => {
