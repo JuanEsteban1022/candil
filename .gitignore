@@ -12,6 +12,7 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+/report
 
 # Agrega aquí lo de tu stack (node_modules, __pycache__, build/, …)
 
