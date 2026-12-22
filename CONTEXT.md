@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | — |
+| Tarea en curso | `fix/canal-android-permiso`: crear el canal de Android antes de pedir el permiso de notificaciones |
 | Última tarea cerrada | `feat/hu-005-anillo-y-gracia` (HU-005 completa: anillo de constancia y mensaje de gracia) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Fusionar el PR de HU-005 y probar HU-001 a HU-005 en un dispositivo con Expo Go. Falta HU-004 (recordatorio): retomar el spike para decidir el ADR-0002. El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
+| Siguiente paso | Fusionar este PR; correr la ronda 2 del spike en un iPhone (rama `chore/spike-notificaciones`, PR #6, ya actualizada con `main`) y decidir el ADR-0002; después construir HU-004. Android sigue sin verificar |
 
 ---
 
@@ -36,15 +36,16 @@ Lo que apareció pero no es de la tarea actual.
 
 - Hacer un spike en dispositivos reales (Android e iOS) de los recordatorios locales antes de construir HU-004: entrega puntual, límite de notificaciones pendientes y compilación de desarrollo de Expo (ver ADR-0001).
 - Decidir el destino del registro anónimo (RT-01): servicio de eventos, ya que el MVP no tiene backend propio.
-- **Probar HU-001 en un dispositivo real** con `npm start` y Expo Go (onboarding completo, selector de hora y permiso de notificaciones). Las pruebas actuales simulan el selector y el permiso; no se ha visto la app en pantalla.
-- **Formato 12 h / 24 h en Android:** el botón que abre el diálogo de hora muestra la hora según la configuración regional, que puede no coincidir con el ajuste de 12/24 h del sistema. Verificarlo en un dispositivo y, si falla, leer ese ajuste del sistema.
-- **Revisar el anillo de constancia en un teléfono:** con 0 días, comprobar que el extremo redondeado del arco no deje ningún punto visible sobre la pista, que el arco nazca arriba y avance en sentido horario, y que se vea bien el mensaje de gracia. Las pruebas comprueban los valores del arco, no cómo se ve.
+- **Verificado en un iPhone con Expo Go (2026-12-22):** HU-001, HU-002, HU-003 y HU-005 (onboarding, selector de hora, aviso y permiso, sesión, cambio de nivel, "Ya cumpliste hoy", micro-cierre, anillo y mensaje de gracia). Según el reporte, todo el flujo funcionó; hay capturas del inicio y de "Ya cumpliste hoy" en `report/`, que no está en git.
+- **Formato 12 h / 24 h en Android:** el botón que abre el diálogo de hora muestra la hora según la configuración regional, que puede no coincidir con el ajuste de 12/24 h del sistema. **Sin verificar: no hay un Android disponible.** Verificarlo en un dispositivo y, si falla, leer ese ajuste del sistema.
+- **Anillo de constancia:** el dibujo y la orientación (nace arriba y avanza en sentido horario) se vieron bien en un iPhone. Falta una captura del caso de 0 días para confirmar que el extremo redondeado no deja un punto visible sobre la pista.
 - Decidir si el dominio de HU-001 añade un límite defensivo de 60 caracteres para el ancla libre (hoy lo aplica solo la interfaz). La disciplina y la lista cerrada siguen protegidas por tipos e interfaz.
 - Vigilar que `"types": ["jest"]` en `tsconfig.json` no excluya otros tipos globales al añadir módulos de Expo.
 - Revisar los 38 avisos de `npm audit` (16 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). Incluyen un aviso moderado de `css-what`, que llega con `react-native-svg` (solo usamos `Svg` y `Circle`, no su análisis de CSS). No usar `npm audit fix --force`.
 - Definir `ios.bundleIdentifier` y `android.package` en `app.json` antes de la primera compilación para la beta.
 - **Verificar las citas bíblicas antes de publicar:** los 14 Salmos del banco de muestra (23, 121, 46, 91, 27, 34, 139, 42, 62, 103, 100, 63, 16 y 90) están escritos de memoria en la Reina-Valera 1909 (dominio público, ortografía actual). Comprobarlos literalmente contra una edición, en especial 34, 139 y 103. Algunos pasajes se recortaron (90:12, 14 y 16; 139:1-5, 23-24; 42:1, 2 y 5).
-- **Probar la sesión (HU-002 b) y el micro-cierre emocional (HU-003) en un dispositivo real** con `npm start` y Expo Go: elegir nivel, leer, "Terminé", volver a entrar el mismo día ("Ya cumpliste hoy"), cambiar de nivel y el inicio con los días cumplidos. Las pruebas usan el almacenamiento y el contenido reales pero simulan el dispositivo; la ruta `src/app/sesion.tsx` no tiene test propio.
+- **Android sin verificar:** HU-001 a HU-005 solo se han visto en un iPhone. Repetir la checklist en un Android real cuando haya uno. La ruta `src/app/sesion.tsx` no tiene test propio; se cubre con las pruebas de integración.
+- **Permiso de notificaciones en Android 13 o superior (sin verificar):** `solicitarPermisoNotificaciones` ahora crea el canal `recordatorios` (importancia por defecto) antes de pedir el permiso, con pruebas en rojo primero. Falta comprobar en un Android real que el aviso del sistema aparezca. La importancia de un canal ya creado no se puede subir desde la app; HU-004 programa sus avisos en ese mismo canal.
 - **Contenido real de 66 días** (396 piezas) y paso del contenido de muestra a `modo: 'secuencial'` en `src/app/sesion.tsx`. Si el contenido real se sirve en orden, el escenario de no repetir texto ya no aplica.
 - Cuando se retome el spike de recordatorios (PR #6), hacer que `ventana-recordatorios.ts` importe `sumarDias` de `src/dominio/fechas.ts` en lugar de tener su propia copia.
 - Si no se puede leer el historial al abrir la sesión, hoy se muestra como un día nuevo (podría ofrecer de nuevo el nivel a quien ya cumplió). Decidir si debe mostrar un error.
