@@ -3,9 +3,13 @@
 
 export type Nivel = '15 segundos' | '1 minuto' | '5 minutos';
 
+// Micro-cierre emocional de HU-003. Vive solo en el dispositivo y nunca se envía en RT-01.
+export type Emocion = 'En paz' | 'Agradecido' | 'Fortalecido';
+
 export type DiaCumplido = {
   fecha: string; // AAAA-MM-DD, fecha local del momento de "Terminé"
   nivel: Nivel;
+  emocion?: Emocion; // opcional: los días guardados antes de HU-003 no la tienen
 };
 
 export type ResultadoGuardado = {
@@ -19,7 +23,18 @@ export interface RepositorioDiasCumplidos {
   // Guarda el día solo si esa fecha no existe. Debe ser atómico: dos llamadas
   // simultáneas para la misma fecha crean un solo día (R5).
   guardarSiNoExiste(dia: DiaCumplido): Promise<ResultadoGuardado>;
+  // HU-003: guarda la emoción solo si ese día existe y todavía no tiene una. Atómico y con la
+  // misma cola que `guardarSiNoExiste`. Devuelve null si el día no existe.
+  guardarEmocionSiNoHay(
+    fecha: string,
+    emocion: Emocion,
+  ): Promise<ResultadoEmocion | null>;
 }
+
+export type ResultadoEmocion = {
+  dia: DiaCumplido; // el día tal como quedó (con la emoción del primer registro)
+  aplicada: boolean; // verdadero si esta llamada guardó la emoción
+};
 
 export type ErrorRegistro = 'NO_SE_PUDO_GUARDAR';
 
@@ -53,5 +68,47 @@ export async function registrarDiaCumplido(
       error: 'NO_SE_PUDO_GUARDAR',
       mensaje: MENSAJES_REGISTRO.NO_SE_PUDO_GUARDAR,
     };
+  }
+}
+
+// ───────────── HU-003 · Micro-cierre emocional ─────────────
+
+export type ErrorEmocion = 'DIA_NO_CUMPLIDO' | 'NO_SE_PUDO_GUARDAR_EMOCION';
+
+export type ResultadoRegistroEmocion =
+  | { ok: true; dia: DiaCumplido; aplicada: boolean }
+  | { ok: false; error: ErrorEmocion; mensaje: string };
+
+const MENSAJE_EMOCION = 'No pudimos guardar cómo te sientes. Inténtalo de nuevo';
+
+export const MENSAJES_EMOCION: Record<ErrorEmocion, string> = {
+  DIA_NO_CUMPLIDO: MENSAJE_EMOCION,
+  NO_SE_PUDO_GUARDAR_EMOCION: MENSAJE_EMOCION,
+};
+
+// `fecha` es la del día que se cumplió (la que devolvió `registrarDiaCumplido`), no la de ahora:
+// una emoción tocada pasada la medianoche cae en el día de "Terminé" (R4). Un error aquí
+// nunca deshace el día cumplido (R5).
+export async function registrarEmocion(
+  entrada: { fecha: string; emocion: Emocion },
+  contexto: { repositorio: RepositorioDiasCumplidos },
+): Promise<ResultadoRegistroEmocion> {
+  const fallo = (error: ErrorEmocion): ResultadoRegistroEmocion => ({
+    ok: false,
+    error,
+    mensaje: MENSAJES_EMOCION[error],
+  });
+
+  try {
+    const resultado = await contexto.repositorio.guardarEmocionSiNoHay(
+      entrada.fecha,
+      entrada.emocion,
+    );
+    if (resultado === null) {
+      return fallo('DIA_NO_CUMPLIDO');
+    }
+    return { ok: true, dia: resultado.dia, aplicada: resultado.aplicada };
+  } catch {
+    return fallo('NO_SE_PUDO_GUARDAR_EMOCION');
   }
 }

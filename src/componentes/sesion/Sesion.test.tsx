@@ -9,6 +9,7 @@ import type { Habito } from '../../dominio/configurar-habito';
 import type { ContenidoDelDia } from '../../dominio/contenido';
 import type {
   DiaCumplido,
+  Emocion,
   RepositorioDiasCumplidos,
 } from '../../dominio/dias-cumplidos';
 import { Sesion } from './Sesion';
@@ -31,6 +32,19 @@ class RepositorioEnMemoria implements RepositorioDiasCumplidos {
     }
     this.dias.set(dia.fecha, dia);
     return { dia, creado: true, total: this.dias.size };
+  }
+
+  async guardarEmocionSiNoHay(fecha: string, emocion: Emocion) {
+    const existente = this.dias.get(fecha);
+    if (!existente) {
+      return null;
+    }
+    if (existente.emocion) {
+      return { dia: existente, aplicada: false };
+    }
+    const dia = { ...existente, emocion };
+    this.dias.set(fecha, dia);
+    return { dia, aplicada: true };
   }
 }
 
@@ -175,6 +189,7 @@ describe('HU-002 (b) · Sesión diaria', () => {
       guardarSiNoExiste: async () => {
         throw new Error('almacenamiento lleno');
       },
+      guardarEmocionSiNoHay: async () => null,
     };
     await render(preparar({ repositorio, hoy: () => '2027-01-08' }).elemento);
 
