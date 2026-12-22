@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | — |
+| Tarea en curso | `feat/rediseno-tema-y-componentes`: tema, fuentes y componentes base del rediseño (R1 y R2) |
 | Última tarea cerrada | `fix/canal-android-permiso` (canal de Android antes de pedir el permiso de notificaciones) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Fusionar este PR; correr la ronda 2 del spike en un iPhone (rama `chore/spike-notificaciones`, PR #6, ya actualizada con `main`) y decidir el ADR-0002; después construir HU-004. Android sigue sin verificar |
+| Siguiente paso | Cerrar R1 y R2 con `/cerrar-tarea`; anotar E y F del spike y fusionar el PR #6; construir HU-004 (spec ya escrita en `feat/hu-004-recordatorio`); después aplicar el rediseño a las pantallas (R3 y R4). Android sigue sin verificar |
 
 ---
 
@@ -33,6 +33,8 @@ React Native con Expo y TypeScript (Android e iOS), notificaciones y datos local
 ## Pendientes
 
 Lo que apareció pero no es de la tarea actual.
+- **Rediseño, pasos R3 y R4 (aplicar a las pantallas):** inicio, onboarding, sesión, "Ya cumpliste hoy" y "Día cumplido" con el tema y los componentes de `src/componentes/ui`, y revisión visual en un iPhone. Va después de HU-004 para no chocar en `PantallaInicio` y `Sesion`. En lo funcional mandan el PRD y las specs aprobadas; de la maqueta se toma lo visual y estos textos: "Un paso pequeño cada día, sin culpa", "Sin cuentas ni rachas que castigan. Todo se guarda solo en tu teléfono." y los subtítulos de nivel "Un respiro breve" (15 s), "Pausa serena" (1 min) y "Tiempo profundo" (5 min).
+- **Mover `design/` a `docs/diseno/` y versionarla como referencia** al aplicar el rediseño (R3). Hoy no está en git, igual que `report/`.
 
 - Hacer un spike en dispositivos reales (Android e iOS) de los recordatorios locales antes de construir HU-004: entrega puntual, límite de notificaciones pendientes y compilación de desarrollo de Expo (ver ADR-0001).
 - Decidir el destino del registro anónimo (RT-01): servicio de eventos, ya que el MVP no tiene backend propio.
