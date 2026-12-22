@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `chore/actualizar-parches-expo` abierto, pendiente de fusión) |
-| Última tarea cerrada | `chore/actualizar-parches-expo` (parches de Expo SDK 58: `expo-doctor` de nuevo en 20/20) |
+| Tarea en curso | (ninguna; PR de `docs/verificacion-iphone-rt-01` abierto) |
+| Última tarea cerrada | `docs/verificacion-iphone-rt-01` (registro de lo verificado en iPhone: RT-01 en la app y parches de Expo) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Tú: crear la cuenta del servicio y elegir la región tras la revisión jurídica, y seguir la guía `docs/servicio/uso-anonimo.md` (pasos 3 a 6), luego probar RT-01 de punta a punta en el iPhone. También: revisar los días 2 a 5, Android y pendientes de HU-004 |
+| Siguiente paso | Tú: (1) revisar los días 2 a 5 de Oración guiada y pegar los versículos de los Salmos desde la Reina-Valera 1909; (2) avanzar con la revisión jurídica de RT-01 para montar el servicio en Supabase (guía en `docs/servicio/uso-anonimo.md`); (3) conseguir un dispositivo o emulador Android. Con el servicio desplegado se podrá probar el envío real |
 
 ---
 
@@ -35,8 +35,8 @@ React Native con Expo y TypeScript (Android e iOS), notificaciones y datos local
 Lo que apareció pero no es de la tarea actual.
 
 - **Spike de recordatorios (HU-004): terminado en iPhone** (iOS 18.2, Expo Go 58.0.0). Los avisos locales llegan con la app abierta, bloqueada y cerrada (C y D), iOS conserva 64 pendientes como máximo (E) y cancelar por identificador quita exactamente uno (F). ADR-0002 aceptado. **Sin verificar:** Android (entrega, retraso, permiso, reinicios y cierres forzados), la prueba de una noche completa (I) y la compilación propia fuera de Expo Go. Guía y resultados en `docs/spikes/notificaciones-locales.md`.
-- **RT-01 (registro anónimo de uso):** decisiones **aceptadas** (ADR-0003); partes (a) y (b) en la app y el **servicio listo para desplegar** (`supabase/`: tabla, función y validación estricta; guía en `docs/servicio/uso-anonimo.md`). Falta: crear la cuenta y elegir la región (tras la asesoría jurídica), desplegar con la guía, probar con `curl` y de punta a punta, y endurecer (límite de peticiones, retención y registros de la plataforma). La función de Deno y el despliegue **no se han ejecutado** todavía; el SQL sí se probó contra un Postgres real (PGlite) y el validador con 83 tests.
-- **Verificado en un iPhone con Expo Go (2026-12-22):** HU-001, HU-002, HU-003 y HU-005 (onboarding, selector de hora, aviso y permiso, sesión, cambio de nivel, "Ya cumpliste hoy", micro-cierre, anillo y mensaje de gracia); el **rediseño** de inicio, onboarding y sesión (incluido el anillo con 0 días, sin punto sobre la pista, y la lectura de 5 minutos con scroll y botones fijos); **HU-006** (selector, guardado, hora nueva en el inicio y aviso que llega puntual a la hora nueva con la app cerrada y el teléfono bloqueado); de **HU-004**, la tarjeta de oferta del recordatorio y la cancelación del aviso al tocar "Terminé" (con el día cumplido no llega el aviso, como debe); "Día cumplido" y el mensaje de gracia. Hay capturas en `report/`, que no está en git. El botón azul del engranaje que aparece en ellas es el menú de desarrollo de Expo Go, no de Candil.
+- **RT-01 (registro anónimo de uso):** decisiones **aceptadas** (ADR-0003); partes (a) y (b) en la app y el **servicio listo para desplegar** (`supabase/`: tabla, función y validación estricta; guía en `docs/servicio/uso-anonimo.md`). Falta: crear la cuenta y elegir la región (tras la asesoría jurídica), desplegar con la guía, probar con `curl` y de punta a punta, y endurecer (límite de peticiones, retención y registros de la plataforma). La función de Deno y el despliegue **no se han ejecutado** todavía; el SQL sí se probó contra un Postgres real (PGlite) y el validador con 83 tests. **Cliente verificado en iPhone** (consentimiento, interruptor, ID y copiar); queda por probar el envío real cuando se despliegue el servicio.
+- **Verificado en un iPhone con Expo Go (2026-12-22):** HU-001, HU-002, HU-003 y HU-005 (onboarding, selector de hora, aviso y permiso, sesión, cambio de nivel, "Ya cumpliste hoy", micro-cierre, anillo y mensaje de gracia); el **rediseño** de inicio, onboarding y sesión (incluido el anillo con 0 días, sin punto sobre la pista, y la lectura de 5 minutos con scroll y botones fijos); **HU-006** (selector, guardado, hora nueva en el inicio y aviso que llega puntual a la hora nueva con la app cerrada y el teléfono bloqueado); de **HU-004**, la tarjeta de oferta del recordatorio y la cancelación del aviso al tocar "Terminé" (con el día cumplido no llega el aviso, como debe); "Día cumplido" y el mensaje de gracia. Hay capturas en `report/`, que no está en git. El botón azul del engranaje que aparece en ellas es el menú de desarrollo de Expo Go, no de Candil. Después, con los parches de Expo ya instalados (PR #23), se verificó también el **cliente de RT-01**: la pantalla de consentimiento, el interruptor "Compartir uso anónimo" en Ajustes, la generación del ID anónimo y el botón "Copiar ID". El **envío real no se ha probado**: aún no hay servicio ni dirección configurada, así que la app no envía nada.
 - **Formato 12 h / 24 h en Android:** el botón que abre el diálogo de hora muestra la hora según la configuración regional, que puede no coincidir con el ajuste de 12/24 h del sistema. **Sin verificar: no hay un Android disponible.** Verificarlo en un dispositivo y, si falla, leer ese ajuste del sistema.
 - **Anillo de constancia:** el dibujo, la orientación (nace arriba y avanza en sentido horario) y el caso de 0 días se vieron bien en un iPhone.
 - Decidir si el dominio de HU-001 añade un límite defensivo de 60 caracteres para el ancla libre (hoy lo aplica solo la interfaz). La disciplina y la lista cerrada siguen protegidas por tipos e interfaz.
@@ -61,6 +61,11 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### docs/verificacion-iphone-rt-01 · Registro de lo verificado en iPhone · 2026-12-22
+- Entregable: `CONTEXT.md` al día con lo comprobado en un iPhone tras los parches de Expo (PR #23): la app con los parches y el cliente de RT-01 (consentimiento, interruptor en Ajustes, ID anónimo y copiarlo).
+- Aprendí: el cliente se pudo verificar entero sin el servicio gracias a que el envío queda apagado sin dirección; lo que falta (el envío real) depende de montar el servicio y de la revisión jurídica.
+- Pendiente: Android, los días 2 a 5 y los versículos, la revisión jurídica y el despliegue del servicio (ver Pendientes).
 
 ### chore/actualizar-parches-expo · Parches de Expo SDK 58 · 2026-12-22
 - Entregable: `npx expo install --fix` actualizó `expo` (58.1.4 a 58.1.5), `expo-linking`, `expo-router`, `expo-splash-screen` y `jest-expo` a sus parches más recientes, y con ellos 12 paquetes transitivos del propio ecosistema de Expo (`@expo/cli`, `@expo/config`, `babel-preset-expo`...). `expo-doctor` volvió a 20/20; 924 tests, typecheck, lint, builds de Android y de iOS y el comando de validación del contenido siguen en verde.
