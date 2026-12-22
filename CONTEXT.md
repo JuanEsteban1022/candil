@@ -9,9 +9,9 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
 | Tarea en curso | — |
-| Última tarea cerrada | `fix/canal-android-permiso` (canal de Android antes de pedir el permiso de notificaciones) |
+| Última tarea cerrada | `feat/rediseno-tema-y-componentes` (rediseño R1 y R2: tema, fuentes y componentes base, sin cambios visibles) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Fusionar este PR; correr la ronda 2 del spike en un iPhone (rama `chore/spike-notificaciones`, PR #6, ya actualizada con `main`) y decidir el ADR-0002; después construir HU-004. Android sigue sin verificar |
+| Siguiente paso | Fusionar el PR de R1 y R2; anotar E y F del spike y fusionar el PR #6; construir HU-004 (spec ya escrita en `feat/hu-004-recordatorio`); después aplicar el rediseño a las pantallas (R3 y R4). Android sigue sin verificar |
 
 ---
 
@@ -33,6 +33,8 @@ React Native con Expo y TypeScript (Android e iOS), notificaciones y datos local
 ## Pendientes
 
 Lo que apareció pero no es de la tarea actual.
+- **Rediseño, pasos R3 y R4 (aplicar a las pantallas):** inicio, onboarding, sesión, "Ya cumpliste hoy" y "Día cumplido" con el tema y los componentes de `src/componentes/ui`, y revisión visual en un iPhone. Va después de HU-004 para no chocar en `PantallaInicio` y `Sesion`. En lo funcional mandan el PRD y las specs aprobadas; de la maqueta se toma lo visual y estos textos: "Un paso pequeño cada día, sin culpa", "Sin cuentas ni rachas que castigan. Todo se guarda solo en tu teléfono." y los subtítulos de nivel "Un respiro breve" (15 s), "Pausa serena" (1 min) y "Tiempo profundo" (5 min).
+- **Mover `design/` a `docs/diseno/` y versionarla como referencia** al aplicar el rediseño (R3). Hoy no está en git, igual que `report/`.
 
 - Hacer un spike en dispositivos reales (Android e iOS) de los recordatorios locales antes de construir HU-004: entrega puntual, límite de notificaciones pendientes y compilación de desarrollo de Expo (ver ADR-0001).
 - Decidir el destino del registro anónimo (RT-01): servicio de eventos, ya que el MVP no tiene backend propio.
@@ -41,7 +43,7 @@ Lo que apareció pero no es de la tarea actual.
 - **Anillo de constancia:** el dibujo y la orientación (nace arriba y avanza en sentido horario) se vieron bien en un iPhone. Falta una captura del caso de 0 días para confirmar que el extremo redondeado no deja un punto visible sobre la pista.
 - Decidir si el dominio de HU-001 añade un límite defensivo de 60 caracteres para el ancla libre (hoy lo aplica solo la interfaz). La disciplina y la lista cerrada siguen protegidas por tipos e interfaz.
 - Vigilar que `"types": ["jest"]` en `tsconfig.json` no excluya otros tipos globales al añadir módulos de Expo.
-- Revisar los 38 avisos de `npm audit` (16 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). Incluyen un aviso moderado de `css-what`, que llega con `react-native-svg` (solo usamos `Svg` y `Circle`, no su análisis de CSS). No usar `npm audit fix --force`.
+- Revisar los 39 avisos de `npm audit` (17 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). Incluyen un aviso moderado de `css-what`, que llega con `react-native-svg` (solo usamos `Svg` y `Circle`, no su análisis de CSS). No usar `npm audit fix --force`.
 - Definir `ios.bundleIdentifier` y `android.package` en `app.json` antes de la primera compilación para la beta.
 - **Verificar las citas bíblicas antes de publicar:** los 14 Salmos del banco de muestra (23, 121, 46, 91, 27, 34, 139, 42, 62, 103, 100, 63, 16 y 90) están escritos de memoria en la Reina-Valera 1909 (dominio público, ortografía actual). Comprobarlos literalmente contra una edición, en especial 34, 139 y 103. Algunos pasajes se recortaron (90:12, 14 y 16; 139:1-5, 23-24; 42:1, 2 y 5).
 - **Android sin verificar:** HU-001 a HU-005 solo se han visto en un iPhone. Repetir la checklist en un Android real cuando haya uno. La ruta `src/app/sesion.tsx` no tiene test propio; se cubre con las pruebas de integración.
@@ -61,6 +63,22 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/rediseno-tema-y-componentes · Tema, fuentes y componentes base del rediseño (R1 y R2) · 2026-12-22
+- Entregable: `src/tema/` (colores, espaciado, radios, tipografía, carga de fuentes y cálculo de contraste) y `src/componentes/ui/` (`Texto`, `Icono`, `Boton`, `Tarjeta`, `Opcion` y `Chip`), trasladados de las maquetas de `design/`. 326 tests en 24 suites; `typecheck`, `lint`, bundles de Android e iOS y `expo-doctor` (20 de 20) sin errores. **Sin cambios visibles:** ninguna pantalla usa todavía los componentes.
+- Decisiones:
+  - En lo funcional mandan el PRD y las specs aprobadas; de la maqueta se toma lo visual. Se aprobaron dos PR: este (R1 y R2) y otro después con las pantallas (R3 y R4), una vez construida HU-004.
+  - Los tokens se trasladaron tal cual: paleta por roles, espaciado de 4 a 40, radios de 8 a 24 y escala tipográfica con Yrsa, Lato y Spline Sans Mono. Los íconos usan MaterialCommunityIcons de `@expo/vector-icons`.
+  - Las fuentes se importan por peso (cuatro) para no empaquetar todas las variantes; no se usa `fontWeight` porque el peso ya viene en cada familia. La pantalla de inicio de Expo se mantiene hasta que carguen, y si fallan la app sigue con la fuente del sistema.
+  - Una prueba comprueba que todos los pares de colores de la maqueta cumplen WCAG (4,5:1 para texto y 3:1 para elementos gráficos); ninguno falló.
+  - Los íconos son decorativos por defecto (ocultos al lector de pantalla) y los elementos tocables miden al menos 44 px.
+  - Cuando se aplique el rediseño se moverá `design/` a `docs/diseno/` y se versionará como referencia.
+- Aprendí:
+  - `expo-font` importa `expo-asset` sin declararlo como dependencia, y sin él la app no empaqueta: las pruebas lo detectaron antes de llegar a un dispositivo. Se instaló con `expo install`, que además añadió los plugins de `expo-font` y `expo-asset` a `app.json`.
+  - La librería de pruebas excluye de las búsquedas los elementos ocultos al lector de pantalla; para comprobar un ícono decorativo hay que pedir `includeHiddenElements`.
+  - Cada peso de una fuente de Google es una familia distinta en React Native: hay que importar solo los pesos usados.
+  - El aumento de `npm audit` (de 38 a 39) no venía de los paquetes nuevos, sino de avisos publicados sobre dependencias que ya estaban.
+- Pendiente: aplicar el rediseño a las pantallas (R3 y R4) y verlo en un iPhone, mover `design/` a `docs/diseno/`, y confirmar que el ícono queda empaquetado cuando entre en una pantalla (ver Pendientes).
 
 ### fix/canal-android-permiso · Canal de Android antes de pedir el permiso de notificaciones · 2026-12-22
 - Entregable: `solicitarPermisoNotificaciones` crea el canal `recordatorios` en Android antes de pedir el permiso; `CANAL_RECORDATORIOS` queda exportado para que HU-004 programe en él. 262 tests en 20 suites; `typecheck`, `lint` y `build` sin errores. `CONTEXT.md` registra HU-001, HU-002, HU-003 y HU-005 como verificadas en un iPhone con Expo Go.

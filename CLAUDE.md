@@ -21,6 +21,8 @@
 - `src/dominio`: reglas del hábito (día cumplido, ciclo de 66 días, progreso). TypeScript puro: **no importa React, React Native ni Expo**, para probarlo con TDD.
 - `src/app`: **solo rutas** de Expo Router (cada archivo es una pantalla; `_layout.tsx` define la navegación). Sin lógica ni componentes reutilizables.
 - `src/componentes`: componentes de interfaz (React Native), agrupados por pantalla o flujo. Muestran los mensajes que decide el dominio; no duplican reglas.
+- `src/tema`: tokens del rediseño (colores, espaciado, radios y tipografía), carga de fuentes y cálculo de contraste. Salen de las maquetas de `design/`; una prueba comprueba que los pares de colores cumplan WCAG. No uses `fontWeight` con estas fuentes: el peso ya viene en cada familia.
+- `src/componentes/ui`: componentes base del rediseño (`Texto`, `Icono`, `Boton`, `Tarjeta`, `Opcion` y `Chip`) que usan el tema. Las pantallas usan estos componentes en lugar de estilos sueltos.
 - `src/infraestructura`: almacenamiento local (AsyncStorage), permiso y notificaciones locales, ayudantes de fecha y el contenido de las sesiones. Implementa lo que necesita el dominio.
 - Contenido de las sesiones: `crearContenidoDelDia(banco, { modo, semilla })` (en `src/infraestructura/contenido.ts`) convierte un banco en la función `ContenidoDelDia` que usa la pantalla. El banco de muestra está en `contenido-de-muestra.ts`. Al llegar el contenido real de 66 días se cambia a `modo: 'secuencial'` en `src/app/sesion.tsx`; la pantalla y sus tests no cambian.
 - Pruebas: el dominio y la infraestructura con Jest; los componentes con `@testing-library/react-native` (v14: `render` y `userEvent` son asíncronos). Los componentes reciben el repositorio y el permiso por propiedades, para probarlos sin dispositivo.
