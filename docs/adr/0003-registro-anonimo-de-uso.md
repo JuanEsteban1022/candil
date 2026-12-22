@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Propuesto (pendiente de confirmar por la persona dueña del producto, junto con el país de los primeros usuarios) |
+| Estado | Aceptado (2026-12-22): destino, foto de uso, métricas, opt-in y jurisdicción (Colombia) confirmados por la persona dueña del producto. Quedan pendientes los puntos jurídicos de "Marco legal" |
 | Fecha | 2026-12-22 |
 
 ## Contexto
@@ -20,7 +20,21 @@ Fuerzas que condicionan la decisión:
 3. **Adónde:** una función serverless con una tabla en una base de datos (por ejemplo Supabase, en una región acorde con la jurisdicción), con un solo punto de entrada que valida la forma de la foto y la guarda. Las métricas se calculan con consultas SQL sobre esa tabla. La app solo hace un `POST` y no incorpora ningún SDK de terceros.
 4. **Consentimiento opt-in:** una pantalla breve tras el onboarding ("Ayúdanos a mejorar Candil", con "Sí, ayudar" y "No, gracias"). Sin respuesta o con rechazo no se envía nada. Se puede cambiar en Ajustes. La app funciona igual en ambos casos.
 5. **ID:** UUID aleatorio generado en el dispositivo y guardado solo ahí.
-6. **Métricas:** las definiciones de constancia y recuperación están en la historia RT-01 y en `specs/RT-01/spec.md`, y como código probado en `src/dominio/metricas-de-uso.ts` (la usa el análisis de la beta, no la app).
+6. **Jurisdicción:** los primeros usuarios están en **Colombia**; el marco de referencia es la Ley 1581 de 2012 (ver "Marco legal").
+7. **Métricas:** las definiciones de constancia y recuperación están en la historia RT-01 y en `specs/RT-01/spec.md`, y como código probado en `src/dominio/metricas-de-uso.ts` (la usa el análisis de la beta, no la app).
+
+## Marco legal (Colombia)
+> Esto es un resumen para orientar el diseño, **no es asesoría jurídica**: hay que validarlo con una persona abogada antes de abrir la beta.
+
+- **Norma de referencia:** Ley 1581 de 2012 de protección de datos personales y sus decretos reglamentarios. Pide una autorización previa, expresa e informada para tratar datos personales, para una finalidad clara, y reconoce a la persona los derechos de conocer, actualizar, rectificar y suprimir sus datos o revocar la autorización.
+- **Datos sensibles:** las convicciones religiosas son un dato sensible con tratamiento reforzado. Por eso la foto de uso **no incluye la disciplina ni la emoción**, y así lo que se envía no revela creencias.
+- **¿Es dato personal?** Un ID aleatorio con fechas busca no identificar a nadie, pero por prudencia se trata como si pudiera serlo: consentimiento opt-in, finalidad explícita y una forma de retirar el permiso.
+- **Pendiente con asesoría jurídica:**
+  - Quién es el **responsable del tratamiento** y su canal de contacto, que el texto del consentimiento debe nombrar.
+  - La **política de tratamiento** y el aviso de privacidad (enlace desde la pantalla de consentimiento).
+  - Si hay que **registrar la base de datos** en el Registro Nacional de Bases de Datos (depende del tamaño y la naturaleza del responsable).
+  - **Transferencia internacional:** si el servidor queda fuera de Colombia, la autorización debe mencionarlo y hay que revisar si el país de destino cumple lo exigido.
+  - **Revocar y suprimir:** con un ID que no se vincula a nadie, la persona solo puede pedir que se borre lo suyo si conoce su ID. Propuesta para la parte (b): mostrar el ID anónimo en Ajustes (con botón para copiarlo) y ofrecer un canal para pedir su borrado.
 
 ## Alternativas consideradas
 | Alternativa | Por qué no |
@@ -39,4 +53,4 @@ Fuerzas que condicionan la decisión:
   - **Sesgo del opt-in:** las métricas cubren solo a quienes aceptan, que tienden a ser más constantes; hay que decirlo al interpretarlas.
   - Sin enviar la disciplina no se puede comparar la retención entre oración y Salmos (se podría pedir más adelante con un consentimiento explícito).
   - El ID se pierde al reinstalar (ya aceptado en el PRD).
-  - Pendientes: el país de los primeros usuarios (ley de datos aplicable y redacción final del consentimiento) y si se ofrece borrar lo ya enviado, algo difícil con un ID que no se vincula a nadie.
+  - Hay puntos jurídicos pendientes (ver "Marco legal") antes de abrir la beta, y la supresión de datos por ID anónimo exige mostrar el ID a la persona.
