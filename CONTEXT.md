@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | `feat/hu-003-micro-cierre`: emoción opcional al terminar la sesión (HU-003) |
-| Última tarea cerrada | `feat/hu-002b-sesion-diaria` (HU-002 completa: días cumplidos, sesión con 3 niveles y contenido de muestra) |
+| Tarea en curso | — |
+| Última tarea cerrada | `feat/hu-003-micro-cierre` (HU-003 completa: emoción opcional al terminar la sesión) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Cerrar HU-003 con `/cerrar-tarea`; después planificar HU-005 (anillo y mensaje de gracia). Probar HU-001 a HU-003 en un dispositivo con Expo Go. El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
+| Siguiente paso | Fusionar el PR de HU-003 y planificar HU-005 (anillo y mensaje de gracia). Probar HU-001 a HU-003 en un dispositivo con Expo Go. El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
 
 ---
 
@@ -60,6 +60,22 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/hu-003-micro-cierre · Micro-cierre emocional opcional (HU-003) · 2026-12-22
+- Entregable: `registrarEmocion` y `guardarEmocionSiNoHay` (dominio y repositorio con AsyncStorage), micro-cierre en `DiaCompletado` ("¿Cómo te sientes?" con En paz, Agradecido y Fortalecido) y `specs/HU-003/spec.md` con tres escenarios nuevos en la historia. 181 tests en 15 suites; `typecheck`, `lint`, bundles de Android e iOS y `expo-doctor` (20 de 20) sin errores.
+- Decisiones:
+  - `DiaCumplido` gana `emocion?` opcional: los días guardados antes no necesitan migración, y una emoción inválida se ignora conservando el día.
+  - La primera emoción gana y no se cambia; al elegir una desaparecen las opciones y se muestra "Gracias por este momento.".
+  - La emoción se guarda en el día que se cumplió (la fecha que devolvió el registro), no en la fecha del toque, para que cruzar la medianoche no la mueva de día.
+  - Un error al guardar la emoción no deshace el día cumplido y permite reintentar ("No pudimos guardar cómo te sientes. Inténtalo de nuevo").
+  - El micro-cierre no se vuelve a ofrecer en "Ya cumpliste hoy" ni se muestra allí la emoción elegida; la emoción nunca se envía en RT-01.
+  - Los pasos de dominio e infraestructura se commitearon juntos para que cada commit compile (la interfaz del repositorio ganó una operación).
+- Aprendí:
+  - Añadir una operación a una interfaz del dominio obliga a actualizar todos los repositorios de prueba: el typecheck lo detecta, pero el test runner no.
+  - Un campo opcional con lectura tolerante evita migrar datos y no arriesga los días ya guardados.
+  - Pasar al caso de uso la fecha del día cumplido, en lugar de recalcularla, resuelve el cruce de medianoche sin lógica de reloj.
+  - Una aserción con `getAllByText` falla cuando no hay nada; para comprobar ausencia hay que usar `queryAllByText`.
+- Pendiente: probar el micro-cierre en un dispositivo, y la verificación física de HU-001 y HU-002 (ver Pendientes).
 
 ### feat/hu-002b-sesion-diaria · Pantalla de sesión diaria y contenido de muestra (HU-002, parte b) · 2026-12-22
 - Entregable: pantalla de sesión (`Sesion`, `SelectorNivel`, `LecturaSesion`, `DiaCompletado`, `YaCumplido`), ruta `src/app/sesion.tsx`, inicio con días cumplidos y botón "Hacer mi sesión de hoy", ciclo de 66 días (`diaDelCiclo`, `porcentajeDelCiclo`), orden aleatorio del contenido y banco de muestra de 14 temas × 3 niveles × 2 disciplinas. 153 tests en 14 suites; `typecheck`, `lint`, bundles de Android e iOS y `expo-doctor` (20 de 20) sin errores.
