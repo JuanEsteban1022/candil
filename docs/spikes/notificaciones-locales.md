@@ -55,23 +55,30 @@ Empieza con Expo Go. Si el resultado es bueno, se confirma con una compilación 
 | H | Cierre forzado (Android) | Botón 7, "Forzar detención" en Ajustes, botón 11 | ¿Siguen pendientes? |
 | I | Una noche | Botón 7 (aviso de las 07:00 del día siguiente) | Hora real de llegada por la mañana |
 
-## 4. Resultados (rellenar)
+## 4. Resultados
+**Ronda 2 parcial · iPhone con Expo Go · 2026-12-22.** No hay dispositivo Android, así que esa columna queda sin verificar. No se anotaron la versión de iOS ni la de Expo Go.
+
 | Prueba | Android (modelo y versión) | iOS (modelo y versión) | Notas |
 |---|---|---|---|
-| A · Estado | | | |
-| B1 · Permiso sin canal | | | |
-| B2 · Permiso con canal | | | |
-| C1 · App abierta | | | |
-| C2 · Bloqueado | | | |
-| C3 · App cerrada | | | |
-| D1 · Fecha exacta | | | |
-| D2 · Ahorro de batería | | — | |
-| D3 · alarmClock | | — | |
-| E · Pendientes con 30 / 64 / 70 | | | |
-| F · Cancelar el de hoy | | | |
-| G · Reinicio | | — | |
-| H · Cierre forzado | | — | |
-| I · Una noche | | | |
+| A · Estado | Sin dispositivo | Permiso ya concedido (de la ronda 1) | **Pendiente anotar** versión de iOS y de Expo Go |
+| B1 · Permiso sin canal | Sin dispositivo | No se pudo probar | El permiso ya estaba concedido; en iOS no hay canales |
+| B2 · Permiso con canal | Sin dispositivo | No aplica | Solo Android |
+| C1 · App abierta | Sin dispositivo | **Sí llegó** | |
+| C2 · Bloqueado | Sin dispositivo | **Sí llegó** | |
+| C3 · App cerrada | Sin dispositivo | **Sí llegó** | Cerrada deslizándola |
+| D1 · Fecha exacta | Sin dispositivo | **Sí llegó** | Con la pantalla apagada; no se anotó la hora exacta, así que no se midió el retraso |
+| D2 · Ahorro de batería | Sin dispositivo | — | Solo Android |
+| D3 · alarmClock | Sin dispositivo | — | Solo Android |
+| E · Pendientes con 30 / 64 / 70 | Sin dispositivo | **Pendiente** | Falta anotar los números. Confirma o no el límite de 64 de iOS |
+| F · Cancelar el de hoy | Sin dispositivo | **Pendiente** | Falta anotar los números de antes y después |
+| G · Reinicio | Sin dispositivo | — | Solo Android |
+| H · Cierre forzado | Sin dispositivo | — | Solo Android |
+| I · Una noche | Sin dispositivo | No se ha corrido | |
+
+**Conclusiones provisionales**
+- En iOS con Expo Go, las notificaciones locales programadas **llegan con la app abierta, con el teléfono bloqueado y con la app cerrada** (C), y también un aviso con fecha exacta a 2 minutos con la pantalla apagada (D). Basta con avisos locales: no hace falta un servidor.
+- **Sigue sin confirmarse** el límite de avisos pendientes de iOS (E) y la cancelación de uno solo por su identificador (F). La ventana de 30 días del ADR-0002 es una decisión conservadora que funciona aunque el límite real sea mayor que 30.
+- **Android no se ha verificado:** ni la entrega, ni el retraso, ni el permiso, ni lo que sobrevive a un reinicio.
 
 ## 5. Estrategia de ventana de días (propuesta)
 
@@ -83,14 +90,14 @@ Empieza con Expo Go. Si el resultado es bueno, se confirma con una compilación 
 3. **Hoy:** solo se programa si la hora del ancla aún no llegó.
 4. **Si el usuario no abre la app en 30 días,** los avisos se acaban. Es un riesgo real: es justo el usuario que abandona. Opción a decidir: un último aviso de reactivación al terminar la ventana, con un texto sin culpa (el texto lo debes aprobar tú).
 
-**Por qué 30 y no 64:** deja margen si más adelante se añade otro tipo de aviso, y un usuario que no abre la app en 30 días ya abandonó. Si el spike muestra que iOS y Android admiten más, se puede ampliar.
+**Por qué 30 y no 64:** deja margen si más adelante se añade otro tipo de aviso, y un usuario que no abre la app en 30 días ya abandonó. El límite de 64 es el documentado por iOS y sigue siendo un **supuesto por confirmar** con la prueba E. Si el spike muestra que iOS y Android admiten más, se puede ampliar.
 
 ## 6. Decisiones que saldrán del spike
-- ¿Alcanza con Expo Go para construir HU-004, o se trabaja con una compilación de desarrollo desde ya?
+- ¿Alcanza con Expo Go para construir HU-004, o se trabaja con una compilación de desarrollo desde ya? **En iOS, Expo Go basta para desarrollar y probar** (C y D). Antes de la beta hay que confirmarlo con una compilación propia, sobre todo en Android.
 - ¿Qué retraso máximo es aceptable en Android? (Propuesta: unos 5 minutos con `bestEffort`; más que eso, se evalúa `alarmClock` o el permiso de alarmas exactas.)
 - Tamaño de la ventana y si hay aviso de reactivación.
 - Si `bestEffort` basta, no se pide ningún permiso de alarmas exactas. Si hace falta, revisar la política de Google Play antes de declarar el permiso.
 - Si en Android 13 o superior hace falta un canal para ver el aviso de permiso, **arreglar `src/infraestructura/permiso-notificaciones.ts` de HU-001** (crear el canal antes de pedir el permiso).
 
 ## 7. Al terminar
-Pasar los resultados a esta tabla, decidir las preguntas de la sección 6 en un ADR corto (`docs/adr/0002-recordatorios-locales.md`) y **eliminar** `src/app/spike-notificaciones.tsx` y el enlace de `src/app/index.tsx`.
+Las decisiones de la sección 6 están en `docs/adr/0002-recordatorios-locales.md` (estado: propuesto, con supuestos por confirmar). Cuando se anoten E y F, **eliminar** `src/app/spike-notificaciones.tsx` y el enlace de `src/app/index.tsx`. Hasta entonces la pantalla del spike se mantiene, porque E y F se hacen con ella.
