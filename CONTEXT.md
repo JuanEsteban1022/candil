@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `feat/contenido-real-estructura` abierto, pendiente de revisión y fusión) |
-| Última tarea cerrada | `feat/contenido-real-estructura` (estructura, validación y activación automática del contenido real de 66 días) |
+| Tarea en curso | (ninguna; PR de `docs/verificacion-iphone` abierto) |
+| Última tarea cerrada | `docs/verificacion-iphone` (registro de lo verificado en iPhone) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Fusionar el PR. En paralelo, tus decisiones: autor, revisión pastoral y plazo del contenido (396 piezas, con la guía de `docs/contenido/`), RT-01 y un Android para probar. Cuando haya textos: escribirlos, marcarlos `revisado` y correr `npm run contenido:validar`. Android sigue sin verificar |
+| Siguiente paso | Tus decisiones: autor, revisión pastoral y plazo del contenido de los 66 días (396 piezas, con la guía de `docs/contenido/`), RT-01 y un Android para probar. Cuando haya textos: escribirlos, marcarlos `revisado` y correr `npm run contenido:validar`. Android sigue sin verificar |
 
 ---
 
@@ -36,19 +36,19 @@ Lo que apareció pero no es de la tarea actual.
 
 - **Spike de recordatorios (HU-004): terminado en iPhone** (iOS 18.2, Expo Go 58.0.0). Los avisos locales llegan con la app abierta, bloqueada y cerrada (C y D), iOS conserva 64 pendientes como máximo (E) y cancelar por identificador quita exactamente uno (F). ADR-0002 aceptado. **Sin verificar:** Android (entrega, retraso, permiso, reinicios y cierres forzados), la prueba de una noche completa (I) y la compilación propia fuera de Expo Go. Guía y resultados en `docs/spikes/notificaciones-locales.md`.
 - Decidir el destino del registro anónimo (RT-01): servicio de eventos, ya que el MVP no tiene backend propio.
-- **Verificado en un iPhone con Expo Go (2026-12-22):** HU-001, HU-002, HU-003 y HU-005 (onboarding, selector de hora, aviso y permiso, sesión, cambio de nivel, "Ya cumpliste hoy", micro-cierre, anillo y mensaje de gracia). Según el reporte, todo el flujo funcionó; hay capturas del inicio y de "Ya cumpliste hoy" en `report/`, que no está en git.
+- **Verificado en un iPhone con Expo Go (2026-12-22):** HU-001, HU-002, HU-003 y HU-005 (onboarding, selector de hora, aviso y permiso, sesión, cambio de nivel, "Ya cumpliste hoy", micro-cierre, anillo y mensaje de gracia); el **rediseño** de inicio, onboarding y sesión (incluido el anillo con 0 días, sin punto sobre la pista, y la lectura de 5 minutos con scroll y botones fijos); **HU-006** (selector, guardado, hora nueva en el inicio y aviso que llega puntual a la hora nueva con la app cerrada y el teléfono bloqueado); de **HU-004**, la tarjeta de oferta del recordatorio y la cancelación del aviso al tocar "Terminé" (con el día cumplido no llega el aviso, como debe); "Día cumplido" y el mensaje de gracia. Hay capturas en `report/`, que no está en git. El botón azul del engranaje que aparece en ellas es el menú de desarrollo de Expo Go, no de Candil.
 - **Formato 12 h / 24 h en Android:** el botón que abre el diálogo de hora muestra la hora según la configuración regional, que puede no coincidir con el ajuste de 12/24 h del sistema. **Sin verificar: no hay un Android disponible.** Verificarlo en un dispositivo y, si falla, leer ese ajuste del sistema.
-- **Anillo de constancia:** el dibujo y la orientación (nace arriba y avanza en sentido horario) se vieron bien en un iPhone. Falta una captura del caso de 0 días para confirmar que el extremo redondeado no deja un punto visible sobre la pista.
+- **Anillo de constancia:** el dibujo, la orientación (nace arriba y avanza en sentido horario) y el caso de 0 días se vieron bien en un iPhone.
 - Decidir si el dominio de HU-001 añade un límite defensivo de 60 caracteres para el ancla libre (hoy lo aplica solo la interfaz). La disciplina y la lista cerrada siguen protegidas por tipos e interfaz.
 - Vigilar que `"types": ["jest"]` en `tsconfig.json` no excluya otros tipos globales al añadir módulos de Expo.
 - Revisar los 39 avisos de `npm audit` (17 altos), en dependencias transitivas de la plantilla de Expo, en la fase 6 (seguridad). Incluyen un aviso moderado de `css-what`, que llega con `react-native-svg` (solo usamos `Svg` y `Circle`, no su análisis de CSS). No usar `npm audit fix --force`.
 - Definir `ios.bundleIdentifier` y `android.package` en `app.json` antes de la primera compilación para la beta.
-- **Verificar las citas bíblicas antes de publicar:** los 14 Salmos del banco de muestra (23, 121, 46, 91, 27, 34, 139, 42, 62, 103, 100, 63, 16 y 90) están escritos de memoria en la Reina-Valera 1909 (dominio público, ortografía actual). Comprobarlos literalmente contra una edición, en especial 34, 139 y 103. Algunos pasajes se recortaron (90:12, 14 y 16; 139:1-5, 23-24; 42:1, 2 y 5).
-- **HU-004 sin verificar en dispositivo:** prueba física completa en iPhone (oferta, permiso, banner con la app abierta, cancelación al tocar "Terminé" y regreso desde Ajustes). Android y la prueba de una noche completa (I del spike) también siguen pendientes.
+- **Verificar las citas bíblicas antes de publicar:** los 14 Salmos del banco de muestra (23, 121, 46, 91, 27, 34, 139, 42, 62, 103, 100, 63, 16 y 90) están escritos de memoria en la Reina-Valera 1909 (dominio público, ortografía actual). Comprobarlos literalmente contra una edición, en especial 34, 139 y 103. Algunos pasajes se recortaron (90:12, 14 y 16; 139:1-5, 23-24; 42:1, 2 y 5). En una captura del iPhone el Salmo 62:1 de la muestra dice "de él viene mi salvación"; la Reina-Valera 1909 parece decir "salud" (la redacción con "salvación" sería la de 1960, con derechos reservados). Por confirmar contra la edición; es un ejemplo de por qué cada cita se comprueba palabra por palabra al marcar `revisado`.
+- **HU-004, lo que falta en dispositivo:** el banner con la app abierta, el regreso desde Ajustes del iPhone tras conceder el permiso y la tarjeta de "Abrir ajustes" con el permiso denegado (no se reportaron). Android y la prueba de una noche completa (I del spike) también siguen pendientes.
 - **Cableado de las rutas de HU-004 sin test automático:** `_layout.tsx`, `index.tsx` y `sesion.tsx` solo pasan typecheck y bundle; los componentes, el hook y el dominio sí tienen pruebas.
-- **HU-006 sin verificar en dispositivo:** cambiar la hora desde Ajustes y comprobar que el aviso llega a la hora nueva (con la app cerrada y bloqueada), y que el inicio muestra la hora nueva al volver. Las rutas `ajustes.tsx` e `index.tsx` (recarga del hábito al recuperar el foco) solo pasan typecheck y bundle; el hook `useHabitoVigente`, la pantalla y el dominio sí tienen pruebas.
+- **Cableado de las rutas de HU-006:** `ajustes.tsx` e `index.tsx` (recarga del hábito al recuperar el foco) solo pasan typecheck y bundle, pero el flujo ya se vio funcionando en el iPhone; el hook `useHabitoVigente`, la pantalla y el dominio sí tienen pruebas.
 - **Más ajustes (Should del PRD):** cambiar el ancla y el nivel por defecto quedan para historias aparte; la pantalla de Ajustes está lista para sumarlos. Cambiar el ancla también cambia el texto del aviso y, desde HU-006, ya no altera el orden del contenido de muestra.
-- **Rediseño sin verificar a ojo:** las pantallas nuevas solo se probaron con tests; falta verlas en un iPhone (espaciados, fuentes, el tamaño del anillo) y en Android (íconos, tarjetas con textos largos y fuentes de sistema grandes). La tarjeta de lectura con el texto de 5 minutos hace scroll: confirmar que se lee bien.
+- **Rediseño en Android:** falta ver los íconos, las tarjetas con textos largos y las fuentes de sistema grandes en un Android real.
 - **Android sin verificar:** HU-001 a HU-005 solo se han visto en un iPhone. Repetir la checklist en un Android real cuando haya uno. La ruta `src/app/sesion.tsx` no tiene test propio; se cubre con las pruebas de integración.
 - **Permiso de notificaciones en Android 13 o superior (sin verificar):** `solicitarPermisoNotificaciones` ahora crea el canal `recordatorios` (importancia por defecto) antes de pedir el permiso, con pruebas en rojo primero. Falta comprobar en un Android real que el aviso del sistema aparezca. La importancia de un canal ya creado no se puede subir desde la app; HU-004 programa sus avisos en ese mismo canal.
 - **Contenido real de 66 días (396 piezas):** la estructura, la validación y la activación automática ya están hechas (plantilla vacía, `npm run contenido:validar`, guía en `docs/contenido/guia-de-autoria.md`). Falta **escribirlo y revisarlo**: al estar todo completo, válido y revisado, la app lo usa sola en modo secuencial. Con el contenido real en orden, el escenario de no repetir texto de la muestra ya no aplica. Faltan decidir los rangos de extensión finales cuando haya autor.
@@ -63,6 +63,13 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### docs/verificacion-iphone · Registro de lo verificado en iPhone · 2026-12-22
+- Entregable: `CONTEXT.md` al día con lo comprobado en un iPhone con Expo Go (rediseño, HU-006, oferta y cancelación de HU-004, "Día cumplido" y mensaje de gracia).
+- Aprendí:
+  - Un aviso que no llega puede ser el comportamiento correcto: tras tocar "Terminé" el aviso del día se cancela. La prueba limpia (día sin cumplir, hora a 3 minutos, app cerrada y teléfono bloqueado) confirmó que el aviso llega puntual.
+  - Para probar sesiones el mismo día basta adelantar la fecha del iPhone; para el onboarding hay que reinstalar Expo Go (no hay botón para borrar los datos; si se necesita seguido, sería una historia aparte).
+- Pendiente: Android, el banner con la app abierta, el regreso desde Ajustes del iPhone y la tarjeta con el permiso denegado (ver Pendientes).
 
 ### feat/contenido-real-estructura · Estructura del contenido real de 66 días · 2026-12-22
 - Entregable: spec `specs/contenido-real/spec.md`; validador del dominio (`contenido-real.ts`: estructura, textos completos, extensión creciente, repetidos, lenguaje de culpa, marcadores, citas de los Salmos y revisión como errores; longitud por nivel y Salmo repetido como avisos); plantilla JSON vacía de los 66 días por disciplina; `crearContenidoActivo` (real en modo secuencial solo si está completo y revisado, si no la muestra); `npm run contenido:validar` y `npm run contenido:plantilla`; guía de autoría en `docs/contenido/`. 660 tests en 47 suites, typecheck, lint, build de Android, bundle de iOS y `expo-doctor` en verde.
