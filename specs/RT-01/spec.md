@@ -143,9 +143,19 @@ Escenario: Una racha de días sin cumplir es un solo fallo
 
 ## 4b. Contrato del servicio (para quien lo monte)
 `POST <dirección>` con el cuerpo JSON de la foto de uso (`{ id, onboarding, dias: [{ fecha, nivel }], version }`).
-- Guarda o reemplaza la foto por `id` (idempotente) y responde 2xx (por ejemplo 204).
-- Valida la forma: `id` UUID v4, fechas AAAA-MM-DD, `nivel` uno de los tres, y un tamaño máximo razonable. Rechaza lo demás con 4xx.
-- No guarda nada más (ni IP ni encabezados) y no responde con datos de otras personas.
+- Guarda o reemplaza la foto por `id` (idempotente) y responde **204**.
+- Solo acepta el método `POST` (otro método: 405) y un cuerpo de hasta **32 KB** (más: 413). Un cuerpo que no es JSON se rechaza con 400.
+- **Validación estricta** (cualquier incumplimiento: 400, con un código y sin repetir datos de la persona):
+  - La foto es un objeto con **exactamente** `id`, `onboarding`, `dias` y `version`. Un campo de más (por ejemplo `disciplina`, `ancla`, `hora` o `emocion`) se rechaza, para que un error de la app nunca guarde algo sensible (`CAMPO_NO_PERMITIDO`).
+  - `id`: UUID v4 en minúsculas (`ID_INVALIDO`).
+  - `onboarding` y cada `fecha`: fechas reales AAAA-MM-DD (`FECHA_INVALIDA`), desde 2026-01-01 y hasta mañana en UTC (`FECHA_FUERA_DE_RANGO`); ningún día anterior al onboarding (`DIA_ANTERIOR_AL_ONBOARDING`).
+  - `dias`: una lista de hasta 1000 elementos (`DIAS_INVALIDOS`), cada uno con exactamente `fecha` y `nivel`, sin fechas repetidas (`DIA_REPETIDO`).
+  - `nivel`: "15 segundos", "1 minuto" o "5 minutos" (`NIVEL_INVALIDO`).
+  - `version`: de 1 a 32 caracteres entre letras, números y `.+_-` (`VERSION_INVALIDA`).
+  - Cualquier otra forma (no es un objeto, tipos equivocados): `FORMA_INVALIDA`.
+- El acceso a la tabla es **solo del servicio**: las claves públicas no pueden leerla ni escribirla.
+- **No guarda nada más** que la foto y las marcas de creación y actualización: ni IP, ni encabezados, ni el cuerpo en registros. No responde con datos de nadie.
+- Las fechas futuras se rechazan, así que quien adelanta la fecha de su teléfono para probar no actualiza su foto (el rechazo no se muestra en la app).
 
 | Función de métricas | Entrada | Salida |
 |---|---|---|
@@ -157,7 +167,7 @@ Escenario: Una racha de días sin cumplir es un solo fallo
 `proporcion` es null si no hay evaluables o fallos. Las funciones de métricas las usa el análisis de la beta; no las importa la app.
 
 ## 5. Fuera de alcance
-- Montar el servicio y la tabla (decisión y trabajo fuera del código de la app); el contrato está en la sección 4b.
+- Crear la cuenta del servicio y elegir su región (depende de la asesoría jurídica): el código y la guía de despliegue están en `supabase/` y `docs/servicio/uso-anonimo.md`.
 - Borrar datos ya enviados (pendiente de la jurisdicción).
 - Medir si alguien abandona "por culpa" (solo se mide si vuelve).
 - Qué ocurre con los fallos después de completar el ciclo de 66 días cumplidos (Should #9 del PRD).
