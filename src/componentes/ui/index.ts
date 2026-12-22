@@ -1,4 +1,5 @@
 export { Boton } from './Boton';
+export { BotonDeIcono } from './BotonDeIcono';
 export { Chip } from './Chip';
 export { ICONOS, Icono } from './Icono';
 export type { NombreDeIcono } from './Icono';

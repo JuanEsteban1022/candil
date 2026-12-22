@@ -25,6 +25,7 @@ export const ICONOS = {
   campana: 'bell-outline',
   diente: 'tooth-outline',
   lapiz: 'pencil-outline',
+  ajustes: 'cog-outline',
 } as const;
 
 export type NombreDeIcono = keyof typeof ICONOS;

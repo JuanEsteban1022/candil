@@ -24,6 +24,7 @@ type Props = {
   horaActual?: () => string; // hora local HH:MM, evaluada al cargar (por defecto, la del reloj)
   version: number;
   alEmpezarSesion: () => void;
+  alAbrirAjustes?: () => void;
   programador: ProgramadorDeAvisos;
   solicitarPermiso: () => Promise<boolean>;
   abrirAjustes: () => void;
@@ -41,6 +42,7 @@ export function ContenedorInicio({
   horaActual = horaDelReloj,
   version,
   alEmpezarSesion,
+  alAbrirAjustes,
   programador,
   solicitarPermiso,
   abrirAjustes,
@@ -125,6 +127,7 @@ export function ContenedorInicio({
       diasCumplidos={resumen.diasCumplidos}
       mensajeDeGracia={resumen.mensajeDeGracia}
       alEmpezarSesion={alEmpezarSesion}
+      alAbrirAjustes={alAbrirAjustes}
       avisoRecordatorios={
         <AvisoRecordatorios
           estado={aviso}
