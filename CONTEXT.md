@@ -11,7 +11,7 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 | Tarea en curso | feat/hu-004-recordatorio: recordatorios locales (HU-004), pasos B a E |
 | Última tarea cerrada | `chore/spike-notificaciones` (spike de recordatorios locales: resultados en iPhone, ADR-0002 aceptado y planificador de la ventana) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | HU-004, paso E: instalar el manejador de avisos al arrancar, cancelar el aviso de hoy desde la ruta de la sesión, resincronizar al volver de los ajustes (app en primer plano) y actualizar el dominio; después cerrar la tarea. Luego el rediseño de las pantallas (R3 y R4). Android sigue sin verificar |
+| Siguiente paso | Cerrar HU-004 con `/cerrar-tarea` (subir la rama y abrir el PR; la spec cambia en el mismo PR). Luego el rediseño de las pantallas (R3 y R4). HU-004 sin verificar en dispositivo y Android sigue sin verificar |
 
 ---
 

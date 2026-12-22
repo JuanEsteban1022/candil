@@ -8,17 +8,17 @@ import { ActivityIndicator, Linking, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ContenedorInicio } from '../componentes/inicio/ContenedorInicio';
+import { useAlVolverAlPrimerPlano } from '../componentes/inicio/useAlVolverAlPrimerPlano';
 import { Onboarding } from '../componentes/onboarding/Onboarding';
 import type { Habito } from '../dominio/configurar-habito';
 import { fechaLocal } from '../infraestructura/fecha';
 import { solicitarPermisoNotificaciones } from '../infraestructura/permiso-notificaciones';
-import { ProgramadorDeAvisosExpo } from '../infraestructura/programador-de-avisos-expo';
+import { programadorDeAvisos } from '../infraestructura/programador-compartido';
 import { RepositorioDiasCumplidosAsyncStorage } from '../infraestructura/repositorio-dias-cumplidos-asyncstorage';
 import { RepositorioHabitoAsyncStorage } from '../infraestructura/repositorio-habito-asyncstorage';
 
 const repositorio = new RepositorioHabitoAsyncStorage();
 const repositorioDias = new RepositorioDiasCumplidosAsyncStorage();
-const programador = new ProgramadorDeAvisosExpo();
 
 export default function Inicio() {
   const router = useRouter();
@@ -50,6 +50,10 @@ export default function Inicio() {
     }, []),
   );
 
+  // Al volver a Candil desde los ajustes del teléfono (por ejemplo, tras conceder el permiso de
+  // notificaciones) la pantalla no cambia, así que se resincroniza al volver al primer plano.
+  useAlVolverAlPrimerPlano(() => setVersion((v) => v + 1));
+
   if (cargando) {
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
@@ -67,7 +71,7 @@ export default function Inicio() {
           hoy={fechaLocal}
           version={version}
           alEmpezarSesion={() => router.push('/sesion')}
-          programador={programador}
+          programador={programadorDeAvisos}
           solicitarPermiso={solicitarPermisoNotificaciones}
           abrirAjustes={() => {
             Linking.openSettings().catch(() => undefined);

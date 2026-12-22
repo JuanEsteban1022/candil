@@ -10,9 +10,11 @@ import { Sesion } from '../componentes/sesion/Sesion';
 import type { Habito } from '../dominio/configurar-habito';
 import type { ContenidoDelDia } from '../dominio/contenido';
 import { semillaDeHabito } from '../dominio/orden-del-contenido';
+import { cancelarRecordatorioDelDia } from '../dominio/recordatorios';
 import { crearContenidoDelDia } from '../infraestructura/contenido';
 import { BANCO_DE_MUESTRA } from '../infraestructura/contenido-de-muestra';
 import { fechaLocal } from '../infraestructura/fecha';
+import { programadorDeAvisos } from '../infraestructura/programador-compartido';
 import { RepositorioDiasCumplidosAsyncStorage } from '../infraestructura/repositorio-dias-cumplidos-asyncstorage';
 import { RepositorioHabitoAsyncStorage } from '../infraestructura/repositorio-habito-asyncstorage';
 
@@ -74,6 +76,10 @@ export default function RutaSesion() {
         contenido={contenido}
         hoy={fechaLocal}
         alVolver={() => (puedeVolver ? router.back() : router.replace('/'))}
+        // HU-004 R6: el aviso de ese día se cancela en cuanto el día queda registrado.
+        alCumplirDia={(fecha) =>
+          cancelarRecordatorioDelDia(fecha, { programador: programadorDeAvisos }).then(() => undefined)
+        }
       />
     </SafeAreaView>
   );
