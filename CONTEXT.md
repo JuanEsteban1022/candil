@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | — |
+| Tarea en curso | `feat/hu-002b-sesion-diaria`: pantalla de sesión con los 3 niveles y contenido de muestra (HU-002, parte b) |
 | Última tarea cerrada | `feat/hu-002a-dias-cumplidos` (HU-002 parte a: dominio y persistencia de días cumplidos) |
 | Fecha | 2026-12-22 |
-| Siguiente paso | Fusionar el PR de HU-002a y planificar HU-002 (b): pantalla de sesión y contenido de muestra. El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
+| Siguiente paso | Aprobar el plan de HU-002 (b) y empezar por la spec y la historia. El spike de recordatorios sigue en `chore/spike-notificaciones` (PR #6, borrador) a la espera de las pruebas en dispositivo |
 
 ---
 

@@ -1,7 +1,7 @@
 # Spec · HU-002 Hacer mi sesión del día en el nivel que pueda
 
 > Spec viva: cambia **en el mismo PR** que el código. Va en `specs/HU-002/spec.md`.
-> La historia se construye en dos partes. Esta spec cubre hoy la **parte (a)**: dominio y persistencia de días cumplidos. La parte (b), pantalla de sesión y contenido, se añadirá aquí cuando se planifique.
+> La historia se construye en dos partes. La **parte (a)** es el dominio y la persistencia de días cumplidos (ya construida). La **parte (b)** es la pantalla de sesión con los 3 niveles y el contenido de muestra (esta spec la incorpora en las reglas R10 a R17 y en los contratos de la sección 4).
 
 ## 1. Contexto
 Cada día el usuario hace una sesión en el nivel que pueda (15 segundos, 1 minuto o 5 minutos) y toca "Terminé". Ese momento registra el día como cumplido, con su nivel, en el dispositivo.
@@ -9,7 +9,7 @@ La parte (a) define cómo se registra, cómo se evita contar un día dos veces y
 
 ## 2. Criterios de aceptación
 
-Los escenarios 1, 2, 3, 5, 6 y 7 se prueban en la parte (a). El escenario 4 es de interfaz y se prueba en la parte (b), porque el día solo se registra al tocar "Terminé".
+**Parte (a), en el dominio:** escenarios 1, 2, 3, 5, 6 y 7. **Parte (b), en pantalla:** escenarios 1, 2, 4, 5, 6, 7, 8, 9 y 10 (el 4, "salir antes de terminar", es de interfaz porque el día solo se registra al tocar "Terminé"). El escenario 3 se cubre en pantalla con el 8: una sesión ya cumplida no permite volver a elegir nivel.
 
 ```gherkin
 Escenario: Daniela hace la sesión corta en un día pesado
@@ -17,6 +17,7 @@ Escenario: Daniela hace la sesión corta en un día pesado
   Cuando abre la sesión y elige el nivel de 15 segundos
   Y toca "Terminé"
   Entonces Candil registra el día 2027-01-06 como cumplido en el nivel de 15 segundos
+  Y muestra el mensaje "Día cumplido" con "Llevas 3 de 66 días"
 
 Escenario: Daniela hace la sesión larga un día tranquilo
   Dado que es el sábado 2027-01-09, día 6 de 66, y Daniela configuró "Lectura de un Salmo"
@@ -54,6 +55,26 @@ Escenario: El dispositivo no puede guardar el día
   Cuando toca "Terminé"
   Entonces el día 2027-01-08 no queda como cumplido
   Y Candil muestra el mensaje "No pudimos guardar tu día. Inténtalo de nuevo"
+
+Escenario: Volver a la sesión cuando el día ya está cumplido
+  Dado que Daniela ya cumplió el día 2027-01-06 con el nivel de 1 minuto
+  Cuando abre la sesión de nuevo ese mismo día
+  Entonces ve el mensaje "Ya cumpliste hoy" con "Llevas 1 de 66 días"
+  Y ve el texto del nivel de 1 minuto para releerlo
+  Y no ve el botón "Terminé"
+  Y ve el botón "Volver al inicio"
+
+Escenario: El contenido sigue los días cumplidos, no el calendario
+  Dado que Daniela configuró "Oración guiada" y cumplió solo 2 días, el 2027-01-04 y el 2027-01-05
+  Cuando abre la sesión el 2027-01-12 y elige el nivel de 1 minuto
+  Entonces ve el texto del día 3 de la oración guiada para ese nivel
+  Y no ve el texto del día 9
+
+Escenario: Cambiar de nivel antes de terminar
+  Dado que Daniela eligió el nivel de 5 minutos el 2027-01-06 y está leyendo el texto
+  Cuando toca "Cambiar nivel" y elige el nivel de 15 segundos
+  Entonces ve el texto del nivel de 15 segundos
+  Y el día 2027-01-06 todavía no queda como cumplido
 ```
 
 ## 3. Reglas de negocio
@@ -65,7 +86,17 @@ Escenario: El dispositivo no puede guardar el día
 - **R6.** Si el almacenamiento falla al guardar, el día no cuenta y se devuelve un error; la app no se cierra.
 - **R7.** En la parte (a) no hay tope de días cumplidos. Qué ocurre al completar el ciclo de 66 días es el Should #9, fuera de esta spec.
 - **R8.** Los datos solo se guardan en el dispositivo. Si los datos guardados están corruptos, se tratan como vacíos y las entradas inválidas se ignoran.
-- **R9 (para la parte b).** El día del ciclo que lee el contenido es **días cumplidos + 1**, no el calendario.
+- **R9.** El día del ciclo que lee el contenido es **días cumplidos + 1**, no el calendario, con un máximo de 66 (pasado ese punto se repite el texto del día 66; qué ocurre al completar el ciclo es el Should #9).
+
+**Parte (b), pantalla de sesión**
+- **R10.** La sesión tiene cuatro estados: elegir nivel ("¿Cómo está tu día?"), leer el texto con el botón "Terminé", día completado ("Día cumplido" y "Llevas N de 66 días") y ya cumplido.
+- **R11.** "Terminé" calcula la fecha **en el momento del toque**, no al abrir la sesión (R3). El botón queda desactivado mientras se guarda.
+- **R12.** Si el día de hoy ya está cumplido, la sesión muestra "Ya cumpliste hoy" con "Llevas N de 66 días" y el texto del nivel registrado (el del primer registro) para releerlo. No hay botón "Terminé"; hay "Volver al inicio". No se pide marcar nada de nuevo.
+- **R13.** Antes de tocar "Terminé" se puede tocar "Cambiar nivel" y elegir otro. Cambiar de nivel no registra nada.
+- **R14.** Salir de la sesión sin tocar "Terminé" no registra nada y no muestra ningún mensaje de culpa ni de fallo.
+- **R15.** El texto de cada sesión sale de `contenidoDelDia(disciplina, nivel, diaDelCiclo)`. La disciplina es la del hábito configurado en HU-001.
+- **R16.** El contenido de esta parte es **de muestra**: 3 días × 3 niveles × 2 disciplinas. Pasado el día 3 se repite en ciclo (el día 4 usa el texto del día 1). El contenido real lo reemplaza sin tocar la pantalla.
+- **R17.** El inicio ofrece "Hacer mi sesión de hoy". Con 0 días cumplidos muestra "Día 1 de 66"; con N ≥ 1, "N de 66 días cumplidos". El porcentaje del círculo es días cumplidos sobre 66, redondeado al entero más cercano (el anillo real es de HU-005).
 
 ## 4. Contrato
 
@@ -86,18 +117,25 @@ Escenario: El dispositivo no puede guardar el día
 |---|---|---|
 | NO_SE_PUDO_GUARDAR | El almacenamiento del dispositivo falla al guardar | "No pudimos guardar tu día. Inténtalo de nuevo" |
 
+**Funciones del ciclo y del contenido** (parte b, dominio)
+
+| Función | Entrada | Salida |
+|---|---|---|
+| `diaDelCiclo(diasCumplidos)` | número ≥ 0 | `diasCumplidos + 1`, con máximo 66 |
+| `porcentajeDelCiclo(diasCumplidos)` | número ≥ 0 | `diasCumplidos / 66` redondeado al entero más cercano, entre 0 y 100 |
+| `contenidoDelDia(disciplina, nivel, diaDelCiclo)` | disciplina, nivel y día del ciclo (1 a 66) | `{ texto }` del nivel; el contenido real y el de muestra devuelven siempre un texto (R16) |
+
 **`RepositorioDiasCumplidos`** (interfaz del dominio)
 - `obtenerTodos()`: devuelve todos los días cumplidos. También lo usa el planificador de recordatorios de HU-004.
 - `guardarSiNoExiste(día)`: guarda el día solo si esa fecha no existe y devuelve el día que quedó (el existente o el nuevo) y si lo creó. Debe ser **atómico**: dos llamadas simultáneas para la misma fecha crean un solo día.
 
 ## 5. Fuera de alcance
-- La pantalla de sesión, el botón "Terminé" y el texto de cada nivel (parte b).
-- El contenido de los 66 días y la interfaz `contenidoDelDia` (parte b y tarea aparte).
+- El contenido real de los 66 días (396 piezas): es una tarea aparte; la parte (b) usa contenido de muestra.
 - El micro-cierre emocional (HU-003), el anillo de constancia y el mensaje de gracia (HU-005) y el recordatorio (HU-004).
 - Qué ocurre al completar el ciclo de 66 días (Should #9).
-- Escenario 4 ("salir antes de terminar"), que se prueba en la parte (b).
+- El anillo real y el mensaje de gracia (HU-005), el micro-cierre emocional (HU-003) y el recordatorio (HU-004).
 
 ## 6. Preguntas abiertas
-- **Contenido (parte b):** volumen y autor de las 396 piezas, y la firma de `contenidoDelDia(disciplina, nivel, diaDelCiclo)`.
-- **Qué muestra la pantalla tras tocar "Terminé" cuando el día ya estaba cumplido** (parte b).
+- **Contenido real:** volumen, autor y versión bíblica definitiva de las 396 piezas. La muestra usa la Reina-Valera 1909 (dominio público) y oraciones guiadas originales.
+- **Qué hace el inicio si el contenido de un día no existe** una vez llegue el contenido real: hoy la muestra siempre devuelve un texto.
 - **Corrupción de datos:** la lectura tolerante evita fallar, pero un dato corrupto se pierde al siguiente guardado. Se acepta en el MVP.
