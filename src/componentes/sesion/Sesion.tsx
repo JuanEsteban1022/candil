@@ -174,6 +174,9 @@ export function Sesion({
     case 'leyendo':
       return (
         <LecturaSesion
+          cabecera={`${habito.disciplina} · ${estado.nivel}`}
+          etiqueta={`Día ${diaDelCiclo(diasAlAbrir)} · ${habito.ancla}`}
+          alVolver={alVolver}
           texto={
             contenido(habito.disciplina, estado.nivel, diaDelCiclo(diasAlAbrir)).texto
           }
