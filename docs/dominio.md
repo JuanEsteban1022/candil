@@ -17,7 +17,7 @@ Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
 | Modo del contenido *(nuevo)* | Cómo se recorre el banco: *aleatorio* (orden propio de cada persona, por rondas y sin repetir; contenido de muestra) o *secuencial* (la posición n es el tema n; contenido real de 66 días) | Con 14 temas, la ronda 1 recorre los 14 sin repetir ninguno |
 | Día del ciclo *(nuevo)* | Posición que lee el contenido: días cumplidos + 1, no el calendario. Quien falta una semana retoma donde se quedó | Con 2 días cumplidos, el siguiente es el día 3 |
 | Anillo de constancia | Progreso visual del ciclo: días cumplidos sobre 66, en porcentaje entero | 50 % |
-| Micro-cierre emocional | Toque opcional al terminar la sesión para marcar cómo se siente el usuario | "Agradecido" |
+| Micro-cierre emocional | Toque opcional al terminar la sesión para marcar cómo se siente el usuario. Se guarda en el día que se cumplió, la primera emoción gana y solo vive en el dispositivo | "Agradecido" |
 | Emoción | Una de tres opciones del micro-cierre | En paz, Agradecido, Fortalecido |
 | Recordatorio | Notificación local a la hora del ancla, que no se envía si el día ya está cumplido | "Antes de dormir, abre Candil" |
 | Mensaje de gracia | Texto de retorno tras días sin cumplir, sin culpa ni contadores | "Cada día cuenta. Empieza hoy con 15 segundos." |
@@ -42,7 +42,7 @@ Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
 ## Agregados
 | Raíz | Contiene | Regla que protege |
 |---|---|---|
-| Hábito | Días cumplidos, disciplina, ancla, hora del ancla | Hay una sola disciplina activa. Un día solo se cuenta una vez y se conserva el nivel del primer registro. El progreso es días cumplidos sobre 66 y nunca baja. No hay racha ni días atrasados |
+| Hábito | Días cumplidos, disciplina, ancla, hora del ancla | Hay una sola disciplina activa. Un día solo se cuenta una vez y se conserva el nivel del primer registro. La emoción es opcional, se guarda una sola vez (la primera gana) y un error al guardarla nunca deshace el día. El progreso es días cumplidos sobre 66 y nunca baja. No hay racha ni días atrasados |
 
 ## Eventos de dominio
 En pasado: `AlgoOcurrido`.
