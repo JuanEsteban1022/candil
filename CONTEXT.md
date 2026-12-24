@@ -8,8 +8,8 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `feat/molde-salmos` abierto: parte (d), el molde de los Salmos) |
-| Última tarea cerrada | `fix/rvr09-ortografia-completa` (ortografía actual de la Reina-Valera 1909 completa, PR #45) |
+| Tarea en curso | (ninguna; PR de `feat/contenido-salmos-dias-1-a-10` abierto) |
+| Última tarea cerrada | `feat/molde-salmos` (molde de los Salmos: marcadores, versículo clave y composición, PR #46) |
 | Fecha | 2026-12-24 |
 | Siguiente paso | Tú: desplegar el servicio de RT-01 en Supabase (`candil-uso`, East US) con la guía `docs/servicio/uso-anonimo.md` y probarlo desde el iPhone; reunir lo legal de RT-01; revisar en Expo Go el emblema de la cabecera de "Hoy" y avisar si hace falta ajustar el tamaño (36 px); pasar los versículos de los Salmos (Reina-Valera 1909). Tú: la revisión pastoral de los 66 días de Oración guiada y los versículos de los Salmos. Tú: aprobar la lista de pasajes (`docs/contenido/propuesta-salmos.md`) y pasarme los versículos exactos. Yo: con ellos, escribir los 396 textos y cargar las citas; los 66 días de Oración ya están cargados. **Android queda aparcado por ahora** |
 
@@ -62,6 +62,13 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/contenido-salmos-dias-1-a-10 · Lectura de un Salmo, días 1 a 10 · 2026-12-24
+- Origen: la persona dueña pidió empezar a redactar y cargar los textos de Lectura de un Salmo sobre el molde nuevo, por bloques de diez días y proponiendo el versículo clave.
+- Entregable: los días 1 a 10 cargados en `lectura-de-un-salmo.json` en `borrador` (tema, cita, `versiculoClave` y los tres textos con su marcador) y `docs/contenido/propuesta-salmos-dias-1-a-10.md`, que muestra cada texto compuesto con la Reina-Valera 1909, tal como lo verá la persona. `npm run contenido:validar`: Lectura de un Salmo 10/66 en cada nivel, 0 revisados, sin errores ni avisos. 1132 tests, typecheck, lint y build en verde.
+- Versículos clave propuestos: 8, 9, 10, 22, 1, 105, 8, 8, 7 y 6 (días 1 a 10).
+- Hallazgo para la revisión: Salmo 145:9 trae en la fuente de API.Bible "Y sus misericordia sobre todas sus obras"; la Reina-Valera 1909 dice "misericordias". No se corrigió: hay que comprobarlo contra la edición y, si procede, ajustarlo en `versiculos/rvr09.json` y en el script `preparar-versiculos.mjs`.
+- Pendiente: la revisión del bloque; los días 11 a 66; la parte (c), selector en Ajustes; decidir si se incluye `spabes`; la revisión pastoral y la del texto de la RVR09.
 
 ### feat/molde-salmos · Molde de los Salmos, versión bíblica parte (d) · 2026-12-24
 - Origen: la persona dueña aprobó el plan de la parte (d) (marcadores, versículo clave, composición sin números de versículo y con la cita al pie, y solo `{{versiculo}}` en 15 segundos).
