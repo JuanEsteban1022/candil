@@ -8,8 +8,8 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `docs/propuesta-salmos` abierto) |
-| Última tarea cerrada | `feat/contenido-oracion-dias-21-a-66` (Oración guiada 66/66 cargada, PR #40) |
+| Tarea en curso | (ninguna; PR de `feat/version-biblica` abierto: parte (a), el dominio) |
+| Última tarea cerrada | `docs/propuesta-salmos` (lista de los 66 Salmos aprobada, PR #41) |
 | Fecha | 2026-12-24 |
 | Siguiente paso | Tú: desplegar el servicio de RT-01 en Supabase (`candil-uso`, East US) con la guía `docs/servicio/uso-anonimo.md` y probarlo desde el iPhone; reunir lo legal de RT-01; revisar en Expo Go el emblema de la cabecera de "Hoy" y avisar si hace falta ajustar el tamaño (36 px); pasar los versículos de los Salmos (Reina-Valera 1909). Tú: la revisión pastoral de los 66 días de Oración guiada y los versículos de los Salmos. Tú: aprobar la lista de pasajes (`docs/contenido/propuesta-salmos.md`) y pasarme los versículos exactos. Yo: con ellos, escribir los 396 textos y cargar las citas; los 66 días de Oración ya están cargados. **Android queda aparcado por ahora** |
 
@@ -62,6 +62,12 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/version-biblica · Versión bíblica elegible, parte (a) · 2026-12-24
+- Origen: la persona dueña pidió que la versión del texto bíblico de los Salmos se pueda elegir entre las que ofrece API.Bible.
+- Entregable: `docs/adr/0004-version-biblica-del-salmo.md`, `specs/version-biblica/spec.md` (partes a a d), el término "Versión bíblica" en `docs/dominio.md` y el dominio `src/dominio/version-biblica.ts` (catálogo, versión por defecto `rvr09`, `versionElegida` y `seOfreceElegirVersion`), con sus pruebas escritas en rojo primero. 1005 tests, typecheck y lint en verde.
+- Decisiones: el texto se descarga antes y se incluye en la app (sin API en tiempo de ejecución ni clave en la app); solo versiones de dominio público (RVR09 y `spabes`, CC0, si se confirma; `spaPdDpt` y VBL tienen Creative Commons con condiciones y la NTV copyright); la elección vive en Ajustes, cambia solo el texto del Salmo y nunca se envía en RT-01; el selector se oculta con una sola versión incluida.
+- Pendiente: decidir si se incluye `spabes` (hay que descargar y leer sus 66 pasajes); modernizar la ortografía del texto de la Reina-Valera 1909 descargado (PR #42); partes (b) guardado y archivos de versículos, (c) selector en Ajustes y (d) molde de los textos de los Salmos; luego, los 396 textos y la revisión pastoral.
 
 ### docs/propuesta-salmos · Propuesta de los 66 Salmos · 2026-12-24
 - Origen: la persona dueña pidió una lista de un pasaje por día, alineada con el tema de Oración guiada, para pasar después los textos de la Reina-Valera 1909.
