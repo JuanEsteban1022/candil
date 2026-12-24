@@ -26,6 +26,25 @@ const ORTOGRAFIA = {
     ['primera palabra en mayúsculas "ALZARÉ"', /(?<![\p{L}])ALZARÉ(?![\p{L}])/gu, 'Alzaré', 1],
     ['primera palabra en mayúsculas "BENDECIRÉ"', /(?<![\p{L}])BENDECIRÉ(?![\p{L}])/gu, 'Bendeciré', 1],
     ['primera palabra en mayúsculas "JEHOVÁ"', /(?<![\p{L}])JEHOVÁ(?![\p{L}])/gu, 'Jehová', 2],
+    // La edición pone en mayúsculas la primera palabra de algunos Salmos. "JAH" no se toca: es el
+    // nombre divino y así se imprime.
+    ['primera palabra en mayúsculas "AMO"', /(?<![\p{L}])AMO(?![\p{L}])/gu, 'Amo', 1],
+    ['primera palabra en mayúsculas "BIENAVENTURADO"', /(?<![\p{L}])BIENAVENTURADO(?![\p{L}])/gu, 'Bienaventurado', 1],
+    ['primera palabra en mayúsculas "CANTAD"', /(?<![\p{L}])CANTAD(?![\p{L}])/gu, 'Cantad', 1],
+    ['primera palabra en mayúsculas "CUANDO"', /(?<![\p{L}])CUANDO(?![\p{L}])/gu, 'Cuando', 1],
+    ['primera palabra en mayúsculas "DIOS"', /(?<![\p{L}])DIOS(?![\p{L}])/gu, 'Dios', 1],
+    ['primera palabra en mayúsculas "EL"', /(?<![\p{L}])EL(?![\p{L}])/gu, 'El', 1],
+    ['primera palabra en mayúsculas "HASTA"', /(?<![\p{L}])HASTA(?![\p{L}])/gu, 'Hasta', 1],
+    ['primera palabra en mayúsculas "LAS"', /(?<![\p{L}])LAS(?![\p{L}])/gu, 'Las', 1],
+    ['primera palabra en mayúsculas "MIRAD"', /(?<![\p{L}])MIRAD(?![\p{L}])/gu, 'Mirad', 1],
+    ['primera palabra en mayúsculas "MISERICORDIA"', /(?<![\p{L}])MISERICORDIA(?![\p{L}])/gu, 'Misericordia', 1],
+    ['primera palabra en mayúsculas "RESIGNADAMENTE"', /(?<![\p{L}])RESIGNADAMENTE(?![\p{L}])/gu, 'Resignadamente', 1],
+    ['primera palabra en mayúsculas "SI"', /(?<![\p{L}])SI(?![\p{L}])/gu, 'Si', 1],
+    ['primeras palabras en mayúsculas "A TI"', /(?<![\p{L}])A TI(?![\p{L}])/gu, 'A ti', 1],
+    // Imperativo de "oír" y pronombre "Él" (Dios), que la edición escribe sin tilde.
+    ['imperativo "oid" lleva tilde', /(?<![\p{L}])oid(?![\p{L}])/gu, 'oíd', 1],
+    ['pronombre "El sana" (Dios) lleva tilde', /(?<![\p{L}])El sana(?![\p{L}])/gu, 'Él sana', 1],
+    ['pronombre "El nos hizo" (Dios) lleva tilde', /(?<![\p{L}])El nos hizo(?![\p{L}])/gu, 'Él nos hizo', 1],
   ],
 };
 

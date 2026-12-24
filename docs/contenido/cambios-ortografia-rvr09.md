@@ -14,8 +14,24 @@ Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versi
 | primera palabra en mayúsculas "ALZARÉ" | 1 |
 | primera palabra en mayúsculas "BENDECIRÉ" | 1 |
 | primera palabra en mayúsculas "JEHOVÁ" | 2 |
+| primera palabra en mayúsculas "AMO" | 1 |
+| primera palabra en mayúsculas "BIENAVENTURADO" | 1 |
+| primera palabra en mayúsculas "CANTAD" | 1 |
+| primera palabra en mayúsculas "CUANDO" | 1 |
+| primera palabra en mayúsculas "DIOS" | 1 |
+| primera palabra en mayúsculas "EL" | 1 |
+| primera palabra en mayúsculas "HASTA" | 1 |
+| primera palabra en mayúsculas "LAS" | 1 |
+| primera palabra en mayúsculas "MIRAD" | 1 |
+| primera palabra en mayúsculas "MISERICORDIA" | 1 |
+| primera palabra en mayúsculas "RESIGNADAMENTE" | 1 |
+| primera palabra en mayúsculas "SI" | 1 |
+| primeras palabras en mayúsculas "A TI" | 1 |
+| imperativo "oid" lleva tilde | 1 |
+| pronombre "El sana" (Dios) lleva tilde | 1 |
+| pronombre "El nos hizo" (Dios) lleva tilde | 1 |
 
-## Cada cambio (68 líneas)
+## Cada cambio (78 líneas)
 - **Salmo 143:8-10, v. 8**
   - antes: Hazme oir por la mañana tu misericordia,
   - ahora: Hazme oír por la mañana tu misericordia,
@@ -28,6 +44,9 @@ Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versi
 - **Salmo 143:8-10, v. 10**
   - antes: Tu buen espíritu me guíe á tierra de rectitud.
   - ahora: Tu buen espíritu me guíe a tierra de rectitud.
+- **Salmo 67:1-2, v. 1**
+  - antes: DIOS tenga misericordia de nosotros, y nos bendiga;
+  - ahora: Dios tenga misericordia de nosotros, y nos bendiga;
 - **Salmo 119:105, v. 105**
   - antes: Lámpara es á mis pies tu palabra,
   - ahora: Lámpara es a mis pies tu palabra,
@@ -64,6 +83,9 @@ Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versi
 - **Salmo 112:5-9, v. 9**
   - antes: Esparce, da á los pobres:
   - ahora: Esparce, da a los pobres:
+- **Salmo 126:1-3, v. 1**
+  - antes: CUANDO Jehová hiciere tornar la cautividad de Sión,
+  - ahora: Cuando Jehová hiciere tornar la cautividad de Sión,
 - **Salmo 126:1-3, v. 2**
   - antes: Grandes cosas ha hecho Jehová con éstos.
   - ahora: Grandes cosas ha hecho Jehová con estos.
@@ -76,6 +98,9 @@ Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versi
 - **Salmo 131:1-3, v. 1**
   - antes: JEHOVÁ, no se ha envanecido mi corazón, ni mis ojos se enaltecieron;
   - ahora: Jehová, no se ha envanecido mi corazón, ni mis ojos se enaltecieron;
+- **Salmo 89:1-2, v. 1**
+  - antes: LAS misericordias de Jehová cantaré perpetuamente;
+  - ahora: Las misericordias de Jehová cantaré perpetuamente;
 - **Salmo 86:5-7, v. 6**
   - antes: Y está atento á la voz de mis ruegos.
   - ahora: Y está atento a la voz de mis ruegos.
@@ -88,6 +113,9 @@ Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versi
 - **Salmo 34:1-3, v. 3**
   - antes: Y ensalcemos su nombre á una.
   - ahora: Y ensalcemos su nombre a una.
+- **Salmo 127:1-2, v. 1**
+  - antes: SI Jehová no edificare la casa,
+  - ahora: Si Jehová no edificare la casa,
 - **Salmo 127:1-2, v. 2**
   - antes: Por demás os es el madrugar á levantaros, el veniros tarde á reposar,
   - ahora: Por demás os es el madrugar a levantaros, el veniros tarde a reposar,
@@ -96,7 +124,7 @@ Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versi
   - ahora: Pues que a su amado dará Dios el sueño.
 - **Salmo 116:1-2, v. 1**
   - antes: AMO á Jehová, pues ha oído
-  - ahora: AMO a Jehová, pues ha oído
+  - ahora: Amo a Jehová, pues ha oído
 - **Salmo 116:1-2, v. 2**
   - antes: Porque ha inclinado á mí su oído,
   - ahora: Porque ha inclinado a mí su oído,
@@ -109,12 +137,18 @@ Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versi
 - **Salmo 85:8-10, v. 9**
   - antes: Ciertamente cercana está su salud á los que le temen;
   - ahora: Ciertamente cercana está su salud a los que le temen;
+- **Salmo 41:1-3, v. 1**
+  - antes: BIENAVENTURADO el que piensa en el pobre:
+  - ahora: Bienaventurado el que piensa en el pobre:
 - **Salmo 41:1-3, v. 2**
   - antes: Y no lo entregues á la voluntad de sus enemigos.
   - ahora: Y no lo entregues a la voluntad de sus enemigos.
 - **Salmo 141:3, v. 3**
   - antes: Pon, oh Jehová, guarda á mi boca:
   - ahora: Pon, oh Jehová, guarda a mi boca:
+- **Salmo 123:1-2, v. 1**
+  - antes: A TI que habitas en los cielos,
+  - ahora: A ti que habitas en los cielos,
 - **Salmo 123:1-2, v. 2**
   - antes: He aquí como los ojos de los siervos miran á la mano de sus señores,
   - ahora: He aquí como los ojos de los siervos miran a la mano de sus señores,
@@ -132,16 +166,19 @@ Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versi
   - ahora: Estos confían en carros, y aquellos en caballos:
 - **Salmo 147:3-5, v. 3**
   - antes: El sana á los quebrantados de corazón,
-  - ahora: El sana a los quebrantados de corazón,
+  - ahora: Él sana a los quebrantados de corazón,
 - **Salmo 40:1-3, v. 1**
   - antes: RESIGNADAMENTE esperé á Jehová,
-  - ahora: RESIGNADAMENTE esperé a Jehová,
+  - ahora: Resignadamente esperé a Jehová,
 - **Salmo 40:1-3, v. 1**
   - antes: E inclinóse á mí, y oyó mi clamor.
   - ahora: E inclinóse a mí, y oyó mi clamor.
 - **Salmo 40:1-3, v. 3**
   - antes: Puso luego en mi boca canción nueva, alabanza á nuestro Dios.
   - ahora: Puso luego en mi boca canción nueva, alabanza a nuestro Dios.
+- **Salmo 133:1-3, v. 1**
+  - antes: ¡MIRAD cuán bueno y cuán delicioso es
+  - ahora: ¡Mirad cuán bueno y cuán delicioso es
 - **Salmo 146:7-9, v. 7**
   - antes: Que hace derecho á los agraviados;
   - ahora: Que hace derecho a los agraviados;
@@ -171,7 +208,7 @@ Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versi
   - ahora: Que saca a los aprisionados con grillos:
 - **Salmo 66:16-17, v. 16**
   - antes: Venid, oid todos los que teméis á Dios,
-  - ahora: Venid, oid todos los que teméis a Dios,
+  - ahora: Venid, oíd todos los que teméis a Dios,
 - **Salmo 66:16-17, v. 16**
   - antes: Y contaré lo que ha hecho á mi alma.
   - ahora: Y contaré lo que ha hecho a mi alma.
@@ -186,19 +223,25 @@ Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versi
   - ahora: Vendré a las valentías del Señor Jehová:
 - **Salmo 100:1-5, v. 1**
   - antes: CANTAD alegres á Dios, habitantes de toda la tierra.
-  - ahora: CANTAD alegres a Dios, habitantes de toda la tierra.
+  - ahora: Cantad alegres a Dios, habitantes de toda la tierra.
 - **Salmo 100:1-5, v. 2**
   - antes: Servid á Jehová con alegría:
   - ahora: Servid a Jehová con alegría:
 - **Salmo 100:1-5, v. 3**
   - antes: El nos hizo, y no nosotros á nosotros mismos.
-  - ahora: El nos hizo, y no nosotros a nosotros mismos.
+  - ahora: Él nos hizo, y no nosotros a nosotros mismos.
 - **Salmo 1:2-3, v. 3**
   - antes: Y será como el árbol plantado junto á arroyos de aguas,
   - ahora: Y será como el árbol plantado junto a arroyos de aguas,
+- **Salmo 13:1-6, v. 1**
+  - antes: ¿HASTA cuándo, Jehová? ¿me olvidarás para siempre?
+  - ahora: ¿Hasta cuándo, Jehová? ¿me olvidarás para siempre?
 - **Salmo 13:1-6, v. 6**
   - antes: Cantaré á Jehová,
   - ahora: Cantaré a Jehová,
+- **Salmo 91:1-4, v. 1**
+  - antes: EL que habita al abrigo del Altísimo,
+  - ahora: El que habita al abrigo del Altísimo,
 - **Salmo 91:1-4, v. 2**
   - antes: Diré yo á Jehová: Esperanza mía, y castillo mío;
   - ahora: Diré yo a Jehová: Esperanza mía, y castillo mío;
@@ -211,6 +254,9 @@ Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versi
 - **Salmo 27:13-14, v. 14**
   - antes: Sí, espera á Jehová.
   - ahora: Sí, espera a Jehová.
+- **Salmo 101:1-2, v. 1**
+  - antes: MISERICORDIA y juicio cantaré:
+  - ahora: Misericordia y juicio cantaré:
 - **Salmo 101:1-2, v. 2**
   - antes: Cuando vinieres á mí:
   - ahora: Cuando vinieres a mí:

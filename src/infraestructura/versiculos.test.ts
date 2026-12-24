@@ -92,6 +92,29 @@ describe('ortografía actual de la Reina-Valera 1909', () => {
     expect(texto).not.toMatch(/JEHOVÁ|ALZARÉ|BENDECIRÉ/);
   });
 
+  test('ninguna palabra queda toda en mayúsculas, salvo el nombre divino "JAH"', () => {
+    const versiculos = Object.values(
+      VERSIONES_INCLUIDAS.find((v) => v.version === 'rvr09')?.pasajes ?? {},
+    ).flat();
+    const enMayusculas = versiculos
+      .flatMap((v) => v.lineas)
+      .flatMap((linea) => linea.match(/(?<![\p{L}])\p{Lu}{2,}(?![\p{L}])/gu) ?? [])
+      .filter((palabra) => palabra !== 'JAH');
+
+    expect(enMayusculas).toEqual([]);
+  });
+
+  test('"oíd" lleva tilde y "Él" lleva tilde cuando es Dios quien actúa', () => {
+    expect(texto).not.toMatch(/(?<![\p{L}])oid(?![\p{L}])/u);
+    expect(pasajeDe('rvr09', 'Salmo 66:16-17')?.[0].lineas[0]).toBe('Venid, oíd todos los que teméis a Dios,');
+    expect(pasajeDe('rvr09', 'Salmo 147:3-5')?.[0].lineas[0]).toBe('Él sana a los quebrantados de corazón,');
+    expect(pasajeDe('rvr09', 'Salmo 100:1-5')?.[2].lineas[1]).toBe('Él nos hizo, y no nosotros a nosotros mismos.');
+  });
+
+  test('el artículo "El" sigue sin tilde donde no es un pronombre', () => {
+    expect(pasajeDe('rvr09', 'Salmo 91:1-4')?.[0].lineas[0]).toBe('El que habita al abrigo del Altísimo,');
+  });
+
   test('conserva el nombre "Jehová"', () => {
     expect(texto).toContain('Jehová');
   });
