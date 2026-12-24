@@ -1,8 +1,8 @@
 # Cambios de ortografía · rvr09
 
-Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versiculos-rv1909.json`. **Solo ortografía**: no se cambia ninguna palabra, el orden ni la sintaxis de la edición (por ejemplo, se conservan formas como "Acordaréme" o "Guiárame").
+Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versiculos-rv1909.json`. Las reglas de **ortografía** no cambian ninguna palabra, el orden ni la sintaxis de la edición (por ejemplo, se conservan formas como "Acordaréme" o "Guiárame"). Las **correcciones de la fuente** sí cambian una palabra, y solo se hacen con la edición a la vista.
 
-## Reglas
+## Reglas de ortografía
 | Regla | Veces |
 |---|---|
 | preposición "á" sin tilde | 62 |
@@ -31,7 +31,12 @@ Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versi
 | pronombre "El sana" (Dios) lleva tilde | 1 |
 | pronombre "El nos hizo" (Dios) lleva tilde | 1 |
 
-## Cada cambio (78 líneas)
+## Correcciones de la fuente
+| Corrección | Veces |
+|---|---|
+| Salmo 145:9 "misericordia" → "misericordias" | 1 |
+
+## Cada cambio (79 líneas; las correcciones de la fuente van marcadas)
 - **Salmo 143:8-10, v. 8**
   - antes: Hazme oir por la mañana tu misericordia,
   - ahora: Hazme oír por la mañana tu misericordia,
@@ -53,6 +58,9 @@ Generado por `scripts/preparar-versiculos.mjs` a partir de `docs/contenido/versi
 - **Salmo 119:105, v. 105**
   - antes: Y lumbrera á mi camino.
   - ahora: Y lumbrera a mi camino.
+- **Salmo 145:8-9, v. 9** · corrección de la fuente
+  - antes: Y sus misericordia sobre todas sus obras.
+  - ahora: Y sus misericordias sobre todas sus obras.
 - **Salmo 37:8, v. 8**
   - antes: No te excites en manera alguna á hacer lo malo.
   - ahora: No te excites en manera alguna a hacer lo malo.

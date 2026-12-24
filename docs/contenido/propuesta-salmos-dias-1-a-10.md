@@ -337,7 +337,7 @@ Borrador para tu revisión, ya **cargado en `lectura-de-un-salmo.json` en estado
 > Clemente y misericordioso es Jehová,
 > Lento para la ira, y grande en misericordia.
 > Bueno es Jehová para con todos;
-> Y sus misericordia sobre todas sus obras.
+> Y sus misericordias sobre todas sus obras.
 >
 > Salmo 145:8-9 · Reina-Valera 1909
 >
@@ -353,7 +353,7 @@ Borrador para tu revisión, ya **cargado en `lectura-de-un-salmo.json` en estado
 > Clemente y misericordioso es Jehová,
 > Lento para la ira, y grande en misericordia.
 > Bueno es Jehová para con todos;
-> Y sus misericordia sobre todas sus obras.
+> Y sus misericordias sobre todas sus obras.
 >
 > Salmo 145:8-9 · Reina-Valera 1909
 >
