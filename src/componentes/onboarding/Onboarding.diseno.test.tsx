@@ -39,11 +39,11 @@ describe('Onboarding · rediseño', () => {
     await user.press(screen.getByText('Continuar'));
   }
 
-  test('todas las pantallas llevan la cabecera con la vela y "Candil"', async () => {
+  test('todas las pantallas llevan la cabecera con el logo y "Candil"', async () => {
     await render(onboarding());
 
     expect(screen.getByText('Candil')).toBeTruthy();
-    expect(screen.getByTestId('icono-vela', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByTestId('logo', { includeHiddenElements: true })).toBeTruthy();
   });
 
   test('el primer paso da la bienvenida sin culpa y sin cuentas', async () => {

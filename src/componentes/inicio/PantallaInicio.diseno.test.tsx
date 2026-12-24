@@ -30,11 +30,11 @@ function pantalla(dias = 12) {
 }
 
 describe('PantallaInicio · rediseño', () => {
-  test('la cabecera muestra la vela y "Hoy"', async () => {
+  test('la cabecera muestra el logo y "Hoy"', async () => {
     await render(pantalla());
 
     expect(screen.getByText('Hoy')).toBeTruthy();
-    expect(screen.getByTestId('icono-vela', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByTestId('logo', { includeHiddenElements: true })).toBeTruthy();
   });
 
   test('el anillo va en verde sobre una pista clara, con colores del tema', async () => {

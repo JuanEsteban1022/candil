@@ -21,6 +21,7 @@ import { colores, espaciado, familias, radios } from '../../tema';
 import { Boton } from '../ui/Boton';
 import { Chip } from '../ui/Chip';
 import { Icono } from '../ui/Icono';
+import { Logo } from '../ui/Logo';
 import { Opcion } from '../ui/Opcion';
 import { Tarjeta } from '../ui/Tarjeta';
 import { Texto } from '../ui/Texto';
@@ -115,7 +116,7 @@ export function Onboarding({
   return (
     <View style={estilos.contenedor}>
       <View style={estilos.cabecera}>
-        <Icono nombre="vela" color="flame" tamano={28} />
+        <Logo tamano={36} />
         <Texto variante="tituloGrande" style={estilos.marca}>
           Candil
         </Texto>

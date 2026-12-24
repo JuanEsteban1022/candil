@@ -11,6 +11,7 @@ import { colores, espaciado, radios } from '../../tema';
 import { Boton } from '../ui/Boton';
 import { BotonDeIcono } from '../ui/BotonDeIcono';
 import { Icono } from '../ui/Icono';
+import { Logo } from '../ui/Logo';
 import { Texto } from '../ui/Texto';
 import { AnilloConstancia } from './AnilloConstancia';
 
@@ -34,7 +35,7 @@ export function PantallaInicio({
   return (
     <View style={estilos.contenedor}>
       <View style={estilos.cabecera}>
-        <Icono nombre="vela" color="flame" tamano={28} testID="icono-vela" />
+        <Logo tamano={36} />
         <Texto variante="tituloGrande" style={estilos.titulo}>
           Hoy
         </Texto>
