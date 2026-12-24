@@ -8,6 +8,7 @@ import { AREA_TACTIL_MINIMA, colores, familias, radios, variantes } from '../../
 import { Boton } from './Boton';
 import { Chip } from './Chip';
 import { Icono } from './Icono';
+import { Logo } from './Logo';
 import { Opcion } from './Opcion';
 import { Tarjeta } from './Tarjeta';
 import { Texto } from './Texto';
@@ -85,6 +86,35 @@ describe('Icono', () => {
     await render(<Icono nombre="vela" color="flame" testID="icono" />);
 
     expect(estiloDe(screen.getByTestId('icono', OCULTOS)).color).toBe(colores.flame);
+  });
+});
+
+describe('Logo', () => {
+  const OCULTOS = { includeHiddenElements: true };
+
+  test('es decorativo por defecto: no lo lee el lector de pantalla', async () => {
+    await render(<Logo />);
+
+    const logo = screen.getByTestId('logo', OCULTOS);
+    expect(logo.props.accessibilityElementsHidden).toBe(true);
+    expect(logo.props.importantForAccessibility).toBe('no-hide-descendants');
+  });
+
+  test('con una etiqueta se anuncia en el lector de pantalla', async () => {
+    await render(<Logo etiqueta="Candil" />);
+
+    const logo = screen.getByTestId('logo', OCULTOS);
+    expect(logo.props.accessibilityLabel).toBe('Candil');
+    expect(logo.props.accessibilityElementsHidden).not.toBe(true);
+  });
+
+  test('mide el tamaño pedido y conserva la proporción del emblema', async () => {
+    await render(<Logo tamano={36} />);
+
+    const estilo = estiloDe(screen.getByTestId('logo', OCULTOS));
+    expect(estilo.width).toBe(36);
+    expect(estilo.height).toBe(36);
+    expect(screen.getByTestId('logo', OCULTOS).props.resizeMode).toBe('contain');
   });
 });
 

@@ -66,7 +66,7 @@ describe('PantallaConsentimiento', () => {
     expect(screen.getAllByRole('button')).toHaveLength(2);
   });
 
-  test('usa el tema: título en serif, botón principal índigo y la vela de la marca', async () => {
+  test('usa el tema: título en serif, botón principal índigo y el logo de la marca', async () => {
     await render(<PantallaConsentimiento alResponder={jest.fn()} />);
 
     expect(estiloDe(screen.getByText('Ayúdanos a mejorar Candil')).fontFamily).toBe(
@@ -75,7 +75,7 @@ describe('PantallaConsentimiento', () => {
     expect(estiloDe(screen.getByRole('button', { name: 'Sí, ayudar' })).backgroundColor).toBe(
       colores.primary,
     );
-    expect(screen.getByTestId('icono-vela', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByTestId('logo', { includeHiddenElements: true })).toBeTruthy();
   });
 
   test('ningún texto presiona ni culpa', async () => {

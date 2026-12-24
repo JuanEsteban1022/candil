@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import type { Consentimiento } from '../../dominio/compartir-uso';
 import { espaciado } from '../../tema';
 import { Boton } from '../ui/Boton';
-import { Icono } from '../ui/Icono';
+import { Logo } from '../ui/Logo';
 import { Tarjeta } from '../ui/Tarjeta';
 import { Texto } from '../ui/Texto';
 
@@ -18,7 +18,7 @@ export function PantallaConsentimiento({ alResponder }: Props) {
   return (
     <View style={estilos.contenedor}>
       <View style={estilos.cabecera}>
-        <Icono nombre="vela" color="flame" tamano={28} />
+        <Logo tamano={36} />
       </View>
       <View style={estilos.centro}>
         <Texto variante="displayGrande">Ayúdanos a mejorar Candil</Texto>
