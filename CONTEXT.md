@@ -8,8 +8,8 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `feat/contenido-salmos-dias-1-a-10` abierto) |
-| Última tarea cerrada | `feat/molde-salmos` (molde de los Salmos: marcadores, versículo clave y composición, PR #46) |
+| Tarea en curso | (ninguna; PRs abiertos: `fix/rvr09-salmo-145-9` y `feat/contenido-salmos-dias-11-a-20`) |
+| Última tarea cerrada | `feat/contenido-salmos-dias-1-a-10` (Lectura de un Salmo, días 1 a 10, PR #47) |
 | Fecha | 2026-12-24 |
 | Siguiente paso | Tú: desplegar el servicio de RT-01 en Supabase (`candil-uso`, East US) con la guía `docs/servicio/uso-anonimo.md` y probarlo desde el iPhone; reunir lo legal de RT-01; revisar en Expo Go el emblema de la cabecera de "Hoy" y avisar si hace falta ajustar el tamaño (36 px); pasar los versículos de los Salmos (Reina-Valera 1909). Tú: la revisión pastoral de los 66 días de Oración guiada y los versículos de los Salmos. Tú: aprobar la lista de pasajes (`docs/contenido/propuesta-salmos.md`) y pasarme los versículos exactos. Yo: con ellos, escribir los 396 textos y cargar las citas; los 66 días de Oración ya están cargados. **Android queda aparcado por ahora** |
 
@@ -62,6 +62,13 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/contenido-salmos-dias-11-a-20 · Lectura de un Salmo, días 11 a 20 · 2026-12-24
+- Origen: la persona dueña aprobó el primer bloque (versículos clave de los días 1 a 10 incluidos) y pidió el segundo, en un PR aparte.
+- Entregable: los días 11 a 20 cargados en `lectura-de-un-salmo.json` en `borrador` (tema, cita, `versiculoClave` y los tres textos con su marcador) y `docs/contenido/propuesta-salmos-dias-11-a-20.md`, con cada texto compuesto con la Reina-Valera 1909. `npm run contenido:validar`: Lectura de un Salmo 20/66 en cada nivel, 0 revisados, sin errores ni avisos. 1133 tests, typecheck, lint y build en verde.
+- Versículos clave propuestos: 24, 2, 9, 5, 3, 2, 2, 1, 5 y 3 (días 11 a 20). Para revisar: el Salmo 112:8 (día 13) menciona "enemigos", aunque el versículo clave (el 9) no lo muestra en 15 segundos.
+- Corrección de la fuente (PR `fix/rvr09-salmo-145-9`): Salmo 145:9 pasa de "misericordia" a "misericordias", confirmado por la persona dueña con su edición; el script `preparar-versiculos.mjs` tiene ahora una lista de correcciones de la fuente, aparte de la ortografía.
+- Pendiente: la revisión del bloque; los días 21 a 66 de Lectura de un Salmo; la parte (c), selector en Ajustes; decidir si se incluye `spabes`; la revisión pastoral y la del texto de la RVR09.
 
 ### feat/contenido-salmos-dias-1-a-10 · Lectura de un Salmo, días 1 a 10 · 2026-12-24
 - Origen: la persona dueña pidió empezar a redactar y cargar los textos de Lectura de un Salmo sobre el molde nuevo, por bloques de diez días y proponiendo el versículo clave.
