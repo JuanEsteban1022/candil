@@ -48,6 +48,15 @@ const ORTOGRAFIA = {
   ],
 };
 
+// Errores de la fuente (API.Bible) que NO son de ortografía: una palabra distinta de la edición.
+// Solo se corrigen con la edición a la vista y aprobadas por la persona dueña. Mismo formato.
+const CORRECCIONES = {
+  rvr09: [
+    // La edición dice "misericordias" en plural; la fuente trae "misericordia" (confirmado 2026-12-24).
+    ['Salmo 145:9 "misericordia" → "misericordias"', /Y sus misericordia sobre/gu, 'Y sus misericordias sobre', 1],
+  ],
+};
+
 function terminar(codigo, ...lineas) {
   console.error(lineas.join('\n'));
   process.exit(codigo);
@@ -82,7 +91,9 @@ function partirEnVersiculos(texto) {
   return versiculos;
 }
 
-const reglas = ORTOGRAFIA[version] ?? [];
+const reglasDeOrtografia = ORTOGRAFIA[version] ?? [];
+const reglasDeCorreccion = CORRECCIONES[version] ?? [];
+const reglas = [...reglasDeOrtografia, ...reglasDeCorreccion];
 const aplicaciones = reglas.map(() => 0);
 const cambios = []; // { referencia, n, antes, despues }
 const salida = {};
@@ -101,14 +112,16 @@ for (const pasaje of pasajes) {
   for (const versiculo of versiculos) {
     versiculo.lineas = versiculo.lineas.map((linea) => {
       let nueva = linea;
+      let esCorreccion = false;
       reglas.forEach(([, patron, reemplazo], i) => {
         nueva = nueva.replace(patron, () => {
           aplicaciones[i] += 1;
+          if (i >= reglasDeOrtografia.length) esCorreccion = true;
           return reemplazo;
         });
       });
       if (nueva !== linea) {
-        cambios.push({ referencia: pasaje.referencia, n: versiculo.n, antes: linea, despues: nueva });
+        cambios.push({ referencia: pasaje.referencia, n: versiculo.n, antes: linea, despues: nueva, esCorreccion });
       }
       return nueva;
     });
@@ -140,15 +153,28 @@ if (reglas.length > 0) {
   const md = [
     `# Cambios de ortografía · ${version}`,
     '',
-    `Generado por \`scripts/preparar-versiculos.mjs\` a partir de \`docs/contenido/versiculos-${crudo}.json\`. **Solo ortografía**: no se cambia ninguna palabra, el orden ni la sintaxis de la edición (por ejemplo, se conservan formas como "Acordaréme" o "Guiárame").`,
+    `Generado por \`scripts/preparar-versiculos.mjs\` a partir de \`docs/contenido/versiculos-${crudo}.json\`. Las reglas de **ortografía** no cambian ninguna palabra, el orden ni la sintaxis de la edición (por ejemplo, se conservan formas como "Acordaréme" o "Guiárame"). Las **correcciones de la fuente** sí cambian una palabra, y solo se hacen con la edición a la vista.`,
     '',
-    '## Reglas',
+    '## Reglas de ortografía',
     '| Regla | Veces |',
     '|---|---|',
-    ...reglas.map(([nombre, , , esperadas]) => `| ${nombre} | ${esperadas} |`),
+    ...reglasDeOrtografia.map(([nombre, , , esperadas]) => `| ${nombre} | ${esperadas} |`),
     '',
-    `## Cada cambio (${cambios.length} líneas)`,
-    ...cambios.flatMap((c) => [`- **${c.referencia}, v. ${c.n}**`, `  - antes: ${c.antes}`, `  - ahora: ${c.despues}`]),
+    ...(reglasDeCorreccion.length > 0
+      ? [
+          '## Correcciones de la fuente',
+          '| Corrección | Veces |',
+          '|---|---|',
+          ...reglasDeCorreccion.map(([nombre, , , esperadas]) => `| ${nombre} | ${esperadas} |`),
+          '',
+        ]
+      : []),
+    `## Cada cambio (${cambios.length} líneas; las correcciones de la fuente van marcadas)`,
+    ...cambios.flatMap((c) => [
+      `- **${c.referencia}, v. ${c.n}**${c.esCorreccion ? ' · corrección de la fuente' : ''}`,
+      `  - antes: ${c.antes}`,
+      `  - ahora: ${c.despues}`,
+    ]),
     '',
   ].join('\n');
   writeFileSync(`docs/contenido/cambios-ortografia-${version}.md`, md);
@@ -156,5 +182,5 @@ if (reglas.length > 0) {
 
 console.log(
   `${pasajes.length} pasajes preparados para ${version}` +
-    (reglas.length > 0 ? `; ${cambios.length} líneas con ortografía actualizada.` : '.'),
+    (reglas.length > 0 ? `; ${cambios.length} líneas modificadas.` : '.'),
 );

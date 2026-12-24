@@ -131,6 +131,14 @@ describe('ortografía actual de la Reina-Valera 1909', () => {
     expect(pasajeDe('rvr09', 'Salmo 91:1-4')?.[0].lineas[0]).toBe('El que habita al abrigo del Altísimo,');
   });
 
+  test('corrige un error de la fuente: Salmo 145:9 dice "misericordias" en plural', () => {
+    expect(pasajeDe('rvr09', 'Salmo 145:8-9')?.[1].lineas).toEqual([
+      'Bueno es Jehová para con todos;',
+      'Y sus misericordias sobre todas sus obras.',
+    ]);
+    expect(texto).not.toContain('sus misericordia sobre');
+  });
+
   test('conserva el nombre "Jehová"', () => {
     expect(texto).toContain('Jehová');
   });
