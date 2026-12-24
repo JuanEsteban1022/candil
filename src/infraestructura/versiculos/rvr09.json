@@ -1,0 +1,1338 @@
+{
+  "version": "rvr09",
+  "pasajes": {
+    "Salmo 143:8-10": [
+      {
+        "n": 8,
+        "lineas": [
+          "Hazme oír por la mañana tu misericordia,",
+          "Porque en ti he confiado:",
+          "Hazme saber el camino por donde ande,",
+          "Porque a ti he alzado mi alma"
+        ]
+      },
+      {
+        "n": 9,
+        "lineas": [
+          "Líbrame de mis enemigos, oh Jehová:",
+          "A ti me acojo."
+        ]
+      },
+      {
+        "n": 10,
+        "lineas": [
+          "Enséñame a hacer tu voluntad, porque tú eres mi Dios:",
+          "Tu buen espíritu me guíe a tierra de rectitud."
+        ]
+      }
+    ],
+    "Salmo 107:8-9": [
+      {
+        "n": 8,
+        "lineas": [
+          "Alaben la misericordia de Jehová,",
+          "Y sus maravillas para con los hijos de los hombres."
+        ]
+      },
+      {
+        "n": 9,
+        "lineas": [
+          "Porque sació al alma menesterosa,",
+          "Y llenó de bien al alma hambrienta."
+        ]
+      }
+    ],
+    "Salmo 46:10-11": [
+      {
+        "n": 10,
+        "lineas": [
+          "Estad quietos, y conoced que yo soy Dios:",
+          "Ensalzado he de ser entre las gentes, ensalzado seré en la tierra."
+        ]
+      },
+      {
+        "n": 11,
+        "lineas": [
+          "Jehová de los ejércitos es con nosotros;",
+          "Nuestro refugio es el Dios de Jacob. (Selah.)"
+        ]
+      }
+    ],
+    "Salmo 55:22": [
+      {
+        "n": 22,
+        "lineas": [
+          "Echa sobre Jehová tu carga, y él te sustentará;",
+          "No dejará para siempre caído al justo."
+        ]
+      }
+    ],
+    "Salmo 67:1-2": [
+      {
+        "n": 1,
+        "lineas": [
+          "DIOS tenga misericordia de nosotros, y nos bendiga;",
+          "Haga resplandecer su rostro sobre nosotros (Selah);"
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "Para que sea conocido en la tierra tu camino,",
+          "En todas las gentes tu salud."
+        ]
+      }
+    ],
+    "Salmo 119:105": [
+      {
+        "n": 105,
+        "lineas": [
+          "Lámpara es a mis pies tu palabra,",
+          "Y lumbrera a mi camino."
+        ]
+      }
+    ],
+    "Salmo 145:8-9": [
+      {
+        "n": 8,
+        "lineas": [
+          "Clemente y misericordioso es Jehová,",
+          "Lento para la ira, y grande en misericordia."
+        ]
+      },
+      {
+        "n": 9,
+        "lineas": [
+          "Bueno es Jehová para con todos;",
+          "Y sus misericordia sobre todas sus obras."
+        ]
+      }
+    ],
+    "Salmo 37:8": [
+      {
+        "n": 8,
+        "lineas": [
+          "Déjate de la ira, y depón el enojo:",
+          "No te excites en manera alguna a hacer lo malo."
+        ]
+      }
+    ],
+    "Salmo 28:6-7": [
+      {
+        "n": 6,
+        "lineas": [
+          "Bendito Jehová,",
+          "Que oyó la voz de mis ruegos."
+        ]
+      },
+      {
+        "n": 7,
+        "lineas": [
+          "Jehová es mi fortaleza y mi escudo:",
+          "En él esperó mi corazón, y fui ayudado;",
+          "Por lo que se gozó mi corazón,",
+          "Y con mi canción le alabaré."
+        ]
+      }
+    ],
+    "Salmo 130:5-7": [
+      {
+        "n": 5,
+        "lineas": [
+          "Esperé yo a Jehová, esperó mi alma;",
+          "En su palabra he esperado."
+        ]
+      },
+      {
+        "n": 6,
+        "lineas": [
+          "Mi alma espera a Jehová",
+          "Más que los centinelas a la mañana.",
+          "Más que los vigilantes a la mañana."
+        ]
+      },
+      {
+        "n": 7,
+        "lineas": [
+          "Espere Israel a Jehová;",
+          "Porque en Jehová hay misericordia.",
+          "Y abundante redención con él."
+        ]
+      }
+    ],
+    "Salmo 118:24": [
+      {
+        "n": 24,
+        "lineas": [
+          "Este es el día que hizo Jehová:",
+          "Nos gozaremos y alegraremos en él."
+        ]
+      }
+    ],
+    "Salmo 121:1-4": [
+      {
+        "n": 1,
+        "lineas": [
+          "Alzaré mis ojos a los montes,",
+          "De donde vendrá mi socorro."
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "Mi socorro viene de Jehová,",
+          "Que hizo los cielos y la tierra."
+        ]
+      },
+      {
+        "n": 3,
+        "lineas": [
+          "No dará tu pie al resbaladero;",
+          "Ni se dormirá el que te guarda."
+        ]
+      },
+      {
+        "n": 4,
+        "lineas": [
+          "He aquí, no se adormecerá ni dormirá",
+          "El que guarda a Israel."
+        ]
+      }
+    ],
+    "Salmo 112:5-9": [
+      {
+        "n": 5,
+        "lineas": [
+          "El hombre de bien tiene misericordia y presta;",
+          "Gobierna sus cosas con juicio."
+        ]
+      },
+      {
+        "n": 6,
+        "lineas": [
+          "Por lo cual no resbalará para siempre:",
+          "En memoria eterna será el justo."
+        ]
+      },
+      {
+        "n": 7,
+        "lineas": [
+          "De mala fama no tendrá temor:",
+          "Su corazón está apercibido, confiado en Jehová."
+        ]
+      },
+      {
+        "n": 8,
+        "lineas": [
+          "Asentado está su corazón, no temerá,",
+          "Hasta que vea en sus enemigos su deseo."
+        ]
+      },
+      {
+        "n": 9,
+        "lineas": [
+          "Esparce, da a los pobres:",
+          "Su justicia permanece para siempre;",
+          "Su cuerno será ensalzado en gloria."
+        ]
+      }
+    ],
+    "Salmo 25:4-5": [
+      {
+        "n": 4,
+        "lineas": [
+          "Muéstrame, oh Jehová, tus caminos;",
+          "Enséñame tus sendas."
+        ]
+      },
+      {
+        "n": 5,
+        "lineas": [
+          "Encamíname en tu verdad, y enséñame;",
+          "Porque tú eres el Dios de mi salud:",
+          "En ti he esperado todo el día."
+        ]
+      }
+    ],
+    "Salmo 126:1-3": [
+      {
+        "n": 1,
+        "lineas": [
+          "CUANDO Jehová hiciere tornar la cautividad de Sión,",
+          "Seremos como los que sueñan."
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "Entonces nuestra boca se henchirá de risa,",
+          "Y nuestra lengua de alabanza;",
+          "Entonces dirán entre las gentes:",
+          "Grandes cosas ha hecho Jehová con estos."
+        ]
+      },
+      {
+        "n": 3,
+        "lineas": [
+          "Grandes cosas ha hecho Jehová con nosotros;",
+          "Estaremos alegres."
+        ]
+      }
+    ],
+    "Salmo 23:1-3": [
+      {
+        "n": 1,
+        "lineas": [
+          "Jehová es mi pastor; nada me faltará."
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "En lugares de delicados pastos me hará yacer:",
+          "Junto a aguas de reposo me pastoreará."
+        ]
+      },
+      {
+        "n": 3,
+        "lineas": [
+          "Confortará mi alma;",
+          "Guiárame por sendas de justicia por amor de su nombre."
+        ]
+      }
+    ],
+    "Salmo 131:1-3": [
+      {
+        "n": 1,
+        "lineas": [
+          "Jehová, no se ha envanecido mi corazón, ni mis ojos se enaltecieron;",
+          "Ni anduve en grandezas,",
+          "Ni en cosas para mí demasiado sublimes."
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "En verdad que me he comportado y he acallado mi alma,",
+          "Como un niño destetado de su madre:",
+          "Como un niño destetado está mi alma."
+        ]
+      },
+      {
+        "n": 3,
+        "lineas": [
+          "Espera, oh Israel, en Jehová",
+          "Desde ahora y para siempre."
+        ]
+      }
+    ],
+    "Salmo 89:1-2": [
+      {
+        "n": 1,
+        "lineas": [
+          "LAS misericordias de Jehová cantaré perpetuamente;",
+          "En generación y generación haré notoria tu verdad con mi boca."
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "Porque dije: Para siempre será edificada misericordia;",
+          "En los mismos cielos apoyarás tu verdad."
+        ]
+      }
+    ],
+    "Salmo 86:5-7": [
+      {
+        "n": 5,
+        "lineas": [
+          "Porque tú, Señor, eres bueno y perdonador,",
+          "Y grande en misericordia para con todos los que te invocan."
+        ]
+      },
+      {
+        "n": 6,
+        "lineas": [
+          "Escucha, oh Jehová, mi oración,",
+          "Y está atento a la voz de mis ruegos."
+        ]
+      },
+      {
+        "n": 7,
+        "lineas": [
+          "En el día de mi angustia te llamaré:",
+          "Porque tú me respondes."
+        ]
+      }
+    ],
+    "Salmo 34:1-3": [
+      {
+        "n": 1,
+        "lineas": [
+          "Bendeciré a Jehová en todo tiempo;",
+          "Su alabanza será siempre en mi boca."
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "En Jehová se gloriará mi alma:",
+          "Oiránlo los mansos, y se alegrarán."
+        ]
+      },
+      {
+        "n": 3,
+        "lineas": [
+          "Engrandeced a Jehová conmigo,",
+          "Y ensalcemos su nombre a una."
+        ]
+      }
+    ],
+    "Salmo 127:1-2": [
+      {
+        "n": 1,
+        "lineas": [
+          "SI Jehová no edificare la casa,",
+          "En vano trabajan los que la edifican:",
+          "Si Jehová no guardare la ciudad,",
+          "En vano vela la guarda."
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "Por demás os es el madrugar a levantaros, el veniros tarde a reposar,",
+          "El comer pan de dolores:",
+          "Pues que a su amado dará Dios el sueño."
+        ]
+      }
+    ],
+    "Salmo 19:14": [
+      {
+        "n": 14,
+        "lineas": [
+          "Sean gratos los dichos de mi boca y la meditación de mi corazón delante de ti,",
+          "Oh Jehová, roca mía, y redentor mío"
+        ]
+      }
+    ],
+    "Salmo 116:1-2": [
+      {
+        "n": 1,
+        "lineas": [
+          "AMO a Jehová, pues ha oído",
+          "Mi voz y mis súplicas."
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "Porque ha inclinado a mí su oído,",
+          "Invocaréle por tanto en todos mis días."
+        ]
+      }
+    ],
+    "Salmo 85:8-10": [
+      {
+        "n": 8,
+        "lineas": [
+          "Escucharé lo que hablará el Dios Jehová:",
+          "Porque hablará paz a su pueblo y a sus santos,",
+          "Para que no se conviertan a la locura."
+        ]
+      },
+      {
+        "n": 9,
+        "lineas": [
+          "Ciertamente cercana está su salud a los que le temen;",
+          "Para que habite la gloria en nuestra tierra."
+        ]
+      },
+      {
+        "n": 10,
+        "lineas": [
+          "La misericordia y la verdad se encontraron:",
+          "La justicia y la paz se besaron."
+        ]
+      }
+    ],
+    "Salmo 41:1-3": [
+      {
+        "n": 1,
+        "lineas": [
+          "BIENAVENTURADO el que piensa en el pobre:",
+          "En el día malo lo librará Jehová."
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "Jehová lo guardé, y le dé vida: sea bienaventurado en la tierra,",
+          "Y no lo entregues a la voluntad de sus enemigos."
+        ]
+      },
+      {
+        "n": 3,
+        "lineas": [
+          "Jehová lo sustentará sobre el lecho del dolor:",
+          "Mullirás toda su cama en su enfermedad."
+        ]
+      }
+    ],
+    "Salmo 16:5-6": [
+      {
+        "n": 5,
+        "lineas": [
+          "Jehová es la porción de mi parte y de mi copa;",
+          "Tú sustentarás mi suerte."
+        ]
+      },
+      {
+        "n": 6,
+        "lineas": [
+          "Las cuerdas me cayeron en lugares deleitosos,",
+          "Y es hermosa la heredad que me ha tocado."
+        ]
+      }
+    ],
+    "Salmo 31:14-15": [
+      {
+        "n": 14,
+        "lineas": [
+          "Mas yo en ti confié, oh Jehová:",
+          "Yo dije: Dios mío eres tú."
+        ]
+      },
+      {
+        "n": 15,
+        "lineas": [
+          "En tu mano están mis tiempos:",
+          "Líbrame de la mano de mis enemigos, y de mis perseguidores."
+        ]
+      }
+    ],
+    "Salmo 56:3-4": [
+      {
+        "n": 3,
+        "lineas": [
+          "En el día que temo,",
+          "Yo en ti confío."
+        ]
+      },
+      {
+        "n": 4,
+        "lineas": [
+          "En Dios alabaré su palabra:",
+          "En Dios he confiado, no temeré",
+          "Lo que la carne me hiciere."
+        ]
+      }
+    ],
+    "Salmo 139:13-14": [
+      {
+        "n": 13,
+        "lineas": [
+          "Porque tú poseiste mis riñones;",
+          "Cubrísteme en el vientre de mi madre."
+        ]
+      },
+      {
+        "n": 14,
+        "lineas": [
+          "Te alabaré; porque formidables, maravillosas son tus obras:",
+          "Estoy maravillado,",
+          "Y mi alma lo conoce mucho."
+        ]
+      }
+    ],
+    "Salmo 4:4-8": [
+      {
+        "n": 4,
+        "lineas": [
+          "Temblad, y no pequéis:",
+          "Conversad en vuestro corazón sobre vuestra cama, y desistid. (Selah.)"
+        ]
+      },
+      {
+        "n": 5,
+        "lineas": [
+          "Ofreced sacrificios de justicia,",
+          "Y confiad en Jehová."
+        ]
+      },
+      {
+        "n": 6,
+        "lineas": [
+          "Muchos dicen: ¿Quién nos mostrará el bien?",
+          "Alza sobre nosotros, oh Jehová, la luz de tu rostro."
+        ]
+      },
+      {
+        "n": 7,
+        "lineas": [
+          "Tú diste alegría en mi corazón,",
+          "Más que tienen ellos en el tiempo que se multiplicó su grano y su mosto."
+        ]
+      },
+      {
+        "n": 8,
+        "lineas": [
+          "En paz me acostaré, y asimismo dormiré;",
+          "Porque solo tú, Jehová, me harás estar confiado."
+        ]
+      }
+    ],
+    "Salmo 103:11-14": [
+      {
+        "n": 11,
+        "lineas": [
+          "Porque como la altura de los cielos sobre la tierra,",
+          "Engrandeció su misericordia sobre los que le temen."
+        ]
+      },
+      {
+        "n": 12,
+        "lineas": [
+          "Cuanto está lejos el oriente del occidente,",
+          "Hizo alejar de nosotros nuestras rebeliones."
+        ]
+      },
+      {
+        "n": 13,
+        "lineas": [
+          "Como el padre se compadece de los hijos,",
+          "Se compadece Jehová de los que le temen."
+        ]
+      },
+      {
+        "n": 14,
+        "lineas": [
+          "Porque él conoce nuestra condición;",
+          "Acuérdase que somos polvo."
+        ]
+      }
+    ],
+    "Salmo 141:3": [
+      {
+        "n": 3,
+        "lineas": [
+          "Pon, oh Jehová, guarda a mi boca:",
+          "Guarda la puerta de mis labios."
+        ]
+      }
+    ],
+    "Salmo 73:23-26": [
+      {
+        "n": 23,
+        "lineas": [
+          "Con todo, yo siempre estuve contigo:",
+          "Trabaste de mi mano derecha."
+        ]
+      },
+      {
+        "n": 24,
+        "lineas": [
+          "Hasme guiado según tu consejo,",
+          "Y después me recibirás en gloria."
+        ]
+      },
+      {
+        "n": 25,
+        "lineas": [
+          "¿A quién tengo yo en los cielos?",
+          "Y fuera de ti nada deseo en la tierra."
+        ]
+      },
+      {
+        "n": 26,
+        "lineas": [
+          "Mi carne y mi corazón desfallecen:",
+          "Mas la roca de mi corazón y mi porción es Dios para siempre."
+        ]
+      }
+    ],
+    "Salmo 123:1-2": [
+      {
+        "n": 1,
+        "lineas": [
+          "A TI que habitas en los cielos,",
+          "Alcé mis ojos."
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "He aquí como los ojos de los siervos miran a la mano de sus señores,",
+          "Y como los ojos de la sierva a la mano de su señora;",
+          "Así nuestros ojos miran a Jehová nuestro Dios,",
+          "Hasta que haya misericordia de nosotros."
+        ]
+      }
+    ],
+    "Salmo 90:12": [
+      {
+        "n": 12,
+        "lineas": [
+          "Enséñanos de tal modo a contar nuestros días,",
+          "Que traigamos al corazón sabiduría."
+        ]
+      }
+    ],
+    "Salmo 20:7-8": [
+      {
+        "n": 7,
+        "lineas": [
+          "Estos confían en carros, y aquellos en caballos:",
+          "Mas nosotros del nombre de Jehová nuestro Dios tendremos memoria."
+        ]
+      },
+      {
+        "n": 8,
+        "lineas": [
+          "Ellos arrodillaron, y cayeron;",
+          "Mas nosotros nos levantamos, y nos enhestamos."
+        ]
+      }
+    ],
+    "Salmo 138:8": [
+      {
+        "n": 8,
+        "lineas": [
+          "Jehová cumplirá por mí:",
+          "Tu misericordia, oh Jehová, es para siempre;",
+          "No dejarás la obra de tus manos."
+        ]
+      }
+    ],
+    "Salmo 94:18-19": [
+      {
+        "n": 18,
+        "lineas": [
+          "Cuando yo decía: Mi pie resbala:",
+          "Tu misericordia, oh Jehová, me sustentaba."
+        ]
+      },
+      {
+        "n": 19,
+        "lineas": [
+          "En la multitud de mis pensamientos dentro de mí,",
+          "Tus consolaciones alegraban mi alma."
+        ]
+      }
+    ],
+    "Salmo 147:3-5": [
+      {
+        "n": 3,
+        "lineas": [
+          "El sana a los quebrantados de corazón,",
+          "Y liga sus heridas."
+        ]
+      },
+      {
+        "n": 4,
+        "lineas": [
+          "El cuenta el número de las estrellas;",
+          "A todas ellas llama por sus nombres."
+        ]
+      },
+      {
+        "n": 5,
+        "lineas": [
+          "Grande es el Señor nuestro, y de mucha potencia;",
+          "Y de su entendimiento no hay número."
+        ]
+      }
+    ],
+    "Salmo 40:1-3": [
+      {
+        "n": 1,
+        "lineas": [
+          "RESIGNADAMENTE esperé a Jehová,",
+          "E inclinóse a mí, y oyó mi clamor."
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "E hízome sacar de un lago de miseria, del lodo cenagoso;",
+          "Y puso mis pies sobre peña, y enderezó mis pasos."
+        ]
+      },
+      {
+        "n": 3,
+        "lineas": [
+          "Puso luego en mi boca canción nueva, alabanza a nuestro Dios.",
+          "Verán esto muchos, y temerán,",
+          "Y esperarán en Jehová."
+        ]
+      }
+    ],
+    "Salmo 133:1-3": [
+      {
+        "n": 1,
+        "lineas": [
+          "¡MIRAD cuán bueno y cuán delicioso es",
+          "Habitar los hermanos igualmente en uno!"
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "Es como el buen óleo sobre la cabeza,",
+          "El cual desciende sobre la barba,",
+          "La barba de Aarón,",
+          "Y que baja hasta el borde de sus vestiduras;"
+        ]
+      },
+      {
+        "n": 3,
+        "lineas": [
+          "Como el rocío de Hermón,",
+          "Que desciende sobre los montes de Sión:",
+          "Porque allí envía Jehová bendición,",
+          "Y vida eterna."
+        ]
+      }
+    ],
+    "Salmo 122:6-9": [
+      {
+        "n": 6,
+        "lineas": [
+          "Pedid la paz de Jerusalem:",
+          "Sean prosperados los que te aman."
+        ]
+      },
+      {
+        "n": 7,
+        "lineas": [
+          "Haya paz en tu antemuro,",
+          "Y descanso en tus palacios."
+        ]
+      },
+      {
+        "n": 8,
+        "lineas": [
+          "Por amor de mis hermanos y mis compañeros",
+          "Hablaré ahora paz de ti."
+        ]
+      },
+      {
+        "n": 9,
+        "lineas": [
+          "A causa de la casa de Jehová nuestro Dios,",
+          "Buscaré bien para ti."
+        ]
+      }
+    ],
+    "Salmo 146:7-9": [
+      {
+        "n": 7,
+        "lineas": [
+          "Que hace derecho a los agraviados;",
+          "Que da pan a los hambrientos:",
+          "Jehová suelta a los aprisionados;"
+        ]
+      },
+      {
+        "n": 8,
+        "lineas": [
+          "Jehová abre los ojos a los ciegos;",
+          "Jehová levanta a los caídos;",
+          "Jehová ama a los justos."
+        ]
+      },
+      {
+        "n": 9,
+        "lineas": [
+          "Jehová guarda a los extranjeros;",
+          "Al huérfano y a la viuda levanta;",
+          "Y el camino de los impíos trastorna."
+        ]
+      }
+    ],
+    "Salmo 68:5-6": [
+      {
+        "n": 5,
+        "lineas": [
+          "Padre de huérfanos y defensor de viudas,",
+          "Es Dios en la morada de su santuario:"
+        ]
+      },
+      {
+        "n": 6,
+        "lineas": [
+          "El Dios que hace habitar en familia los solos;",
+          "Que saca a los aprisionados con grillos:",
+          "Mas los rebeldes habitan en sequedad."
+        ]
+      }
+    ],
+    "Salmo 66:16-17": [
+      {
+        "n": 16,
+        "lineas": [
+          "Venid, oid todos los que teméis a Dios,",
+          "Y contaré lo que ha hecho a mi alma."
+        ]
+      },
+      {
+        "n": 17,
+        "lineas": [
+          "A él clamé con mi boca,",
+          "Y ensalzado fue con mi lengua."
+        ]
+      }
+    ],
+    "Salmo 10:17-18": [
+      {
+        "n": 17,
+        "lineas": [
+          "El deseo de los humildes oíste, oh Jehová:",
+          "Tú dispones su corazón, y haces atento tu oído;"
+        ]
+      },
+      {
+        "n": 18,
+        "lineas": [
+          "Para juzgar al huérfano y al pobre,",
+          "A fin de que no vuelva más a hacer violencia el hombre de la tierra."
+        ]
+      }
+    ],
+    "Salmo 120:6-7": [
+      {
+        "n": 6,
+        "lineas": [
+          "Mucho se detiene mi alma",
+          "Con los que aborrecen la paz."
+        ]
+      },
+      {
+        "n": 7,
+        "lineas": [
+          "Yo soy pacífico:",
+          "Mas ellos, así que hablo, me hacen guerra."
+        ]
+      }
+    ],
+    "Salmo 36:7-9": [
+      {
+        "n": 7,
+        "lineas": [
+          "¡Cuán ilustre, oh Dios, es tu misericordia!",
+          "Por eso los hijos de los hombres se amparan bajo la sombra de tus alas."
+        ]
+      },
+      {
+        "n": 8,
+        "lineas": [
+          "Embriagarse han de la grosura de tu casa;",
+          "Y tú los abrevarás del torrente de tus delicias."
+        ]
+      },
+      {
+        "n": 9,
+        "lineas": [
+          "Porque contigo está el manantial de la vida:",
+          "En tu luz veremos la luz."
+        ]
+      }
+    ],
+    "Salmo 71:15-16": [
+      {
+        "n": 15,
+        "lineas": [
+          "Mi boca publicará tu justicia",
+          "Y tu salud todo el día,",
+          "Aunque no sé el número de ellas."
+        ]
+      },
+      {
+        "n": 16,
+        "lineas": [
+          "Vendré a las valentías del Señor Jehová:",
+          "Haré memoria de sola tu justicia."
+        ]
+      }
+    ],
+    "Salmo 100:1-5": [
+      {
+        "n": 1,
+        "lineas": [
+          "CANTAD alegres a Dios, habitantes de toda la tierra."
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "Servid a Jehová con alegría:",
+          "Venid ante su acatamiento con regocijo."
+        ]
+      },
+      {
+        "n": 3,
+        "lineas": [
+          "Reconoced que Jehová él es Dios:",
+          "El nos hizo, y no nosotros a nosotros mismos.",
+          "Pueblo suyo somos, y ovejas de su prado."
+        ]
+      },
+      {
+        "n": 4,
+        "lineas": [
+          "Entrad por sus puertas con reconocimiento,",
+          "Por sus atrios con alabanza:",
+          "Alabadle, bendecid su nombre."
+        ]
+      },
+      {
+        "n": 5,
+        "lineas": [
+          "Porque Jehová es bueno: para siempre es su misericordia,",
+          "Y su verdad por todas las generaciones."
+        ]
+      }
+    ],
+    "Salmo 1:2-3": [
+      {
+        "n": 2,
+        "lineas": [
+          "Antes en la ley de Jehová está su delicia,",
+          "Y en su ley medita de día y de noche."
+        ]
+      },
+      {
+        "n": 3,
+        "lineas": [
+          "Y será como el árbol plantado junto a arroyos de aguas,",
+          "Que da su fruto en su tiempo,",
+          "Y su hoja no cae;",
+          "Y todo lo que hace, prosperará."
+        ]
+      }
+    ],
+    "Salmo 13:1-6": [
+      {
+        "n": 1,
+        "lineas": [
+          "¿HASTA cuándo, Jehová? ¿me olvidarás para siempre?",
+          "¿Hasta cuándo esconderás tu rostro de mí?"
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "¿Hasta cuándo pondré consejos en mi alma,",
+          "Con ansiedad en mi corazón cada día?",
+          "¿Hasta cuándo será enaltecido mi enemigo sobre mí?"
+        ]
+      },
+      {
+        "n": 3,
+        "lineas": [
+          "Mira, óyeme, Jehová Dios mío:",
+          "Alumbra mis ojos, porque no duerma en muerte;"
+        ]
+      },
+      {
+        "n": 4,
+        "lineas": [
+          "Porque no diga mi enemigo, Vencílo:",
+          "Mis enemigos se alegrarán, si yo resbalare."
+        ]
+      },
+      {
+        "n": 5,
+        "lineas": [
+          "Mas yo en tu misericordia he confiado:",
+          "Alegraráse mi corazón en tu salud."
+        ]
+      },
+      {
+        "n": 6,
+        "lineas": [
+          "Cantaré a Jehová,",
+          "Porque me ha hecho bien."
+        ]
+      }
+    ],
+    "Salmo 91:1-4": [
+      {
+        "n": 1,
+        "lineas": [
+          "EL que habita al abrigo del Altísimo,",
+          "Morará bajo la sombra del Omnipotente."
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "Diré yo a Jehová: Esperanza mía, y castillo mío;",
+          "Mi Dios, en él confiaré."
+        ]
+      },
+      {
+        "n": 3,
+        "lineas": [
+          "Y él te librará del lazo del cazador:",
+          "De la peste destruidora."
+        ]
+      },
+      {
+        "n": 4,
+        "lineas": [
+          "Con sus plumas te cubrirá,",
+          "Y debajo de sus alas estarás seguro:",
+          "Escudo y adarga es su verdad."
+        ]
+      }
+    ],
+    "Salmo 95:6-8": [
+      {
+        "n": 6,
+        "lineas": [
+          "Venid, adoremos y postrémonos;",
+          "Arrodillémonos delante de Jehová nuestro hacedor."
+        ]
+      },
+      {
+        "n": 7,
+        "lineas": [
+          "Porque él es nuestro Dios;",
+          "Nosotros el pueblo de su dehesa, y ovejas de su mano.",
+          "Si hoy oyereis su voz,"
+        ]
+      },
+      {
+        "n": 8,
+        "lineas": [
+          "No endurezcáis vuestro corazón como en Meriba,",
+          "Como el día de Masa en el desierto;"
+        ]
+      }
+    ],
+    "Salmo 62:5-8": [
+      {
+        "n": 5,
+        "lineas": [
+          "Alma mía, en Dios solamente reposa;",
+          "Porque de él es mi esperanza."
+        ]
+      },
+      {
+        "n": 6,
+        "lineas": [
+          "El solamente es mi fuerte y mi salud:",
+          "Es mi refugio, no resbalaré."
+        ]
+      },
+      {
+        "n": 7,
+        "lineas": [
+          "En Dios está mi salvación y mi gloria:",
+          "En Dios está la roca de mi fortaleza, y mi refugio."
+        ]
+      },
+      {
+        "n": 8,
+        "lineas": [
+          "Esperad en él en todo tiempo, oh pueblos;",
+          "Derramad delante de él vuestro corazón:",
+          "Dios es nuestro amparo. (Selah.)"
+        ]
+      }
+    ],
+    "Salmo 111:10": [
+      {
+        "n": 10,
+        "lineas": [
+          "El principio de la sabiduría es el temor de Jehová:",
+          "Buen entendimiento tienen cuantos ponen aquellos por obra:",
+          "Su loor permanece para siempre."
+        ]
+      }
+    ],
+    "Salmo 27:13-14": [
+      {
+        "n": 13,
+        "lineas": [
+          "Hubiera yo desmayado, si no creyese que tengo de ver la bondad de Jehová",
+          "En la tierra de los vivientes."
+        ]
+      },
+      {
+        "n": 14,
+        "lineas": [
+          "Aguarda a Jehová; Esfuérzate, y aliéntese tu corazón:",
+          "Sí, espera a Jehová."
+        ]
+      }
+    ],
+    "Salmo 101:1-2": [
+      {
+        "n": 1,
+        "lineas": [
+          "MISERICORDIA y juicio cantaré:",
+          "A ti cantaré yo, oh Jehová."
+        ]
+      },
+      {
+        "n": 2,
+        "lineas": [
+          "Entenderé en el camino de la perfección",
+          "Cuando vinieres a mí:",
+          "En integridad de mi corazón andaré en medio de mi casa."
+        ]
+      }
+    ],
+    "Salmo 51:10-12": [
+      {
+        "n": 10,
+        "lineas": [
+          "Crea en mí, oh Dios, un corazón limpio;",
+          "Y renueva un espíritu recto dentro de mí."
+        ]
+      },
+      {
+        "n": 11,
+        "lineas": [
+          "No me eches de delante de ti;",
+          "Y no quites de mí tu santo espíritu."
+        ]
+      },
+      {
+        "n": 12,
+        "lineas": [
+          "Vuélveme el gozo de tu salud;",
+          "Y el espíritu libre me sustente."
+        ]
+      }
+    ],
+    "Salmo 30:11-12": [
+      {
+        "n": 11,
+        "lineas": [
+          "Has tornado mi endecha en baile;",
+          "Desataste mi saco, y ceñísteme de alegría."
+        ]
+      },
+      {
+        "n": 12,
+        "lineas": [
+          "Por tanto a ti cantaré, gloria mía, y no estaré callado.",
+          "Jehová Dios mío, te alabaré para siempre."
+        ]
+      }
+    ],
+    "Salmo 77:11-12": [
+      {
+        "n": 11,
+        "lineas": [
+          "Acordaréme de las obras de JAH:",
+          "Sí, haré yo memoria de tus maravillas antiguas."
+        ]
+      },
+      {
+        "n": 12,
+        "lineas": [
+          "Y meditaré en todas tus obras,",
+          "Y hablaré de tus hechos."
+        ]
+      }
+    ],
+    "Salmo 32:8": [
+      {
+        "n": 8,
+        "lineas": [
+          "Te haré entender, y te enseñaré el camino en que debes andar:",
+          "Sobre ti fijaré mis ojos."
+        ]
+      }
+    ],
+    "Salmo 92:12-14": [
+      {
+        "n": 12,
+        "lineas": [
+          "El justo florecerá como la palma:",
+          "Crecerá como cedro en el Líbano."
+        ]
+      },
+      {
+        "n": 13,
+        "lineas": [
+          "Plantados en la casa de Jehová,",
+          "En los atrios de nuestro Dios florecerán."
+        ]
+      },
+      {
+        "n": 14,
+        "lineas": [
+          "Aun en la vejez fructificarán;",
+          "Estarán vigorosos y verdes;"
+        ]
+      }
+    ],
+    "Salmo 84:5-7": [
+      {
+        "n": 5,
+        "lineas": [
+          "Bienaventurado el hombre que tiene su fortaleza en ti;",
+          "En cuyo corazón están tus caminos."
+        ]
+      },
+      {
+        "n": 6,
+        "lineas": [
+          "Atravesando el valle de Baca pónenle por fuente,",
+          "Cuando la lluvia llena los estanques."
+        ]
+      },
+      {
+        "n": 7,
+        "lineas": [
+          "Irán de fortaleza en fortaleza,",
+          "Verán a Dios en Sión."
+        ]
+      }
+    ],
+    "Salmo 18:28-29": [
+      {
+        "n": 28,
+        "lineas": [
+          "Tú pues alumbrarás mi lámpara:",
+          "Jehová mi Dios alumbrará mis tinieblas."
+        ]
+      },
+      {
+        "n": 29,
+        "lineas": [
+          "Porque contigo desharé ejércitos;",
+          "Y con mi Dios asaltaré muros."
+        ]
+      }
+    ],
+    "Salmo 57:7-9": [
+      {
+        "n": 7,
+        "lineas": [
+          "Pronto está mi corazón, oh Dios, mi corazón está dispuesto:",
+          "Cantaré, y trovaré salmos."
+        ]
+      },
+      {
+        "n": 8,
+        "lineas": [
+          "Despierta, oh gloria mía; despierta, salterio y arpa:",
+          "Levantaréme de mañana."
+        ]
+      },
+      {
+        "n": 9,
+        "lineas": [
+          "Alabarte he en los pueblos, oh Señor;",
+          "Cantaré de ti en las naciones."
+        ]
+      }
+    ]
+  }
+}

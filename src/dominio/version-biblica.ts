@@ -20,6 +20,12 @@ export const VERSIONES_BIBLICAS: readonly VersionBiblica[] = [
   },
 ];
 
+// R6: dónde se guarda la elección. La implementa la infraestructura.
+export interface RepositorioVersionBiblica {
+  guardar(id: string): Promise<void>;
+  obtener(): Promise<string | null>;
+}
+
 // R3: la guardada si existe y está incluida; en cualquier otro caso (sin guardar, desconocida, de
 // otro tipo o ya no incluida) la por defecto, sin error.
 export function versionElegida(

@@ -8,8 +8,8 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `feat/version-biblica` abierto: parte (a), el dominio) |
-| Última tarea cerrada | `docs/propuesta-salmos` (lista de los 66 Salmos aprobada, PR #41) |
+| Tarea en curso | (ninguna; PR de `feat/rvr09-ortografia` abierto: ortografía de la RVR09 y parte (b)) |
+| Última tarea cerrada | `feat/version-biblica` (versión bíblica, parte (a): dominio, spec y ADR-0004, PR #43) |
 | Fecha | 2026-12-24 |
 | Siguiente paso | Tú: desplegar el servicio de RT-01 en Supabase (`candil-uso`, East US) con la guía `docs/servicio/uso-anonimo.md` y probarlo desde el iPhone; reunir lo legal de RT-01; revisar en Expo Go el emblema de la cabecera de "Hoy" y avisar si hace falta ajustar el tamaño (36 px); pasar los versículos de los Salmos (Reina-Valera 1909). Tú: la revisión pastoral de los 66 días de Oración guiada y los versículos de los Salmos. Tú: aprobar la lista de pasajes (`docs/contenido/propuesta-salmos.md`) y pasarme los versículos exactos. Yo: con ellos, escribir los 396 textos y cargar las citas; los 66 días de Oración ya están cargados. **Android queda aparcado por ahora** |
 
@@ -62,6 +62,13 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/rvr09-ortografia · Ortografía de la RVR09 y versión bíblica, parte (b) · 2026-12-24
+- Origen: la persona dueña pidió modernizar la ortografía de la Reina-Valera 1909 descargada y seguir con el guardado y los archivos de versículos.
+- Entregable: `scripts/preparar-versiculos.mjs` (parte el texto crudo en versículos y líneas y aplica reglas de ortografía con conteo exacto), `src/infraestructura/versiculos/rvr09.json` (66 pasajes), `docs/contenido/cambios-ortografia-rvr09.md` (cada cambio, antes y ahora), `src/infraestructura/versiculos.ts` (`versionesDisponibles`, `pasajeDe`), `RepositorioVersionBiblicaAsyncStorage` y el puerto `RepositorioVersionBiblica` en el dominio. 1086 tests, typecheck y lint en verde; pruebas escritas en rojo primero.
+- Ortografía: 9 reglas, 68 líneas cambiadas: "á" suelta a "a" (62), "oir" a "oír", "fué" a "fue", "fuí" a "fui", "aquéllos" y "éstos" sin tilde, y las primeras palabras en mayúsculas (ALZARÉ, BENDECIRÉ, JEHOVÁ) en minúsculas con inicial. No se cambió ninguna palabra: se conservan formas como "Acordaréme" o "Guiárame".
+- Decisiones: cada versión es un archivo `versiculos/<id>.json` con la cita como clave y los versículos con sus líneas; la versión elegida se guarda en `candil:version-biblica`.
+- Pendiente: revisar `cambios-ortografia-rvr09.md`; decidir si se incluye `spabes` (CC0) tras leer sus 66 pasajes; parte (c) selector en Ajustes y parte (d) molde de los textos de los Salmos; luego los 396 textos y la revisión pastoral.
 
 ### feat/version-biblica · Versión bíblica elegible, parte (a) · 2026-12-24
 - Origen: la persona dueña pidió que la versión del texto bíblico de los Salmos se pueda elegir entre las que ofrece API.Bible.
