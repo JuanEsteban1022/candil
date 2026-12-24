@@ -53,6 +53,7 @@ Escenario: Oración guiada no depende de la versión
 - **R7.** La versión cambia solo el texto bíblico. La invitación y los pasos de cada nivel son los mismos para todas las versiones.
 - **R8.** La versión no influye en el anillo, los días cumplidos, el día del ciclo ni los recordatorios, y **nunca se envía** en RT-01.
 - **R9.** Solo se incluyen versiones de dominio público (ADR-0004).
+- **R10.** El texto de cada versión se guarda en la ortografía actual del español, sin cambiar palabras ni sintaxis, y con el nombre "Jehová" intacto en la Reina-Valera 1909.
 
 ## 4. Contrato (parte a · dominio)
 | Función | Entrada | Salida |
@@ -61,6 +62,24 @@ Escenario: Oración guiada no depende de la versión
 | `seOfreceElegirVersion(disponibles)` | las versiones incluidas | `true` si hay dos o más (R4) |
 
 `VERSIONES_BIBLICAS` es el catálogo y `VERSION_POR_DEFECTO` es `"rvr09"`.
+
+## 4b. Contrato (parte b · versículos y guardado)
+**Archivos de versículos.** Uno por versión incluida, en `src/infraestructura/versiculos/<id>.json`:
+
+```json
+{ "version": "rvr09",
+  "pasajes": { "Salmo 23:1-3": [ { "n": 1, "lineas": ["Jehová es mi pastor; nada me faltará."] } ] } }
+```
+
+La clave es la `referencia` del día en `lectura-de-un-salmo.json`; `n` es el número del versículo y `lineas` conserva los cortes de línea de la poesía. El archivo no lleva ningún marcador de la fuente. Se genera con `node scripts/preparar-versiculos.mjs <crudo> <version>` a partir de lo que baja API.Bible (`docs/contenido/versiculos-<crudo>.json`).
+
+**Ortografía.** El texto se pasa a la ortografía actual (R10) y se deja el detalle de cada cambio en `docs/contenido/cambios-ortografia-<version>.md` para revisarlo. Solo se corrige ortografía: no cambian palabras ni sintaxis (se conservan formas como "Acordaréme"). Cada regla declara cuántas veces debe aplicarse y, si no coincide, el script no escribe nada.
+
+| Función o clase | Entrada | Salida |
+|---|---|---|
+| `versionesDisponibles()` | — | las versiones del catálogo que están incluidas en la app, en orden |
+| `pasajeDe(version, referencia)` | el `id` de la versión y la cita | los versículos, o `undefined` si la versión o la cita no existen |
+| `RepositorioVersionBiblicaAsyncStorage` | — | `guardar(id)` y `obtener()` (`null` si no hay una elegida o lo guardado no es un texto con contenido), en la clave `candil:version-biblica` |
 
 ## 5. Fuera de alcance
 - Incluir versiones con licencia Creative Commons con condiciones o con copyright.
