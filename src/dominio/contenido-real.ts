@@ -7,6 +7,7 @@
 import type { Disciplina } from './configurar-habito';
 import type { BancoDeContenido, TextosDelDia } from './contenido';
 import type { Nivel } from './dias-cumplidos';
+import type { VersionConTexto, Versiculo } from './version-biblica';
 
 // Igual a TOTAL_DIAS_CICLO (ciclo.ts); una prueba comprueba que coincidan.
 export const DIAS_DEL_CONTENIDO = 66;
@@ -35,6 +36,10 @@ export type CodigoDeError =
   | 'REFERENCIA_FALTANTE'
   | 'REFERENCIA_INVALIDA'
   | 'REFERENCIA_REPETIDA'
+  | 'MARCADOR_DE_VERSICULO'
+  | 'VERSICULO_CLAVE_FALTANTE'
+  | 'VERSICULO_CLAVE_INVALIDO'
+  | 'CITA_SIN_VERSICULOS'
   | 'NO_REVISADO';
 
 export type CodigoDeAviso = 'LONGITUD_FUERA_DE_RANGO' | 'SALMO_REPETIDO';
@@ -59,7 +64,27 @@ export type ResultadoDeValidacion = {
 };
 
 // Códigos que solo dicen "falta escribir, citar o revisar": el informe los cuenta en vez de listarlos.
-const CODIGOS_PENDIENTES: string[] = ['TEXTO_VACIO', 'REFERENCIA_FALTANTE', 'NO_REVISADO'];
+const CODIGOS_PENDIENTES: string[] = [
+  'TEXTO_VACIO',
+  'REFERENCIA_FALTANTE',
+  'VERSICULO_CLAVE_FALTANTE',
+  'NO_REVISADO',
+];
+
+// R18: dónde inserta la app el versículo de la versión elegida. {{versiculo}} es el versículo
+// clave del día (15 segundos) y {{pasaje}} es la cita completa (1 y 5 minutos).
+const MARCADOR_VERSICULO = '{{versiculo}}';
+const MARCADOR_PASAJE = '{{pasaje}}';
+const MARCADOR_ESPERADO: Record<Nivel, string> = {
+  '15 segundos': MARCADOR_VERSICULO,
+  '1 minuto': MARCADOR_PASAJE,
+  '5 minutos': MARCADOR_PASAJE,
+};
+const CUALQUIER_MARCADOR = /\{\{[^{}]*\}\}/g;
+
+const marcadoresDe = (texto: string): string[] => texto.match(CUALQUIER_MARCADOR) ?? [];
+// Lo que escribe el autor: el texto sin los marcadores. Es lo que se mide y se revisa.
+const textoPropio = (texto: string): string => texto.replace(CUALQUIER_MARCADOR, '').trim();
 
 // R8. "culpa" y "castig…" se aceptan en la expresión de gracia "sin culpa" o "sin castigo".
 const LENGUAJE_DE_CULPA =
@@ -76,8 +101,14 @@ type DiaLeido = {
   dia: number;
   estado: string;
   referencia: string;
+  versiculoClave: unknown;
   textos: Record<Nivel, string>;
 };
+
+// R20: las citas que trae cada versión incluida en la app.
+export type CitasDeUnaVersion = { id: string; citas: readonly string[] };
+
+export type OpcionesDeValidacion = { versiones?: readonly CitasDeUnaVersion[] };
 
 type Registro = Record<string, unknown>;
 
@@ -108,6 +139,7 @@ function leerDia(entrada: unknown): DiaLeido | null {
     dia: entrada.dia,
     estado: cadena(entrada.estado),
     referencia: cadena(entrada.referencia).trim(),
+    versiculoClave: entrada.versiculoClave,
     textos: {
       '15 segundos': cadena(textos['15 segundos']),
       '1 minuto': cadena(textos['1 minuto']),
@@ -117,7 +149,9 @@ function leerDia(entrada: unknown): DiaLeido | null {
 }
 
 // Normaliza una referencia válida a "Salmo N", "Salmo N:V" o "Salmo N:V-V"; null si es inválida.
-function normalizarReferencia(referencia: string): { clave: string; salmo: number } | null {
+function normalizarReferencia(
+  referencia: string,
+): { clave: string; salmo: number; inicio: number | null; fin: number | null } | null {
   const partes = FORMATO_REFERENCIA.exec(referencia);
   if (!partes) {
     return null;
@@ -137,10 +171,13 @@ function normalizarReferencia(referencia: string): { clave: string; salmo: numbe
       : fin === null
         ? `Salmo ${salmo}:${inicio}`
         : `Salmo ${salmo}:${inicio}-${fin}`;
-  return { clave, salmo };
+  return { clave, salmo, inicio, fin };
 }
 
-export function validarContenidoReal(entrada: unknown): ResultadoDeValidacion {
+export function validarContenidoReal(
+  entrada: unknown,
+  opciones: OpcionesDeValidacion = {},
+): ResultadoDeValidacion {
   const errores: ProblemaDeContenido[] = [];
   const avisos: ProblemaDeContenido[] = [];
   const avance = avanceVacio();
@@ -172,7 +209,7 @@ export function validarContenidoReal(entrada: unknown): ResultadoDeValidacion {
       continue;
     }
     vistas.add(disciplina);
-    validarDisciplina(disciplina, archivo.dias, errores, avisos, avance[disciplina]);
+    validarDisciplina(disciplina, archivo.dias, errores, avisos, avance[disciplina], opciones);
   }
 
   for (const disciplina of DISCIPLINAS) {
@@ -193,6 +230,7 @@ function validarDisciplina(
   errores: ProblemaDeContenido[],
   avisos: ProblemaDeContenido[],
   avance: AvanceDeDisciplina,
+  opciones: OpcionesDeValidacion,
 ): void {
   const error = (codigo: CodigoDeError, mensaje: string, dia?: number, nivel?: Nivel) =>
     errores.push({ codigo, mensaje, disciplina, dia, nivel });
@@ -245,9 +283,40 @@ function validarDisciplina(
         error('TEXTO_VACIO', `Falta el texto de ${nivel} del día ${d.dia}.`, d.dia, nivel);
         continue;
       }
+
+      // R18: los Salmos llevan su marcador (una vez y el de su nivel); Oración guiada, ninguno.
+      const marcadores = marcadoresDe(texto);
+      if (disciplina === 'Lectura de un Salmo') {
+        if (marcadores.length !== 1 || marcadores[0] !== MARCADOR_ESPERADO[nivel]) {
+          error(
+            'MARCADOR_DE_VERSICULO',
+            `El texto de ${nivel} del día ${d.dia} debe llevar ${MARCADOR_ESPERADO[nivel]} una sola vez y ningún otro marcador.`,
+            d.dia,
+            nivel,
+          );
+        }
+      } else if (marcadores.length > 0) {
+        error(
+          'MARCADOR_DE_VERSICULO',
+          `El texto de ${nivel} del día ${d.dia} no debe llevar marcadores: solo los Salmos los usan.`,
+          d.dia,
+          nivel,
+        );
+      }
+      // Lo que se mide y se revisa es lo que escribe el autor, sin los marcadores.
+      const propio = textoPropio(texto);
+      if (propio === '') {
+        error(
+          'TEXTO_VACIO',
+          `El texto de ${nivel} del día ${d.dia} solo tiene un marcador: falta lo que escribe el autor.`,
+          d.dia,
+          nivel,
+        );
+        continue;
+      }
       avance.escritos[nivel] += 1;
 
-      if (LENGUAJE_DE_CULPA.test(texto)) {
+      if (LENGUAJE_DE_CULPA.test(propio)) {
         error(
           'LENGUAJE_DE_CULPA',
           `El texto de ${nivel} del día ${d.dia} usa lenguaje de culpa.`,
@@ -276,7 +345,7 @@ function validarDisciplina(
       }
 
       const { minimo, maximo } = RANGO_DE_PALABRAS[nivel];
-      const cantidad = palabras(texto);
+      const cantidad = palabras(propio);
       if (cantidad < minimo || cantidad > maximo) {
         aviso(
           'LONGITUD_FUERA_DE_RANGO',
@@ -287,7 +356,7 @@ function validarDisciplina(
       }
     }
 
-    const [corto, medio, largo] = NIVELES.map((nivel) => d.textos[nivel].trim());
+    const [corto, medio, largo] = NIVELES.map((nivel) => textoPropio(d.textos[nivel]));
     if (corto && medio && largo && !(corto.length < medio.length && medio.length < largo.length)) {
       error(
         'NIVEL_NO_CRECE',
@@ -310,6 +379,38 @@ function validarDisciplina(
         );
         continue;
       }
+      // R19: el versículo clave, dentro de la cita (se pide cuando la cita ya está puesta).
+      const clave = d.versiculoClave;
+      if (clave === undefined || clave === null) {
+        error(
+          'VERSICULO_CLAVE_FALTANTE',
+          `Falta el versículo clave del día ${d.dia} (el que se muestra en 15 segundos).`,
+          d.dia,
+        );
+      } else {
+        const ultimo = referencia.fin ?? referencia.inicio;
+        const dentro =
+          referencia.inicio === null ||
+          (typeof clave === 'number' && clave >= referencia.inicio && clave <= (ultimo ?? 0));
+        if (typeof clave !== 'number' || !Number.isInteger(clave) || clave < 1 || !dentro) {
+          error(
+            'VERSICULO_CLAVE_INVALIDO',
+            `El versículo clave del día ${d.dia} debe ser un número entero de la cita "${referencia.clave}".`,
+            d.dia,
+          );
+        }
+      }
+      // R20: la cita tiene que estar en cada versión incluida en la app.
+      for (const version of opciones.versiones ?? []) {
+        if (!version.citas.includes(referencia.clave)) {
+          error(
+            'CITA_SIN_VERSICULOS',
+            `La cita "${referencia.clave}" del día ${d.dia} no está en la versión "${version.id}".`,
+            d.dia,
+          );
+        }
+      }
+
       const previo = referenciasVistas.get(referencia.clave);
       if (previo !== undefined) {
         error(
@@ -332,22 +433,82 @@ function validarDisciplina(
   }
 }
 
+type DatosDelSalmo = {
+  referencia: string; // la cita completa, por ejemplo "Salmo 23:1-3"
+  versiculoClave: number;
+  pasaje: readonly Versiculo[];
+  nombreVersion: string;
+};
+
+// R21: pone los versículos de una versión donde la plantilla tiene su marcador. Sin números de
+// versículo y con la cita al pie ("Salmo 23:1-3 · Reina-Valera 1909"). {{versiculo}} usa solo el
+// versículo clave (y cita ese versículo); si no está en el pasaje, usa el primero. Un texto sin
+// marcador queda igual.
+export function componerTextoDeSalmo(plantilla: string, datos: DatosDelSalmo): string {
+  const { referencia, versiculoClave, pasaje, nombreVersion } = datos;
+  const clave = pasaje.find((v) => v.n === versiculoClave) ?? pasaje[0];
+  const numeroDelSalmo = /^Salmo (\d+)/.exec(referencia)?.[1] ?? '';
+  const bloque = (versiculos: readonly Versiculo[], cita: string) =>
+    `${versiculos.flatMap((v) => v.lineas).join('\n')}\n\n${cita} · ${nombreVersion}`;
+
+  // split/join en lugar de replace: los versículos no se interpretan ($&, $1…).
+  return plantilla
+    .split(MARCADOR_PASAJE)
+    .join(bloque(pasaje, referencia))
+    .split(MARCADOR_VERSICULO)
+    .join(clave ? bloque([clave], `Salmo ${numeroDelSalmo}:${clave.n}`) : '');
+}
+
+export type OpcionesDeBanco = {
+  // Las versiones incluidas en la app, con su texto. Sin ellas, el banco conserva los marcadores.
+  versiones?: readonly VersionConTexto[];
+  // La versión en la que se compone el texto; si no está entre las incluidas, la primera.
+  version?: string;
+};
+
 // R15: el banco solo existe si no hay ningún error. Ordena los temas por día y recorta los textos.
-export function bancoDeContenidoReal(entrada: unknown): BancoDeContenido | null {
-  if (validarContenidoReal(entrada).errores.length > 0 || !Array.isArray(entrada)) {
+// R20 y R21: con `versiones`, además exige que cada cita esté en todas y compone el texto de los
+// Salmos con la versión elegida.
+export function bancoDeContenidoReal(
+  entrada: unknown,
+  opciones: OpcionesDeBanco = {},
+): BancoDeContenido | null {
+  const versiones = opciones.versiones;
+  const validacion = validarContenidoReal(entrada, {
+    versiones: versiones?.map((v) => ({ id: v.id, citas: Object.keys(v.pasajes) })),
+  });
+  if (validacion.errores.length > 0 || !Array.isArray(entrada)) {
     return null;
   }
+  const elegida = versiones?.find((v) => v.id === opciones.version) ?? versiones?.[0];
+
   const banco: Partial<BancoDeContenido> = {};
   for (const archivo of entrada as Registro[]) {
     const disciplina = archivo.disciplina as Disciplina;
     const dias = (archivo.dias as unknown[])
       .map((d) => leerDia(d) as DiaLeido)
       .sort((a, b) => a.dia - b.dia);
-    banco[disciplina] = dias.map((d): TextosDelDia => ({
-      '15 segundos': d.textos['15 segundos'].trim(),
-      '1 minuto': d.textos['1 minuto'].trim(),
-      '5 minutos': d.textos['5 minutos'].trim(),
-    }));
+    banco[disciplina] = dias.map((d): TextosDelDia => {
+      const componer = (texto: string): string => {
+        const limpio = texto.trim();
+        const referencia = normalizarReferencia(d.referencia)?.clave;
+        const pasaje = referencia === undefined ? undefined : elegida?.pasajes[referencia];
+        if (disciplina !== 'Lectura de un Salmo' || !elegida || referencia === undefined || !pasaje) {
+          return limpio;
+        }
+        return componerTextoDeSalmo(limpio, {
+          referencia,
+          versiculoClave: d.versiculoClave as number,
+          pasaje,
+          nombreVersion: elegida.nombre,
+        });
+      };
+      return {
+        '15 segundos': componer(d.textos['15 segundos']),
+        '1 minuto': componer(d.textos['1 minuto']),
+        '5 minutos': componer(d.textos['5 minutos']),
+      };
+    });
   }
   return banco as BancoDeContenido;
 }
@@ -370,7 +531,9 @@ export function informeDeContenido(resultado: ResultadoDeValidacion): string {
   const pendientes = resultado.errores.filter((e) => CODIGOS_PENDIENTES.includes(e.codigo));
   const otros = resultado.errores.filter((e) => !CODIGOS_PENDIENTES.includes(e.codigo));
   const sinEscribir = pendientes.filter((e) => e.codigo === 'TEXTO_VACIO').length;
-  const sinCitar = pendientes.filter((e) => e.codigo === 'REFERENCIA_FALTANTE').length;
+  const sinCitar = pendientes.filter(
+    (e) => e.codigo === 'REFERENCIA_FALTANTE' || e.codigo === 'VERSICULO_CLAVE_FALTANTE',
+  ).length;
   const sinRevisar = pendientes.filter((e) => e.codigo === 'NO_REVISADO').length;
   lineas.push(
     `Pendiente: ${sinEscribir} textos por escribir, ${sinCitar} citas por completar y ${sinRevisar} días por revisar.`,

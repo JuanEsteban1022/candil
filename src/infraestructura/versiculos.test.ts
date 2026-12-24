@@ -1,7 +1,12 @@
 // Versículos incluidos en la app, uno por versión (specs/version-biblica, parte b; ADR-0004).
 
 import { VERSIONES_BIBLICAS } from '../dominio/version-biblica';
-import { VERSIONES_INCLUIDAS, pasajeDe, versionesDisponibles } from './versiculos';
+import {
+  VERSIONES_INCLUIDAS,
+  pasajeDe,
+  versionesConTexto,
+  versionesDisponibles,
+} from './versiculos';
 
 const FORMATO_CITA = /^Salmo (\d{1,3}):(\d{1,3})(?:-(\d{1,3}))?$/;
 
@@ -26,6 +31,17 @@ describe('versiones incluidas', () => {
       ),
     );
     expect(disponibles[0].nombre).toBe('Reina-Valera 1909');
+  });
+});
+
+describe('versionesConTexto', () => {
+  test('trae cada versión incluida con su nombre del catálogo y todos sus pasajes', () => {
+    const versiones = versionesConTexto();
+
+    expect(versiones.map((v) => v.id)).toEqual(VERSIONES_INCLUIDAS.map((v) => v.version));
+    const rvr09 = versiones.find((v) => v.id === 'rvr09');
+    expect(rvr09?.nombre).toBe('Reina-Valera 1909');
+    expect(Object.keys(rvr09?.pasajes ?? {})).toHaveLength(66);
   });
 });
 

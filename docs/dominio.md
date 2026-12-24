@@ -38,6 +38,8 @@ Usa solo términos del PRD. Los términos nuevos van marcados con *(nuevo)*.
 | Fallo y recuperación *(nuevo)* | Métrica secundaria: un fallo empieza en el primer día sin cumplir tras el onboarding o tras un día cumplido (una racha es un solo fallo). Se recupera si se cumple un día en los 2 días siguientes. Solo cuentan los fallos con la ventana ya cerrada | Fallo el 2027-01-06, recuperado el 2027-01-08 |
 | Hábito *(nuevo)* | Configuración y progreso de una persona: disciplina habitual, ancla, hora y días cumplidos. Es la raíz del dominio | El hábito de Daniela |
 | Día sin cumplir *(nuevo)* | Día transcurrido sin sesión terminada. Se deduce al abrir la app; no resta progreso | 2027-01-06 |
+| Marcador de versículo *(nuevo)* | Señal que el autor deja en el texto de un Salmo donde la app inserta el versículo de la versión elegida: `{{versiculo}}` (el versículo clave, en 15 segundos) o `{{pasaje}}` (la cita completa, en 1 y 5 minutos). No cuenta en palabras ni en extensión | "Descansa en esto. {{versiculo}}" |
+| Versículo clave *(nuevo)* | El versículo de la cita de un día de Salmo que se muestra en el nivel de 15 segundos. Es un entero dentro de la cita | Día 16, Salmo 23:1-3, clave 1 |
 | Versión bíblica *(nuevo)* | Edición del texto bíblico en la que la persona lee el Salmo del día. Solo hay versiones de dominio público, incluidas en la app; la por defecto es la Reina-Valera 1909. Se elige en Ajustes cuando hay dos o más, cambia solo el texto del Salmo y nunca se envía en RT-01 (ADR-0004) | Reina-Valera 1909 |
 
 ## Entidades y objetos de valor
