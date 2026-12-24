@@ -8,10 +8,10 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `feat/contenido-oracion-dias-21-a-66` abierto) |
-| Última tarea cerrada | `docs/dias-21-a-66-oracion` (propuesta de los días 21 a 66 de Oración guiada, PR #39) |
+| Tarea en curso | (ninguna; PR de `docs/propuesta-salmos` abierto) |
+| Última tarea cerrada | `feat/contenido-oracion-dias-21-a-66` (Oración guiada 66/66 cargada, PR #40) |
 | Fecha | 2026-12-24 |
-| Siguiente paso | Tú: desplegar el servicio de RT-01 en Supabase (`candil-uso`, East US) con la guía `docs/servicio/uso-anonimo.md` y probarlo desde el iPhone; reunir lo legal de RT-01; revisar en Expo Go el emblema de la cabecera de "Hoy" y avisar si hace falta ajustar el tamaño (36 px); pasar los versículos de los Salmos (Reina-Valera 1909). Tú: la revisión pastoral de los 66 días de Oración guiada y los versículos de los Salmos. Yo: con los versículos, cargar los Salmos; los 66 días de Oración ya están cargados. **Android queda aparcado por ahora** |
+| Siguiente paso | Tú: desplegar el servicio de RT-01 en Supabase (`candil-uso`, East US) con la guía `docs/servicio/uso-anonimo.md` y probarlo desde el iPhone; reunir lo legal de RT-01; revisar en Expo Go el emblema de la cabecera de "Hoy" y avisar si hace falta ajustar el tamaño (36 px); pasar los versículos de los Salmos (Reina-Valera 1909). Tú: la revisión pastoral de los 66 días de Oración guiada y los versículos de los Salmos. Tú: aprobar la lista de pasajes (`docs/contenido/propuesta-salmos.md`) y pasarme los versículos exactos. Yo: con ellos, escribir los 396 textos y cargar las citas; los 66 días de Oración ya están cargados. **Android queda aparcado por ahora** |
 
 ---
 
@@ -62,6 +62,12 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### docs/propuesta-salmos · Propuesta de los 66 Salmos · 2026-12-24
+- Origen: la persona dueña pidió una lista de un pasaje por día, alineada con el tema de Oración guiada, para pasar después los textos de la Reina-Valera 1909.
+- Entregable: `docs/contenido/propuesta-salmos.md` con 66 pasajes de 66 Salmos distintos (de 1 a 6 versículos cada uno), con su tema y la razón. Se comprobó con un script que cada cita cumple el formato del validador y que no hay repetidas. No se cargó nada en `lectura-de-un-salmo.json`.
+- Decisiones: sin Salmos imprecatorios ni centrados en culpa; el 51 va solo con los versículos 10 a 12; las citas se proponen de memoria y su verificación palabra por palabra contra la Reina-Valera 1909 es parte de la revisión pastoral.
+- Pendiente: la aprobación de la lista y los textos exactos de la Reina-Valera 1909 (de tu lado); luego, los 396 textos y las citas, y la revisión pastoral de los 132 días.
 
 ### feat/contenido-oracion-dias-21-a-66 · Carga de los días 21 a 66 · 2026-12-24
 - Origen: la persona dueña aprobó los cinco bloques de la propuesta (PR #39).
