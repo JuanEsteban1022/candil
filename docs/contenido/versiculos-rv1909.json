@@ -1,0 +1,596 @@
+[
+  {
+    "dia": 1,
+    "tema": "Entregar el día",
+    "referencia": "Salmo 143:8-10",
+    "referenciaApi": "Salmos 143:8-10",
+    "versiculos": 3,
+    "texto": "[8] Hazme oir por la mañana tu misericordia,\n  Porque en ti he confiado:\n  Hazme saber el camino por donde ande,\n  Porque á ti he alzado mi alma\n   [9] Líbrame de mis enemigos, oh Jehová:\n  A ti me acojo.\n   [10] Enséñame á hacer tu voluntad, porque tú eres mi Dios:\n  Tu buen espíritu me guíe á tierra de rectitud.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 2,
+    "tema": "Gratitud por lo pequeño",
+    "referencia": "Salmo 107:8-9",
+    "referenciaApi": "Salmos 107:8-9",
+    "versiculos": 2,
+    "texto": "[8] Alaben la misericordia de Jehová,\n  Y sus maravillas para con los hijos de los hombres.\n   [9] Porque sació al alma menesterosa,\n  Y llenó de bien al alma hambrienta.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 3,
+    "tema": "Calma en lo urgente",
+    "referencia": "Salmo 46:10-11",
+    "referenciaApi": "Salmos 46:10-11",
+    "versiculos": 2,
+    "texto": "[10] Estad quietos, y conoced que yo soy Dios:\n  Ensalzado he de ser entre las gentes, ensalzado seré en la tierra.\n   [11] Jehová de los ejércitos es con nosotros;\n  Nuestro refugio es el Dios de Jacob. (Selah.)",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 4,
+    "tema": "Soltar la preocupación",
+    "referencia": "Salmo 55:22",
+    "referenciaApi": "Salmos 55:22",
+    "versiculos": 1,
+    "texto": "[22] Echa sobre Jehová tu carga, y él te sustentará;\n  No dejará para siempre caído al justo.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 5,
+    "tema": "Bendecir a alguien",
+    "referencia": "Salmo 67:1-2",
+    "referenciaApi": "Salmos 67:1-2",
+    "versiculos": 2,
+    "texto": "[1] DIOS tenga misericordia de nosotros, y nos bendiga;\n  Haga resplandecer su rostro sobre nosotros (Selah);\n   [2] Para que sea conocido en la tierra tu camino,\n  En todas las gentes tu salud.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 6,
+    "tema": "Claridad para decidir",
+    "referencia": "Salmo 119:105",
+    "referenciaApi": "Salmos 119:105",
+    "versiculos": 1,
+    "texto": "[105] Lámpara es á mis pies tu palabra,\n  Y lumbrera á mi camino.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 7,
+    "tema": "Paciencia con las personas",
+    "referencia": "Salmo 145:8-9",
+    "referenciaApi": "Salmos 145:8-9",
+    "versiculos": 2,
+    "texto": "[8] Clemente y misericordioso es Jehová,\n  Lento para la ira, y grande en misericordia.\n   [9] Bueno es Jehová para con todos;\n  Y sus misericordia sobre todas sus obras.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 8,
+    "tema": "Soltar el rencor",
+    "referencia": "Salmo 37:8",
+    "referenciaApi": "Salmos 37:8",
+    "versiculos": 1,
+    "texto": "[8] Déjate de la ira, y depón el enojo:\n  No te excites en manera alguna á hacer lo malo.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 9,
+    "tema": "Fortaleza en el cansancio",
+    "referencia": "Salmo 28:6-7",
+    "referenciaApi": "Salmos 28:6-7",
+    "versiculos": 2,
+    "texto": "[6] Bendito Jehová,\n  Que oyó la voz de mis ruegos.\n   [7] Jehová es mi fortaleza y mi escudo:\n  En él esperó mi corazón, y fuí ayudado;\n  Por lo que se gozó mi corazón,\n  Y con mi canción le alabaré.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 10,
+    "tema": "Esperanza para lo que viene",
+    "referencia": "Salmo 130:5-7",
+    "referenciaApi": "Salmos 130:5-7",
+    "versiculos": 3,
+    "texto": "[5] Esperé yo á Jehová, esperó mi alma;\n  En su palabra he esperado.\n   [6] Mi alma espera á Jehová\n  Más que los centinelas á la mañana.\n  Más que los vigilantes á la mañana.\n   [7] Espere Israel á Jehová;\n  Porque en Jehová hay misericordia.\n  Y abundante redención con él.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 11,
+    "tema": "Estar presente",
+    "referencia": "Salmo 118:24",
+    "referenciaApi": "Salmos 118:24",
+    "versiculos": 1,
+    "texto": "[24] Este es el día que hizo Jehová:\n  Nos gozaremos y alegraremos en él.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 12,
+    "tema": "Pedir ayuda",
+    "referencia": "Salmo 121:1-4",
+    "referenciaApi": "Salmos 121:1-4",
+    "versiculos": 4,
+    "texto": "[1] ALZARÉ mis ojos á los montes,\n  De donde vendrá mi socorro.\n   [2] Mi socorro viene de Jehová,\n  Que hizo los cielos y la tierra.\n   [3] No dará tu pie al resbaladero;\n  Ni se dormirá el que te guarda.\n   [4] He aquí, no se adormecerá ni dormirá\n  El que guarda á Israel.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 13,
+    "tema": "Generosidad",
+    "referencia": "Salmo 112:5-9",
+    "referenciaApi": "Salmos 112:5-9",
+    "versiculos": 5,
+    "texto": "[5] El hombre de bien tiene misericordia y presta;\n  Gobierna sus cosas con juicio.\n   [6] Por lo cual no resbalará para siempre:\n  En memoria eterna será el justo.\n   [7] De mala fama no tendrá temor:\n  Su corazón está apercibido, confiado en Jehová.\n   [8] Asentado está su corazón, no temerá,\n  Hasta que vea en sus enemigos su deseo.\n   [9] Esparce, da á los pobres:\n  Su justicia permanece para siempre;\n  Su cuerno será ensalzado en gloria.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 14,
+    "tema": "Honestidad",
+    "referencia": "Salmo 25:4-5",
+    "referenciaApi": "Salmos 25:4-5",
+    "versiculos": 2,
+    "texto": "[4] Muéstrame, oh Jehová, tus caminos;\n  Enséñame tus sendas.\n   [5] Encamíname en tu verdad, y enséñame;\n  Porque tú eres el Dios de mi salud:\n  En ti he esperado todo el día.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 15,
+    "tema": "Alegría sencilla",
+    "referencia": "Salmo 126:1-3",
+    "referenciaApi": "Salmos 126:1-3",
+    "versiculos": 3,
+    "texto": "[1] CUANDO Jehová hiciere tornar la cautividad de Sión,\n  Seremos como los que sueñan.\n   [2] Entonces nuestra boca se henchirá de risa,\n  Y nuestra lengua de alabanza;\n  Entonces dirán entre las gentes:\n  Grandes cosas ha hecho Jehová con éstos.\n   [3] Grandes cosas ha hecho Jehová con nosotros;\n  Estaremos alegres.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 16,
+    "tema": "Descansar en Dios",
+    "referencia": "Salmo 23:1-3",
+    "referenciaApi": "Salmos 23:1-3",
+    "versiculos": 3,
+    "texto": "[1] JEHOVÁ es mi pastor; nada me faltará.\n   [2] En lugares de delicados pastos me hará yacer:\n  Junto á aguas de reposo me pastoreará.\n   [3] Confortará mi alma;\n  Guiárame por sendas de justicia por amor de su nombre.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 17,
+    "tema": "Humildad",
+    "referencia": "Salmo 131:1-3",
+    "referenciaApi": "Salmos 131:1-3",
+    "versiculos": 3,
+    "texto": "[1] JEHOVÁ, no se ha envanecido mi corazón, ni mis ojos se enaltecieron;\n  Ni anduve en grandezas,\n  Ni en cosas para mí demasiado sublimes.\n   [2] En verdad que me he comportado y he acallado mi alma,\n  Como un niño destetado de su madre:\n  Como un niño destetado está mi alma.\n   [3] Espera, oh Israel, en Jehová\n  Desde ahora y para siempre.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 18,
+    "tema": "Fidelidad en lo cotidiano",
+    "referencia": "Salmo 89:1-2",
+    "referenciaApi": "Salmos 89:1-2",
+    "versiculos": 2,
+    "texto": "[1] LAS misericordias de Jehová cantaré perpetuamente;\n  En generación y generación haré notoria tu verdad con mi boca.\n   [2] Porque dije: Para siempre será edificada misericordia;\n  En los mismos cielos apoyarás tu verdad.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 19,
+    "tema": "Recibir la gracia",
+    "referencia": "Salmo 86:5-7",
+    "referenciaApi": "Salmos 86:5-7",
+    "versiculos": 3,
+    "texto": "[5] Porque tú, Señor, eres bueno y perdonador,\n  Y grande en misericordia para con todos los que te invocan.\n   [6] Escucha, oh Jehová, mi oración,\n  Y está atento á la voz de mis ruegos.\n   [7] En el día de mi angustia te llamaré:\n  Porque tú me respondes.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 20,
+    "tema": "Gratitud por quienes me acompañan",
+    "referencia": "Salmo 34:1-3",
+    "referenciaApi": "Salmos 34:1-3",
+    "versiculos": 3,
+    "texto": "[1] BENDECIRÉ á Jehová en todo tiempo;\n  Su alabanza será siempre en mi boca.\n   [2] En Jehová se gloriará mi alma:\n  Oiránlo los mansos, y se alegrarán.\n   [3] Engrandeced á Jehová conmigo,\n  Y ensalcemos su nombre á una.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 21,
+    "tema": "Trabajo como ofrenda",
+    "referencia": "Salmo 127:1-2",
+    "referenciaApi": "Salmos 127:1-2",
+    "versiculos": 2,
+    "texto": "[1] SI Jehová no edificare la casa,\n  En vano trabajan los que la edifican:\n  Si Jehová no guardare la ciudad,\n  En vano vela la guarda.\n   [2] Por demás os es el madrugar á levantaros, el veniros tarde á reposar,\n  El comer pan de dolores:\n  Pues que á su amado dará Dios el sueño.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 22,
+    "tema": "Palabras que edifican",
+    "referencia": "Salmo 19:14",
+    "referenciaApi": "Salmos 19:14",
+    "versiculos": 1,
+    "texto": "[14] Sean gratos los dichos de mi boca y la meditación de mi corazón delante de ti,\n  Oh Jehová, roca mía, y redentor mío",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 23,
+    "tema": "Escuchar de verdad",
+    "referencia": "Salmo 116:1-2",
+    "referenciaApi": "Salmos 116:1-2",
+    "versiculos": 2,
+    "texto": "[1] AMO á Jehová, pues ha oído\n  Mi voz y mis súplicas.\n   [2] Porque ha inclinado á mí su oído,\n  Invocaréle por tanto en todos mis días.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 24,
+    "tema": "El primer paso hacia la paz",
+    "referencia": "Salmo 85:8-10",
+    "referenciaApi": "Salmos 85:8-10",
+    "versiculos": 3,
+    "texto": "[8] Escucharé lo que hablará el Dios Jehová:\n  Porque hablará paz á su pueblo y á sus santos,\n  Para que no se conviertan á la locura.\n   [9] Ciertamente cercana está su salud á los que le temen;\n  Para que habite la gloria en nuestra tierra.\n   [10] La misericordia y la verdad se encontraron:\n  La justicia y la paz se besaron.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 25,
+    "tema": "Servir sin ser visto",
+    "referencia": "Salmo 41:1-3",
+    "referenciaApi": "Salmos 41:1-3",
+    "versiculos": 3,
+    "texto": "[1] BIENAVENTURADO el que piensa en el pobre:\n  En el día malo lo librará Jehová.\n   [2] Jehová lo guardé, y le dé vida: sea bienaventurado en la tierra,\n  Y no lo entregues á la voluntad de sus enemigos.\n   [3] Jehová lo sustentará sobre el lecho del dolor:\n  Mullirás toda su cama en su enfermedad.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 26,
+    "tema": "Estar en paz con lo que tengo",
+    "referencia": "Salmo 16:5-6",
+    "referenciaApi": "Salmos 16:5-6",
+    "versiculos": 2,
+    "texto": "[5] Jehová es la porción de mi parte y de mi copa;\n  Tú sustentarás mi suerte.\n   [6] Las cuerdas me cayeron en lugares deleitosos,\n  Y es hermosa la heredad que me ha tocado.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 27,
+    "tema": "Confiar en lo incierto",
+    "referencia": "Salmo 31:14-15",
+    "referenciaApi": "Salmos 31:14-15",
+    "versiculos": 2,
+    "texto": "[14] Mas yo en ti confié, oh Jehová:\n  Yo dije: Dios mío eres tú.\n   [15] En tu mano están mis tiempos:\n  Líbrame de la mano de mis enemigos, y de mis perseguidores.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 28,
+    "tema": "Valentía",
+    "referencia": "Salmo 56:3-4",
+    "referenciaApi": "Salmos 56:3-4",
+    "versiculos": 2,
+    "texto": "[3] En el día que temo,\n  Yo en ti confío.\n   [4] En Dios alabaré su palabra:\n  En Dios he confiado, no temeré\n  Lo que la carne me hiciere.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 29,
+    "tema": "Cuidar el cuerpo",
+    "referencia": "Salmo 139:13-14",
+    "referenciaApi": "Salmos 139:13-14",
+    "versiculos": 2,
+    "texto": "[13] Porque tú poseiste mis riñones;\n  Cubrísteme en el vientre de mi madre.\n   [14] Te alabaré; porque formidables, maravillosas son tus obras:\n  Estoy maravillado,\n  Y mi alma lo conoce mucho.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 30,
+    "tema": "El valor del silencio",
+    "referencia": "Salmo 4:4-8",
+    "referenciaApi": "Salmos 4:4-8",
+    "versiculos": 5,
+    "texto": "[4] Temblad, y no pequéis:\n  Conversad en vuestro corazón sobre vuestra cama, y desistid. (Selah.)\n   [5] Ofreced sacrificios de justicia,\n  Y confiad en Jehová.\n   [6] Muchos dicen: ¿Quién nos mostrará el bien?\n  Alza sobre nosotros, oh Jehová, la luz de tu rostro.\n   [7] Tú diste alegría en mi corazón,\n  Más que tienen ellos en el tiempo que se multiplicó su grano y su mosto.\n   [8] En paz me acostaré, y asimismo dormiré;\n  Porque solo tú, Jehová, me harás estar confiado.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 31,
+    "tema": "El amor de Dios antes de mis logros",
+    "referencia": "Salmo 103:11-14",
+    "referenciaApi": "Salmos 103:11-14",
+    "versiculos": 4,
+    "texto": "[11] Porque como la altura de los cielos sobre la tierra,\n  Engrandeció su misericordia sobre los que le temen.\n   [12] Cuanto está lejos el oriente del occidente,\n  Hizo alejar de nosotros nuestras rebeliones.\n   [13] Como el padre se compadece de los hijos,\n  Se compadece Jehová de los que le temen.\n   [14] Porque él conoce nuestra condición;\n  Acuérdase que somos polvo.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 32,
+    "tema": "Dominio propio",
+    "referencia": "Salmo 141:3",
+    "referenciaApi": "Salmos 141:3",
+    "versiculos": 1,
+    "texto": "[3] Pon, oh Jehová, guarda á mi boca:\n  Guarda la puerta de mis labios.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 33,
+    "tema": "Sin compararme",
+    "referencia": "Salmo 73:23-26",
+    "referenciaApi": "Salmos 73:23-26",
+    "versiculos": 4,
+    "texto": "[23] Con todo, yo siempre estuve contigo:\n  Trabaste de mi mano derecha.\n   [24] Hasme guiado según tu consejo,\n  Y después me recibirás en gloria.\n   [25] ¿A quién tengo yo en los cielos?\n  Y fuera de ti nada deseo en la tierra.\n   [26] Mi carne y mi corazón desfallecen:\n  Mas la roca de mi corazón y mi porción es Dios para siempre.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 34,
+    "tema": "Atención y pantallas",
+    "referencia": "Salmo 123:1-2",
+    "referenciaApi": "Salmos 123:1-2",
+    "versiculos": 2,
+    "texto": "[1] A TI que habitas en los cielos,\n  Alcé mis ojos.\n   [2] He aquí como los ojos de los siervos miran á la mano de sus señores,\n  Y como los ojos de la sierva á la mano de su señora;\n  Así nuestros ojos miran á Jehová nuestro Dios,\n  Hasta que haya misericordia de nosotros.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 35,
+    "tema": "Cuidar el tiempo",
+    "referencia": "Salmo 90:12",
+    "referenciaApi": "Salmos 90:12",
+    "versiculos": 1,
+    "texto": "[12] Enséñanos de tal modo á contar nuestros días,\n  Que traigamos al corazón sabiduría.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 36,
+    "tema": "Sencillez con lo material",
+    "referencia": "Salmo 20:7-8",
+    "referenciaApi": "Salmos 20:7-8",
+    "versiculos": 2,
+    "texto": "[7] Estos confían en carros, y aquéllos en caballos:\n  Mas nosotros del nombre de Jehová nuestro Dios tendremos memoria.\n   [8] Ellos arrodillaron, y cayeron;\n  Mas nosotros nos levantamos, y nos enhestamos.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 37,
+    "tema": "Mi propósito",
+    "referencia": "Salmo 138:8",
+    "referenciaApi": "Salmos 138:8",
+    "versiculos": 1,
+    "texto": "[8] Jehová cumplirá por mí:\n  Tu misericordia, oh Jehová, es para siempre;\n  No dejarás la obra de tus manos.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 38,
+    "tema": "Aprender de los tropiezos",
+    "referencia": "Salmo 94:18-19",
+    "referenciaApi": "Salmos 94:18-19",
+    "versiculos": 2,
+    "texto": "[18] Cuando yo decía: Mi pie resbala:\n  Tu misericordia, oh Jehová, me sustentaba.\n   [19] En la multitud de mis pensamientos dentro de mí,\n  Tus consolaciones alegraban mi alma.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 39,
+    "tema": "Acompañar lo que duele",
+    "referencia": "Salmo 147:3-5",
+    "referenciaApi": "Salmos 147:3-5",
+    "versiculos": 3,
+    "texto": "[3] El sana á los quebrantados de corazón,\n  Y liga sus heridas.\n   [4] El cuenta el número de las estrellas;\n  A todas ellas llama por sus nombres.\n   [5] Grande es el Señor nuestro, y de mucha potencia;\n  Y de su entendimiento no hay número.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 40,
+    "tema": "Esperar con paz",
+    "referencia": "Salmo 40:1-3",
+    "referenciaApi": "Salmos 40:1-3",
+    "versiculos": 3,
+    "texto": "[1] RESIGNADAMENTE esperé á Jehová,\n  E inclinóse á mí, y oyó mi clamor.\n   [2] E hízome sacar de un lago de miseria, del lodo cenagoso;\n  Y puso mis pies sobre peña, y enderezó mis pasos.\n   [3] Puso luego en mi boca canción nueva, alabanza á nuestro Dios.\n  Verán esto muchos, y temerán,\n  Y esperarán en Jehová.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 41,
+    "tema": "Comunidad",
+    "referencia": "Salmo 133:1-3",
+    "referenciaApi": "Salmos 133:1-3",
+    "versiculos": 3,
+    "texto": "[1] ¡MIRAD cuán bueno y cuán delicioso es\n  Habitar los hermanos igualmente en uno!\n   [2] Es como el buen óleo sobre la cabeza,\n  El cual desciende sobre la barba,\n  La barba de Aarón,\n  Y que baja hasta el borde de sus vestiduras;\n   [3] Como el rocío de Hermón,\n  Que desciende sobre los montes de Sión:\n  Porque allí envía Jehová bendición,\n  Y vida eterna.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 42,
+    "tema": "Orar por mi ciudad",
+    "referencia": "Salmo 122:6-9",
+    "referenciaApi": "Salmos 122:6-9",
+    "versiculos": 4,
+    "texto": "[6] Pedid la paz de Jerusalem:\n  Sean prosperados los que te aman.\n   [7] Haya paz en tu antemuro,\n  Y descanso en tus palacios.\n   [8] Por amor de mis hermanos y mis compañeros\n  Hablaré ahora paz de ti.\n   [9] A causa de la casa de Jehová nuestro Dios,\n  Buscaré bien para ti.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 43,
+    "tema": "Compasión por quien necesita",
+    "referencia": "Salmo 146:7-9",
+    "referenciaApi": "Salmos 146:7-9",
+    "versiculos": 3,
+    "texto": "[7] Que hace derecho á los agraviados;\n  Que da pan á los hambrientos:\n  Jehová suelta á los aprisionados;\n   [8] Jehová abre los ojos á los ciegos;\n  Jehová levanta á los caídos;\n  Jehová ama á los justos.\n   [9] Jehová guarda á los extranjeros;\n  Al huérfano y á la viuda levanta;\n  Y el camino de los impíos trastorna.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 44,
+    "tema": "Mi familia",
+    "referencia": "Salmo 68:5-6",
+    "referenciaApi": "Salmos 68:5-6",
+    "versiculos": 2,
+    "texto": "[5] Padre de huérfanos y defensor de viudas,\n  Es Dios en la morada de su santuario:\n   [6] El Dios que hace habitar en familia los solos;\n  Que saca á los aprisionados con grillos:\n  Mas los rebeldes habitan en sequedad.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 45,
+    "tema": "La amistad",
+    "referencia": "Salmo 66:16-17",
+    "referenciaApi": "Salmos 66:16-17",
+    "versiculos": 2,
+    "texto": "[16] Venid, oid todos los que teméis á Dios,\n  Y contaré lo que ha hecho á mi alma.\n   [17] A él clamé con mi boca,\n  Y ensalzado fué con mi lengua.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 46,
+    "tema": "Pensar en quien sufre",
+    "referencia": "Salmo 10:17-18",
+    "referenciaApi": "Salmos 10:17-18",
+    "versiculos": 2,
+    "texto": "[17] El deseo de los humildes oíste, oh Jehová:\n  Tú dispones su corazón, y haces atento tu oído;\n   [18] Para juzgar al huérfano y al pobre,\n  A fin de que no vuelva más á hacer violencia el hombre de la tierra.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 47,
+    "tema": "Amar a quien me cuesta",
+    "referencia": "Salmo 120:6-7",
+    "referenciaApi": "Salmos 120:6-7",
+    "versiculos": 2,
+    "texto": "[6] Mucho se detiene mi alma\n  Con los que aborrecen la paz.\n   [7] Yo soy pacífico:\n  Mas ellos, así que hablo, me hacen guerra.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 48,
+    "tema": "Hospitalidad",
+    "referencia": "Salmo 36:7-9",
+    "referenciaApi": "Salmos 36:7-9",
+    "versiculos": 3,
+    "texto": "[7] ¡Cuán ilustre, oh Dios, es tu misericordia!\n  Por eso los hijos de los hombres se amparan bajo la sombra de tus alas.\n   [8] Embriagarse han de la grosura de tu casa;\n  Y tú los abrevarás del torrente de tus delicias.\n   [9] Porque contigo está el manantial de la vida:\n  En tu luz veremos la luz.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 49,
+    "tema": "Vivir la fe con naturalidad",
+    "referencia": "Salmo 71:15-16",
+    "referenciaApi": "Salmos 71:15-16",
+    "versiculos": 2,
+    "texto": "[15] Mi boca publicará tu justicia\n  Y tu salud todo el día,\n  Aunque no sé el número de ellas.\n   [16] Vendré á las valentías del Señor Jehová:\n  Haré memoria de sola tu justicia.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 50,
+    "tema": "Alabanza",
+    "referencia": "Salmo 100:1-5",
+    "referenciaApi": "Salmos 100:1-5",
+    "versiculos": 5,
+    "texto": "[1] CANTAD alegres á Dios, habitantes de toda la tierra.\n   [2] Servid á Jehová con alegría:\n  Venid ante su acatamiento con regocijo.\n   [3] Reconoced que Jehová él es Dios:\n  El nos hizo, y no nosotros á nosotros mismos.\n  Pueblo suyo somos, y ovejas de su prado.\n   [4] Entrad por sus puertas con reconocimiento,\n  Por sus atrios con alabanza:\n  Alabadle, bendecid su nombre.\n   [5] Porque Jehová es bueno: para siempre es su misericordia,\n  Y su verdad por todas las generaciones.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 51,
+    "tema": "Dejar que la Palabra hable",
+    "referencia": "Salmo 1:2-3",
+    "referenciaApi": "Salmos 1:2-3",
+    "versiculos": 2,
+    "texto": "[2] Antes en la ley de Jehová está su delicia,\n  Y en su ley medita de día y de noche.\n   [3] Y será como el árbol plantado junto á arroyos de aguas,\n  Que da su fruto en su tiempo,\n  Y su hoja no cae;\n  Y todo lo que hace, prosperará.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 52,
+    "tema": "Preguntas y dudas",
+    "referencia": "Salmo 13:1-6",
+    "referenciaApi": "Salmos 13:1-6",
+    "versiculos": 6,
+    "texto": "[1] ¿HASTA cuándo, Jehová? ¿me olvidarás para siempre?\n  ¿Hasta cuándo esconderás tu rostro de mí?\n   [2] ¿Hasta cuándo pondré consejos en mi alma,\n  Con ansiedad en mi corazón cada día?\n  ¿Hasta cuándo será enaltecido mi enemigo sobre mí?\n   [3] Mira, óyeme, Jehová Dios mío:\n  Alumbra mis ojos, porque no duerma en muerte;\n   [4] Porque no diga mi enemigo, Vencílo:\n  Mis enemigos se alegrarán, si yo resbalare.\n   [5] Mas yo en tu misericordia he confiado:\n  Alegraráse mi corazón en tu salud.\n   [6] Cantaré á Jehová,\n  Porque me ha hecho bien.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 53,
+    "tema": "Dios conmigo en el día",
+    "referencia": "Salmo 91:1-4",
+    "referenciaApi": "Salmos 91:1-4",
+    "versiculos": 4,
+    "texto": "[1] EL que habita al abrigo del Altísimo,\n  Morará bajo la sombra del Omnipotente.\n   [2] Diré yo á Jehová: Esperanza mía, y castillo mío;\n  Mi Dios, en él confiaré.\n   [3] Y él te librará del lazo del cazador:\n  De la peste destruidora.\n   [4] Con sus plumas te cubrirá,\n  Y debajo de sus alas estarás seguro:\n  Escudo y adarga es su verdad.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 54,
+    "tema": "Escuchar a Dios",
+    "referencia": "Salmo 95:6-8",
+    "referenciaApi": "Salmos 95:6-8",
+    "versiculos": 3,
+    "texto": "[6] Venid, adoremos y postrémonos;\n  Arrodillémonos delante de Jehová nuestro hacedor.\n   [7] Porque él es nuestro Dios;\n  Nosotros el pueblo de su dehesa, y ovejas de su mano.\n  Si hoy oyereis su voz,\n   [8] No endurezcáis vuestro corazón como en Meriba,\n  Como el día de Masa en el desierto;",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 55,
+    "tema": "Oración sin palabras",
+    "referencia": "Salmo 62:5-8",
+    "referenciaApi": "Salmos 62:5-8",
+    "versiculos": 4,
+    "texto": "[5] Alma mía, en Dios solamente reposa;\n  Porque de él es mi esperanza.\n   [6] El solamente es mi fuerte y mi salud:\n  Es mi refugio, no resbalaré.\n   [7] En Dios está mi salvación y mi gloria:\n  En Dios está la roca de mi fortaleza, y mi refugio.\n   [8] Esperad en él en todo tiempo, oh pueblos;\n  Derramad delante de él vuestro corazón:\n  Dios es nuestro amparo. (Selah.)",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 56,
+    "tema": "Sabiduría",
+    "referencia": "Salmo 111:10",
+    "referenciaApi": "Salmos 111:10",
+    "versiculos": 1,
+    "texto": "[10] El principio de la sabiduría es el temor de Jehová:\n  Buen entendimiento tienen cuantos ponen aquéllos por obra:\n  Su loor permanece para siempre.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 57,
+    "tema": "Seguir sin prisa",
+    "referencia": "Salmo 27:13-14",
+    "referenciaApi": "Salmos 27:13-14",
+    "versiculos": 2,
+    "texto": "[13] Hubiera yo desmayado, si no creyese que tengo de ver la bondad de Jehová\n  En la tierra de los vivientes.\n   [14] Aguarda á Jehová; Esfuérzate, y aliéntese tu corazón:\n  Sí, espera á Jehová.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 58,
+    "tema": "Integridad",
+    "referencia": "Salmo 101:1-2",
+    "referenciaApi": "Salmos 101:1-2",
+    "versiculos": 2,
+    "texto": "[1] MISERICORDIA y juicio cantaré:\n  A ti cantaré yo, oh Jehová.\n   [2] Entenderé en el camino de la perfección\n  Cuando vinieres á mí:\n  En integridad de mi corazón andaré en medio de mi casa.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 59,
+    "tema": "Cambiar poco a poco",
+    "referencia": "Salmo 51:10-12",
+    "referenciaApi": "Salmos 51:10-12",
+    "versiculos": 3,
+    "texto": "[10] Crea en mí, oh Dios, un corazón limpio;\n  Y renueva un espíritu recto dentro de mí.\n   [11] No me eches de delante de ti;\n  Y no quites de mí tu santo espíritu.\n   [12] Vuélveme el gozo de tu salud;\n  Y el espíritu libre me sustente.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 60,
+    "tema": "Gozo en lo difícil",
+    "referencia": "Salmo 30:11-12",
+    "referenciaApi": "Salmos 30:11-12",
+    "versiculos": 2,
+    "texto": "[11] Has tornado mi endecha en baile;\n  Desataste mi saco, y ceñísteme de alegría.\n   [12] Por tanto á ti cantaré, gloria mía, y no estaré callado.\n  Jehová Dios mío, te alabaré para siempre.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 61,
+    "tema": "Mirar el camino recorrido",
+    "referencia": "Salmo 77:11-12",
+    "referenciaApi": "Salmos 77:11-12",
+    "versiculos": 2,
+    "texto": "[11] Acordaréme de las obras de JAH:\n  Sí, haré yo memoria de tus maravillas antiguas.\n   [12] Y meditaré en todas tus obras,\n  Y hablaré de tus hechos.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 62,
+    "tema": "Gratitud por lo aprendido",
+    "referencia": "Salmo 32:8",
+    "referenciaApi": "Salmos 32:8",
+    "versiculos": 1,
+    "texto": "[8] Te haré entender, y te enseñaré el camino en que debes andar:\n  Sobre ti fijaré mis ojos.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 63,
+    "tema": "Lo que ha cambiado en mí",
+    "referencia": "Salmo 92:12-14",
+    "referenciaApi": "Salmos 92:12-14",
+    "versiculos": 3,
+    "texto": "[12] El justo florecerá como la palma:\n  Crecerá como cedro en el Líbano.\n   [13] Plantados en la casa de Jehová,\n  En los atrios de nuestro Dios florecerán.\n   [14] Aun en la vejez fructificarán;\n  Estarán vigorosos y verdes;",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 64,
+    "tema": "Seguir caminando",
+    "referencia": "Salmo 84:5-7",
+    "referenciaApi": "Salmos 84:5-7",
+    "versiculos": 3,
+    "texto": "[5] Bienaventurado el hombre que tiene su fortaleza en ti;\n  En cuyo corazón están tus caminos.\n   [6] Atravesando el valle de Baca pónenle por fuente,\n  Cuando la lluvia llena los estanques.\n   [7] Irán de fortaleza en fortaleza,\n  Verán á Dios en Sión.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 65,
+    "tema": "Llevar luz a otros",
+    "referencia": "Salmo 18:28-29",
+    "referenciaApi": "Salmos 18:28-29",
+    "versiculos": 2,
+    "texto": "[28] Tú pues alumbrarás mi lámpara:\n  Jehová mi Dios alumbrará mis tinieblas.\n   [29] Porque contigo desharé ejércitos;\n  Y con mi Dios asaltaré muros.",
+    "palabrasBloqueadas": []
+  },
+  {
+    "dia": 66,
+    "tema": "Encender de nuevo",
+    "referencia": "Salmo 57:7-9",
+    "referenciaApi": "Salmos 57:7-9",
+    "versiculos": 3,
+    "texto": "[7] Pronto está mi corazón, oh Dios, mi corazón está dispuesto:\n  Cantaré, y trovaré salmos.\n   [8] Despierta, oh gloria mía; despierta, salterio y arpa:\n  Levantaréme de mañana.\n   [9] Alabarte he en los pueblos, oh Señor;\n  Cantaré de ti en las naciones.",
+    "palabrasBloqueadas": []
+  }
+]
