@@ -7,6 +7,16 @@ export type VersionBiblica = {
   descripcion: string;
 };
 
+// Un versículo con sus líneas (la poesía conserva sus cortes de línea).
+export type Versiculo = { n: number; lineas: string[] };
+
+// Una versión con su texto: la cita ("Salmo 23:1-3") → sus versículos, en orden.
+export type VersionConTexto = {
+  id: string;
+  nombre: string;
+  pasajes: Record<string, Versiculo[]>;
+};
+
 // R2: la Reina-Valera 1909 es la versión por defecto.
 export const VERSION_POR_DEFECTO = 'rvr09';
 

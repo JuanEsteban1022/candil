@@ -4,7 +4,7 @@
 // Uso: npm run contenido:validar [-- --estricto]
 // Requiere Node 22.18 o superior (ejecuta TypeScript sin compilar).
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -32,6 +32,15 @@ for (const nombre of ARCHIVOS) {
   }
 }
 
-const resultado = dominio.validarContenidoReal(entrada);
+// R20: las citas que trae cada versión bíblica incluida en la app.
+const CARPETA_VERSICULOS = join(RAIZ, 'src', 'infraestructura', 'versiculos');
+const versiones = readdirSync(CARPETA_VERSICULOS)
+  .filter((nombre) => nombre.endsWith('.json'))
+  .map((nombre) => {
+    const archivo = JSON.parse(readFileSync(join(CARPETA_VERSICULOS, nombre), 'utf8'));
+    return { id: archivo.version, citas: Object.keys(archivo.pasajes) };
+  });
+
+const resultado = dominio.validarContenidoReal(entrada, { versiones });
 console.log(dominio.informeDeContenido(resultado));
 process.exit(estricto && resultado.errores.length > 0 ? 1 : 0);

@@ -4,7 +4,7 @@
 import type { Habito } from '../dominio/configurar-habito';
 import type { Nivel } from '../dominio/dias-cumplidos';
 import { semillaDeHabito } from '../dominio/orden-del-contenido';
-import { contenidoRealDeEjemplo } from '../pruebas/contenido-real-de-ejemplo';
+import { contenidoRealDeEjemplo, versionDeEjemplo } from '../pruebas/contenido-real-de-ejemplo';
 import type { ArchivoCrudo } from '../pruebas/contenido-real-de-ejemplo';
 import { crearContenidoDelDia } from './contenido';
 import { BANCO_DE_MUESTRA } from './contenido-de-muestra';
@@ -36,9 +36,15 @@ describe('crearContenidoActivo', () => {
 
       for (const dia of [1, 2, 30, 65, 66]) {
         for (const nivel of NIVELES) {
-          expect(contenido(disciplina, nivel, dia).texto).toBe(
-            archivos[indice].dias[dia - 1].textos[nivel].trim(),
-          );
+          const escrito = archivos[indice].dias[dia - 1].textos[nivel].trim();
+          const texto = contenido(disciplina, nivel, dia).texto;
+          if (disciplina === 'Oración guiada') {
+            expect(texto).toBe(escrito);
+          } else {
+            // Un Salmo lleva el marcador del versículo (R18): el texto empieza por lo que escribió
+            // el autor en ese día y sigue con los versículos de la versión (R21).
+            expect(texto.startsWith(escrito.replace(/\{\{[^}]*\}\}/, ''))).toBe(true);
+          }
         }
       }
     });
@@ -100,6 +106,72 @@ describe('crearContenidoActivo', () => {
     for (let dia = 1; dia <= 14; dia++) {
       expect(contenido('Oración guiada', '15 segundos', dia).texto).not.toBe(real);
     }
+  });
+
+  describe('Salmos con versión bíblica (R20 y R21)', () => {
+    const salmo = 'Lectura de un Salmo' as const;
+    const rvr = versionDeEjemplo('rvr09', 'Reina-Valera 1909');
+    const otra = versionDeEjemplo('otra', 'Otra versión');
+
+    test('por defecto usa la Reina-Valera 1909 incluida en la app y nunca muestra un marcador', () => {
+      const contenido = crearContenidoActivo(habito(salmo), contenidoRealDeEjemplo());
+
+      for (const nivel of NIVELES) {
+        for (const dia of [1, 16, 66]) {
+          const texto = contenido(salmo, nivel, dia).texto;
+          expect(texto).not.toContain('{{');
+          expect(texto).toContain('Reina-Valera 1909');
+        }
+      }
+      expect(contenido(salmo, '1 minuto', 16).texto).toContain('Jehová es mi pastor');
+    });
+
+    test('con la versión elegida usa sus versículos', () => {
+      const contenido = crearContenidoActivo(habito(salmo), contenidoRealDeEjemplo(), {
+        versiones: [rvr, otra],
+        versionBiblica: 'otra',
+      });
+
+      expect(contenido(salmo, '1 minuto', 3).texto).toContain('otra verso');
+      expect(contenido(salmo, '1 minuto', 3).texto).toContain('Otra versión');
+    });
+
+    test('una versión guardada que ya no existe cae a la por defecto, sin error', () => {
+      const contenido = crearContenidoActivo(habito(salmo), contenidoRealDeEjemplo(), {
+        versiones: [rvr, otra],
+        versionBiblica: 'desaparecida',
+      });
+
+      expect(contenido(salmo, '1 minuto', 3).texto).toContain('rvr09 verso');
+    });
+
+    test('Oración guiada no cambia con la versión', () => {
+      const archivos = contenidoRealDeEjemplo();
+      const enRvr = crearContenidoActivo(habito('Oración guiada'), archivos, {
+        versiones: [rvr, otra],
+        versionBiblica: 'rvr09',
+      });
+      const enOtra = crearContenidoActivo(habito('Oración guiada'), archivos, {
+        versiones: [rvr, otra],
+        versionBiblica: 'otra',
+      });
+
+      expect(enRvr('Oración guiada', '5 minutos', 9)).toEqual(enOtra('Oración guiada', '5 minutos', 9));
+    });
+
+    test('R20: si una versión no trae una cita, el contenido real no se activa (usa la muestra)', () => {
+      const incompleta = { ...otra, pasajes: Object.fromEntries(Object.entries(otra.pasajes).slice(1)) };
+      const h = habito(salmo);
+      const contenido = crearContenidoActivo(h, contenidoRealDeEjemplo(), {
+        versiones: [rvr, incompleta],
+      });
+      const muestra = crearContenidoDelDia(BANCO_DE_MUESTRA, {
+        modo: 'aleatorio',
+        semilla: semillaDeHabito(h),
+      });
+
+      expect(contenido(salmo, '1 minuto', 5)).toEqual(muestra(salmo, '1 minuto', 5));
+    });
   });
 
   test('R17: devuelve siempre una función ContenidoDelDia que da un texto', () => {

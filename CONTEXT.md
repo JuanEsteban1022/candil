@@ -8,8 +8,8 @@ Memoria del proyecto entre sesiones. Un hook inyecta la tabla **Estado actual** 
 |---|---|
 | Producto | Candil |
 | Fase | 5 · Construcción y calidad |
-| Tarea en curso | (ninguna; PR de `feat/rvr09-ortografia` abierto: ortografía de la RVR09 y parte (b)) |
-| Última tarea cerrada | `feat/version-biblica` (versión bíblica, parte (a): dominio, spec y ADR-0004, PR #43) |
+| Tarea en curso | (ninguna; PR de `feat/molde-salmos` abierto: parte (d), el molde de los Salmos) |
+| Última tarea cerrada | `fix/rvr09-ortografia-completa` (ortografía actual de la Reina-Valera 1909 completa, PR #45) |
 | Fecha | 2026-12-24 |
 | Siguiente paso | Tú: desplegar el servicio de RT-01 en Supabase (`candil-uso`, East US) con la guía `docs/servicio/uso-anonimo.md` y probarlo desde el iPhone; reunir lo legal de RT-01; revisar en Expo Go el emblema de la cabecera de "Hoy" y avisar si hace falta ajustar el tamaño (36 px); pasar los versículos de los Salmos (Reina-Valera 1909). Tú: la revisión pastoral de los 66 días de Oración guiada y los versículos de los Salmos. Tú: aprobar la lista de pasajes (`docs/contenido/propuesta-salmos.md`) y pasarme los versículos exactos. Yo: con ellos, escribir los 396 textos y cargar las citas; los 66 días de Oración ya están cargados. **Android queda aparcado por ahora** |
 
@@ -62,6 +62,12 @@ Lo que apareció pero no es de la tarea actual.
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### feat/molde-salmos · Molde de los Salmos, versión bíblica parte (d) · 2026-12-24
+- Origen: la persona dueña aprobó el plan de la parte (d) (marcadores, versículo clave, composición sin números de versículo y con la cita al pie, y solo `{{versiculo}}` en 15 segundos).
+- Entregable: reglas nuevas R18 a R21 en `specs/contenido-real` y su código en `src/dominio/contenido-real.ts` (`MARCADOR_DE_VERSICULO`, `VERSICULO_CLAVE_FALTANTE`, `VERSICULO_CLAVE_INVALIDO`, `CITA_SIN_VERSICULOS` y `componerTextoDeSalmo`); `bancoDeContenidoReal` y `crearContenidoActivo` componen el texto con la versión elegida y no activan el contenido real si una versión no trae una cita; `versionesConTexto()`; `versiculoClave` en `lectura-de-un-salmo.json` y en la plantilla; `npm run contenido:validar` comprueba las citas contra los archivos de versículos; guía de autoría con un ejemplo de día de Salmo; términos nuevos en `docs/dominio.md`. 1132 tests, typecheck y lint en verde, con las pruebas escritas en rojo primero.
+- Decisiones: los marcadores no cuentan para palabras, extensión ni lenguaje de culpa (se mide lo que escribe el autor); el texto bíblico nunca pasa por el filtro de culpa; `edicion` se conserva como edición de referencia de la revisión; la revisión del texto bíblico se hace una vez por versión. Se adaptó la comprobación de R16 de los Salmos en `contenido-activo.test.ts` (el texto ahora empieza por lo del autor y sigue con los versículos) y los datos de ejemplo de las pruebas; no se tocó ninguna otra aserción existente.
+- Pendiente: parte (c), el selector en Ajustes y leer la versión guardada en la sesión; escribir y cargar los 396 textos de Lectura de un Salmo con el molde nuevo, y la revisión pastoral; decidir si se incluye `spabes`.
 
 ### feat/rvr09-ortografia · Ortografía de la RVR09 y versión bíblica, parte (b) · 2026-12-24
 - Origen: la persona dueña pidió modernizar la ortografía de la Reina-Valera 1909 descargada y seguir con el guardado y los archivos de versículos.

@@ -33,7 +33,7 @@ for (const { nombre, disciplina, conCita } of ARCHIVOS) {
       dia: i + 1,
       tema: '',
       estado: 'borrador',
-      ...(conCita ? { referencia: '' } : {}),
+      ...(conCita ? { referencia: '', versiculoClave: null } : {}),
       textos: { '15 segundos': '', '1 minuto': '', '5 minutos': '' },
     })),
   };

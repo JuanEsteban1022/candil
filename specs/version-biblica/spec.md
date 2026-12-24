@@ -5,7 +5,7 @@
 ## 1. Contexto
 Lectura de un Salmo muestra el texto del Salmo del día. La persona puede elegir en qué **versión bíblica** lo lee. Solo hay versiones de dominio público y su texto va dentro de la app (ADR-0004). La versión por defecto es la Reina-Valera 1909. Al empezar solo hay una incluida, así que el selector se oculta hasta que haya al menos dos.
 
-Se construye por partes: **(a)** el dominio (esta primera entrega), **(b)** el guardado y los archivos de versículos, **(c)** el selector en Ajustes y **(d)** los textos de los Salmos sobre el molde nuevo.
+Se construye por partes: **(a)** el dominio, **(b)** el guardado y los archivos de versículos, **(c)** el selector en Ajustes y **(d)** el molde de los textos de los Salmos (marcadores, versículo clave y composición), que se especifica en `specs/contenido-real` (R18 a R21).
 
 ## 2. Criterios de aceptación
 
@@ -54,6 +54,8 @@ Escenario: Oración guiada no depende de la versión
 - **R8.** La versión no influye en el anillo, los días cumplidos, el día del ciclo ni los recordatorios, y **nunca se envía** en RT-01.
 - **R9.** Solo se incluyen versiones de dominio público (ADR-0004).
 - **R10.** El texto de cada versión se guarda en la ortografía actual del español, sin cambiar palabras ni sintaxis, y con el nombre "Jehová" intacto en la Reina-Valera 1909.
+- **R11.** Los textos de los Salmos llevan un marcador donde va el versículo (`{{versiculo}}` en 15 segundos y `{{pasaje}}` en 1 y 5 minutos). La app lo sustituye por el texto de la versión elegida, **sin números de versículo** y con la cita al pie ("Salmo 23:1-3 · Reina-Valera 1909"). Cada día de Salmo tiene un `versiculoClave`. Reglas completas en `specs/contenido-real` (R18 a R21).
+- **R12.** El contenido real de los Salmos no se activa si alguna versión incluida no trae una de sus citas (`specs/contenido-real` R20).
 
 ## 4. Contrato (parte a · dominio)
 | Función | Entrada | Salida |
@@ -88,4 +90,4 @@ La clave es la `referencia` del día en `lectura-de-un-salmo.json`; `n` es el n�
 
 ## 6. Preguntas abiertas
 - ¿Se incluye `spabes` (*Simple Spanish*, CC0) como segunda versión? Antes hay que leer sus 66 pasajes y confirmar que sirven al tono del producto.
-- El molde de los textos de Lectura de un Salmo (marcador del versículo y cambios al validador) se especifica en la parte **(d)**.
+- (Resuelta) El molde de los textos de Lectura de un Salmo es el de la parte **(d)**: marcadores `{{versiculo}}` y `{{pasaje}}`, `versiculoClave` y composición en `specs/contenido-real` (R18 a R21).

@@ -3,10 +3,10 @@
 // con `scripts/preparar-versiculos.mjs` (ADR-0004): la app no consulta ninguna API al leer.
 
 import { VERSIONES_BIBLICAS } from '../dominio/version-biblica';
-import type { VersionBiblica } from '../dominio/version-biblica';
+import type { VersionBiblica, VersionConTexto, Versiculo } from '../dominio/version-biblica';
 import rvr09 from './versiculos/rvr09.json';
 
-export type Versiculo = { n: number; lineas: string[] };
+export type { Versiculo };
 
 export type ArchivoDeVersion = {
   version: string;
@@ -22,6 +22,15 @@ export function versionesDisponibles(): VersionBiblica[] {
   return VERSIONES_BIBLICAS.filter((version) =>
     VERSIONES_INCLUIDAS.some((incluida) => incluida.version === version.id),
   );
+}
+
+// Las versiones incluidas con su nombre y su texto: lo que necesita el contenido real para validar
+// que cada cita existe en todas y para componer el texto del Salmo (specs/contenido-real, R20 y R21).
+export function versionesConTexto(): VersionConTexto[] {
+  return VERSIONES_INCLUIDAS.flatMap((incluida) => {
+    const conocida = VERSIONES_BIBLICAS.find((v) => v.id === incluida.version);
+    return conocida ? [{ id: conocida.id, nombre: conocida.nombre, pasajes: incluida.pasajes }] : [];
+  });
 }
 
 // Los versículos de una cita en una versión; undefined si la versión o la cita no existen.
